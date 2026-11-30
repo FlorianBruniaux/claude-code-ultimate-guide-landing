@@ -129,7 +129,7 @@ export const EXAMPLES = {
             { name: "security-checklist/", path: "skills/security-checklist/SKILL.md", description: "Reference security checklist and code patterns for web applications (authentication, authorization, input validation, he", favorite: true },
             { name: "session-save/", path: "skills/session-save/SKILL.md", description: "Save current session state (decisions, modified files, status, next steps) to a handoff file" },
             { name: "ship/", path: "skills/ship/SKILL.md", description: "Comprehensive pre-deployment verification to ensure release readiness", favorite: true },
-            { name: "smart-explore/", path: "skills/smart-explore/SKILL.md", description: "Progressive code exploration, structure first and drill second, using grep patterns, a tree-sitter signature script, or ", favorite: true },
+            { name: "smart-explore/", path: "skills/smart-explore/SKILL.md", description: "Progressive code exploration, structure first and drill second, using grep patterns, a regex signature script, or ", favorite: true },
             { name: "sonarqube/", path: "skills/sonarqube/SKILL.md", description: "Analyze SonarCloud quality issues for a specific PR" },
             { name: "talk-stage1-extract/", path: "skills/talk-stage1-extract/SKILL.md", description: "Extracts and structures source material (articles, transcripts, notes) into a talk summary with narrative arc, themes, m" },
             { name: "talk-stage2-research/", path: "skills/talk-stage2-research/SKILL.md", description: "Performs git archaeology, changelog analysis, and builds a verified factual timeline by cross-referencing git history wi" },
