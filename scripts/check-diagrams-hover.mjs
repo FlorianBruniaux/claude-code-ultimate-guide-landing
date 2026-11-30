@@ -42,14 +42,21 @@ try {
       if (interaction === 'hover') await page.hover(link)
       else {
         await page.mouse.move(500, 500)
+        // A temporary button just before the link gives Tab a fixed starting point,
+        // so real keyboard navigation lands on the link in the fixture and the built page.
+        await page.$eval(link, el => {
+          const start = document.createElement('button')
+          start.dataset.focusStart = ''
+          el.before(start)
+          start.focus({ preventScroll: true })
+        })
         await page.keyboard.press('Tab')
-        // In the fixture the link is the only focusable element: after the first theme,
-        // Tab leaves the document, and a programmatic focus no longer counts as keyboard focus.
-        for (let i = 0; !process.argv[2] && i < 3 && !(await page.$eval(link, el => el === document.activeElement)); i++) {
-          await page.keyboard.press('Tab')
-        }
-        await page.focus(link)
-        assert.ok(await page.$eval(link, el => el.matches(':focus-visible')), `${theme}: keyboard focus must be visible`)
+        const focus = await page.$eval(link, el => {
+          el.parentElement.querySelector('[data-focus-start]').remove()
+          return { active: el === document.activeElement, visible: el.matches(':focus-visible'),
+            hasFocus: document.hasFocus(), current: document.activeElement?.outerHTML.slice(0, 120) }
+        })
+        assert.ok(focus.active && focus.visible, `${theme}: keyboard focus must be visible ${JSON.stringify(focus)}`)
       }
       // Wait for the component's color transition, not for page loading.
       await page.$eval(link, async el => {

@@ -6,6 +6,8 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ### Fixed
 
+- The 26 whitepaper EPUBs (FR and EN) are replaced with the November 23 render. The deployed files had no embedded fonts although their stylesheet referenced them, and most predated the current whitepaper text. The two cheatsheet EPUBs are unchanged.
+- The diagram tooltip check starts keyboard navigation from a temporary element next to the link, in the fixture and on the built page, to address the intermittent `dark: keyboard focus must be visible` deploy failure (likely cause, not reproduced locally).
 - Remove the stale 5.9k stars placeholder while the current GitHub count loads.
 
 - Cmd+K search indexes regenerated from the guide's `main` after the examples refresh (guide #121) merged: the Tokenade entry is gone, RTK pipelines is added, and example-skill links follow the new `skills/` layout. The deploys of `ce2c039` and `7192e8f` failed on 46 broken links because that layout was not on the guide's `main` yet; the rerun after the merge passed.
