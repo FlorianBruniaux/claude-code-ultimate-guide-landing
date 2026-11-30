@@ -1,0 +1,29 @@
+CHANGELOG.md
+  s_dbfe7431d2415e::t_0bc28a0acec300 9
+src/data/examples-data.ts
+  s_6438650781803c::t_8d3a0ece8d3748 132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e751df815b626c98b59f18bae7a7396a2bafabdf",
+  "prompts": {},
+  "sessions": {
+    "s_6438650781803c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22c36-3850-7bf0-bb0d-e922fc03ec65",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_dbfe7431d2415e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22c79-e68d-7d10-93d2-c95501c3b384",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
