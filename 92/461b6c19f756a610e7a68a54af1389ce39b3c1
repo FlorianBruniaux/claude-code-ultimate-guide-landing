@@ -1,0 +1,23 @@
+src/data/releases.ts
+  s_9aa7f42eda3c0f::t_3afb6e8ba9da85 21,23-64
+src/data/seo-editorial-contract.mjs
+  s_9aa7f42eda3c0f::t_d6144ce3bd9bf4 106
+src/data/seo-editorial-contract.test.ts
+  s_9aa7f42eda3c0f::t_3dbdaab4ea951c 89-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "92461b6c19f756a610e7a68a54af1389ce39b3c1",
+  "prompts": {},
+  "sessions": {
+    "s_9aa7f42eda3c0f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d14e4518-7306-4e5d-857e-cfb0cd668905",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
