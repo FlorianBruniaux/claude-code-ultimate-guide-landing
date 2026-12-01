@@ -7876,6 +7876,22 @@ export const GUIDE_ENTRIES: GuideSearchEntry[] = [
     "source": "guide"
   },
   {
+    "id": "guide-code-review-outside-github",
+    "title": "Code Review Outside Github",
+    "keywords": "code review outside github guide workflows code review md#using claude review outside github",
+    "category": "Guide > Workflows",
+    "url": "/guide/workflows/code-review/#using-claude-to-review-outside-github",
+    "source": "guide"
+  },
+  {
+    "id": "guide-code-review-quality-evidence",
+    "title": "Code Review Quality Evidence",
+    "keywords": "code review quality evidence guide workflows code review md#what published quality figures cover",
+    "category": "Guide > Workflows",
+    "url": "/guide/workflows/code-review/#what-published-quality-figures-cover",
+    "source": "guide"
+  },
+  {
     "id": "guide-code-review-limitations",
     "title": "Code Review Limitations",
     "keywords": "code review limitations guide workflows code review md#known limitations",

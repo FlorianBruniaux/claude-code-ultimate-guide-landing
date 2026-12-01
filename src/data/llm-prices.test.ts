@@ -11,12 +11,13 @@ const byId = (id: string) => {
 
 const reference: Record<string, number> = {
   'gpt-6-astra': 76.0,
+  'claude-fable-5-2': 51.2,
   'claude-fable-5-1': 64.0,
   'claude-opus-5-5': 27.2,
   'grok-4-7': 42.4,
   'kimi-k3': 22.8,
   'gpt-6-sol': 15.2,
-  'claude-sonnet-5-5': 15.2,
+  'claude-sonnet-5-5': 13.6,
   'glm-5-3': 11.52,
   'devstral-2': 8.8,
   'mistral-large-4': 4.676,

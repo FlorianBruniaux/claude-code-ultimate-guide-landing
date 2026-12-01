@@ -6332,7 +6332,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-translations-verified-inventory",
     "title": "Verified inventory",
-    "keywords": "verified inventory translations and language governance the maintained english and french full guides were reviewed on 2026-09-26 at version 3.43.0 . the french refresh reconciled source changes since 3.41.",
+    "keywords": "verified inventory translations and language governance the french full guide was brought up to date on 2026-12-01 at version 3.46.0 . an agent compared the 38 changed english passages since the previous re",
     "category": "Core Guides",
     "url": "/guide/translations/#verified-inventory",
     "source": "guide"
@@ -8071,6 +8071,22 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
     "keywords": "cross reference code review claude code feature for manual code review workflows (cli, no team/enterprise required): - multi-agent code review workflow: diy agent teams via cli - github actions inte",
     "category": "Workflows",
     "url": "/guide/workflows/code-review/#cross-reference",
+    "source": "guide"
+  },
+  {
+    "id": "gc-workflows-code-review-using-claude-to-review-outside-github",
+    "title": "Using Claude to review outside GitHub",
+    "keywords": "using claude to review outside github code review claude code feature the managed service and the claude ship agents work on github only. on gitlab, these routes exist: route what it does limits ------- -------------- --",
+    "category": "Workflows",
+    "url": "/guide/workflows/code-review/#using-claude-to-review-outside-github",
+    "source": "guide"
+  },
+  {
+    "id": "gc-workflows-code-review-what-published-quality-figures-cover",
+    "title": "What published quality figures cover",
+    "keywords": "what published quality figures cover code review claude code feature figure who measured it what it doesn't tell you -------- ----------------- -------------------------- under 1% of findings marked incorrect; substanti",
+    "category": "Workflows",
+    "url": "/guide/workflows/code-review/#what-published-quality-figures-cover",
     "source": "guide"
   },
   {
