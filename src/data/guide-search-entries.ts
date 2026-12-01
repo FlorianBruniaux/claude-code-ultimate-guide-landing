@@ -6996,6 +6996,14 @@ export const GUIDE_ENTRIES: GuideSearchEntry[] = [
     "source": "guide"
   },
   {
+    "id": "guide-security-december-2026",
+    "title": "Security December 2026",
+    "keywords": "security december 2026 guide security security hardening md#december 2026 review",
+    "category": "Guide",
+    "url": "/guide/security-hardening/#december-2026-review",
+    "source": "guide"
+  },
+  {
     "id": "guide-security-november-2026",
     "title": "Security November 2026",
     "keywords": "security november 2026 guide security security hardening md#november 2026 review",

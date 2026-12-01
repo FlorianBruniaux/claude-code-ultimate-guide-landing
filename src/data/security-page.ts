@@ -162,7 +162,7 @@ export function filterCves(query: string, severities: ReadonlySet<string>): read
     .map((item) => ({
       ...item,
       fixedInLabel: item.fixed_in ?? 'Unknown',
-      searchText: [item.id, item.component, item.severity, item.description, item.mitigation, item.source]
+      searchText: [item.id, ...(item.aliases ?? []), item.component, item.severity, item.description, item.mitigation, item.source]
         .join(' ')
         .toLowerCase(),
     }))

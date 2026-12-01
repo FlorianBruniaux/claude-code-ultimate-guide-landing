@@ -33,7 +33,7 @@ function replaceSection(name, next, value) {
   candidate = candidate.slice(0, start) + startMarker + rendered + ',\n' + candidate.slice(end)
 }
 
-const fields = ['id', 'component', 'severity', 'description', 'source', 'fixed_in', 'mitigation', 'cvss']
+const fields = ['id', 'component', 'severity', 'description', 'source', 'fixed_in', 'mitigation', 'cvss', 'aliases']
 const project = (entries, keys) => entries.map((entry) => Object.fromEntries(
   keys.filter((key) => entry[key] !== undefined).map((key) => [key, entry[key]]),
 ))

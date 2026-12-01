@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { SECURITY_DATA } from './security-data.ts'
+import { SECURITY_DATA, type CveEntry } from './security-data.ts'
 import feedFixture from './agentsec-security-feed.v1.json' with { type: 'json' }
 import {
   AGENTSEC_FEED,
@@ -11,8 +11,8 @@ import {
 test('canonical feed exposes current database metadata and derived landing metrics', () => {
   const view = buildAgentSecSecurityView(AGENTSEC_FEED)
 
-  assert.equal(view.databaseLabel, 'Threat DB v2.34.0')
-  assert.equal(view.databaseUpdatedLabel, 'November 5, 2026')
+  assert.equal(view.databaseLabel, 'Threat DB v2.35.0')
+  assert.equal(view.databaseUpdatedLabel, 'December 1, 2026')
   assert.deepEqual(
     view.stats.map((item) => [item.id, item.value]),
     [
@@ -20,7 +20,7 @@ test('canonical feed exposes current database metadata and derived landing metri
       ['flawed-skills', 36.82],
       ['critical-risk-skills', 534],
       ['malicious-payloads', 76],
-      ['cves-tracked', 243],
+      ['cves-tracked', 294],
       ['exposed-servers', 1000],
     ],
   )
@@ -77,7 +77,8 @@ test('view builder rejects unresolved event source ids', () => {
 })
 
 test('repository CVEs in the public event feed remain searchable in the compatibility catalogue', () => {
-  const ids = new Set<string>(SECURITY_DATA.cve_database.map((entry) => entry.id))
+  const catalogue: readonly CveEntry[] = SECURITY_DATA.cve_database
+  const ids = new Set<string>(catalogue.flatMap((entry) => [entry.id, ...(entry.aliases ?? [])]))
   for (const event of AGENTSEC_FEED.intelligence.events) {
     // Hosted incidents can remain timeline-only when repository checks do not apply.
     if (event.detector_coverage.status === 'not_applicable') continue

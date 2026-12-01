@@ -3020,7 +3020,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-for-tech-leads-security-posture-overview",
     "title": "Security posture overview",
-    "keywords": "security posture overview claude code for tech leads engineering managers this guide maintains the only public threat database for claude code : 15 vulnerabilities and 655 malicious skills catalogued. key risks for teams: -",
+    "keywords": "security posture overview claude code for tech leads engineering managers this guide maintains the only public threat database for claude code : 303 vulnerability records and 94 malicious skill records in version 2.35.0. key",
     "category": "Core Guides",
     "url": "/guide/for-tech-leads/#security-posture-overview",
     "source": "guide"
@@ -5591,6 +5591,14 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
     "keywords": "tl dr decision matrix security hardening guide your situation immediate action time ---------------- ------------------ ------ solo dev, public repos install output scanner hook 5 min team, sensiti",
     "category": "Core Guides",
     "url": "/guide/security-hardening/#tldr---decision-matrix",
+    "source": "guide"
+  },
+  {
+    "id": "gc-security-hardening-december-2026-review",
+    "title": "December 2026 review",
+    "keywords": "december 2026 review security hardening guide reviewed december 1, 2026. agentsec detects none of the items in this section. a clean scan says nothing about them. component update to at least what",
+    "category": "Core Guides",
+    "url": "/guide/security-hardening/#december-2026-review",
     "source": "guide"
   },
   {
