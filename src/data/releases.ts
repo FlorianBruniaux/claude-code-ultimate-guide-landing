@@ -18,8 +18,50 @@ export interface BreakingChange {
 
 export const releases: Release[] = [
   {
-    version: 'v2.1.330',
+    version: 'v2.1.333',
     date: LATEST_CLAUDE_CODE_RELEASE_DATE,
+    highlights: [
+      "⭐ Local /code-review follows the root REVIEW.md on the repository's default branch",
+      "Claude can stop one running agent of a workflow while the others continue, and /plugin gains a Built-in tab",
+      "Large set of new mod APIs: session loading, file and store compare-and-set, model streaming, HTTP streaming and new render sites",
+      "Fixed many hangs, high CPU and memory growth issues, including claude -p losing the end of piped output on macOS and Linux",
+    ],
+    breaking: [
+      "Compaction no longer re-attaches uploaded files, downloads or saved tool results. --allowedTools and --tools stop the launch on some lists given as several values. SDK sessions end background work once the host is gone (CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 opts out).",
+    ],
+    latest: true,
+    initiallyVisible: true,
+  },
+  {
+    version: 'v2.1.332',
+    date: "Nov 24, 2026",
+    highlights: [
+      "⭐ Skills from MCP servers (beta), shown as server:skill in the / menu",
+      "New PreSkillShellCommand hook event can refuse a skill or command's inline shell commands (2.1.331 and older open a dialog at start on a settings file naming it)",
+      "Fixed several freezes and runaway memory cases with endless hook output, flooding MCP servers and complex permission wildcards",
+      "Fixed CLAUDE.md and rules files being sent twice, in most cases, after moving into a worktree",
+    ],
+    breaking: [
+      "The sonnet alias becomes Sonnet 5.5 on Google Cloud's Agent Platform and Microsoft Foundry (Foundry's opus becomes Opus 5.5 and its default model Sonnet 5.5, which needs a deployment or a pin); on Bedrock Mantle it means Sonnet 5; on Amazon Bedrock it stays Sonnet 4.5. Desktop Code tab OpenTelemetry service.name becomes claude-code-desktop, and computer-use is reserved as a skill name on Macs with computer use on.",
+    ],
+    initiallyVisible: true,
+  },
+  {
+    version: 'v2.1.331',
+    date: "Nov 23, 2026",
+    highlights: [
+      "Code Mode works in terminal sessions on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude Platform on AWS",
+      "Plugin manifests accept optionalDependencies, and claude doctor reports API connectivity",
+      "Fixed MCP tool calls hanging up to 30 minutes on some malformed replies, and compaction losing part of summaries that quoted certain XML tags",
+    ],
+    breaking: [
+      "Announced: on or after November 30, 2026, a future release auto-updates marketplaces in managed extraKnownMarketplaces by default (\"autoUpdate\": false opts one out). A PermissionDenied hook's retry: true now tells Claude to retry only if you asked for the call. On Windows, check registry managed settings before upgrading.",
+    ],
+    initiallyVisible: true,
+  },
+  {
+    version: 'v2.1.330',
+    date: "Nov 20, 2026",
     highlights: [
       "⭐ After claude auth login, organizations managed in Anthropic's Enterprise Admin Console apply their settings and their cloud provider or gateway",
       "Added easel, a built-in mod that draws charts on request and under MCP metrics results (automatic charts can be turned off in /config)",
@@ -29,7 +71,6 @@ export const releases: Release[] = [
     breaking: [
       "More rm commands aimed at the root, home, a top-level folder or the working folder ask for approval, and are refused where nobody can answer. deniedMcpServers name entries hide only the named claude.ai connector; deny its exact URL to block every connector at that URL.",
     ],
-    latest: true,
     initiallyVisible: true,
   },
   {
@@ -56,7 +97,6 @@ export const releases: Release[] = [
     breaking: [
       "Managed PostToolUse hooks no longer fire for calls refused before they ran, and Code Mode no longer runs UserPromptSubmit hooks on scripts' output (use PostToolUse with updatedToolOutput). A command that a PermissionRequest hook rewrites to a sandbox-excluded command runs outside the sandbox.",
     ],
-    initiallyVisible: true,
   },
   {
     version: 'v2.1.327',
@@ -69,7 +109,6 @@ export const releases: Release[] = [
     breaking: [
       "permissions.blockReadsOutsideWorkingDirectories asks about or refuses more Bash commands, path checks refuse some symbolic links, and some paths no longer count as inside a working directory. Auto mode ignores more allow rules that run any package, such as Bash(pnpm dlx *). ExitWorktree asks before removing a worktree that may hold unsaved work.",
     ],
-    initiallyVisible: true,
   },
   {
     version: 'v2.1.326',
@@ -84,7 +123,6 @@ export const releases: Release[] = [
       "More shell and PowerShell calls can require approval or be denied, including some calls in bypass permissions mode. A hook that returns decision: block can now block in more cases.",
       "Remote Control now requires the proxy to accept CONNECT tunnels. HTTP hooks ignore configured Content-Length and Transfer-Encoding headers.",
     ],
-    initiallyVisible: true,
   },
   {
     version: 'v2.1.325',
