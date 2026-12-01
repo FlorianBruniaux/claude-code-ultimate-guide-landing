@@ -16,9 +16,9 @@ order: 19
 | Haiku 4.5 (legacy) | 200K | 64K |
 | Sonnet 5.5 | 1M native | 128K |
 | Opus 5.5 | 1M native | 128K |
-| Fable 5.1 | 1M native | 128K |
+| Fable 5.2 | 1M native | 128K |
 
-Guide model snapshot, October 27, 2026. Provider settings can expose different limits. Inspect `/context` for the active session.
+Guide model snapshot, November 11, 2026. Provider settings can expose different limits. Inspect `/context` for the active session.
 
 ## No native-1M premium
 

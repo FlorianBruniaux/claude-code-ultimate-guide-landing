@@ -7724,6 +7724,54 @@ export const GUIDE_ENTRIES: GuideSearchEntry[] = [
     "source": "guide"
   },
   {
+    "id": "guide-hooks-pre-skill-shell-command",
+    "title": "Hooks Pre Skill Shell Command",
+    "keywords": "hooks pre skill shell command guide core hooks events reference md#preskillshellcommand",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/hooks-events-reference.md#preskillshellcommand",
+    "source": "guide"
+  },
+  {
+    "id": "guide-code-mode",
+    "title": "Code Mode",
+    "keywords": "code mode guide core tools reference md#code mode experimental",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/tools-reference.md#code-mode-experimental",
+    "source": "guide"
+  },
+  {
+    "id": "guide-easel-charts-mod",
+    "title": "Easel Charts Mod",
+    "keywords": "easel charts mod guide core tools reference md#charts the easel built mod",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/tools-reference.md#charts-the-easel-built-in-mod",
+    "source": "guide"
+  },
+  {
+    "id": "guide-env-vars-additional-features",
+    "title": "Env Vars Additional Features",
+    "keywords": "env vars additional features guide core settings reference md#additional feature variables",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/settings-reference.md#additional-feature-variables",
+    "source": "guide"
+  },
+  {
+    "id": "guide-permissions-deny-instead-of-prompting",
+    "title": "Permissions Deny Instead Of Prompting",
+    "keywords": "permissions deny instead of prompting guide core settings reference md#permissionsdenyinsteadofprompting",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/settings-reference.md#permissionsdenyinsteadofprompting",
+    "source": "guide"
+  },
+  {
+    "id": "guide-claude-ship",
+    "title": "Claude Ship",
+    "keywords": "claude ship guide workflows code review md#claude ship ship and steward",
+    "category": "Guide > Workflows",
+    "url": "/guide/workflows/code-review/#claude-ship-ship-and-steward",
+    "source": "guide"
+  },
+  {
     "id": "guide-community-patterns",
     "title": "Community Patterns",
     "keywords": "community patterns guide core community patterns",

@@ -83,7 +83,7 @@ Deny rules from any applicable scope take priority over allow rules.
 
 ## Best practices
 
-**CI/CD**: Pre-approve the tools needed for a headless task and restrict availability with `--tools`. If bypass is necessary, use an isolated environment with restricted credentials and network access.
+**CI/CD**: Pre-approve the tools needed for a headless task and restrict availability with `--tools`. If bypass is necessary, use an isolated environment with restricted credentials and network access. `permissions.denyInsteadOfPrompting` (v2.1.319+, user or managed) denies instead of waiting on a prompt.
 
 **Sensitive projects**: Restrict Bash tools with precise globs in `.claude/settings.json`. Commit shared defaults; use managed policy for constraints developers must not override.
 

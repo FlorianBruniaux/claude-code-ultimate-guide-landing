@@ -10,7 +10,7 @@ order: 111
 
 ## What is a hook
 
-Command hooks run on configured events and receive JSON on stdin. Other hook types include prompt, agent, HTTP and MCP tool hooks; availability depends on the event. Claude Code has 33 hook events in total; the tables show the main ones.
+Command hooks run on configured events and receive JSON on stdin. Other hook types include prompt, agent, HTTP and MCP tool hooks; availability depends on the event. Claude Code has 34 hook events; the tables show the main ones.
 
 ## Main events
 
@@ -20,6 +20,7 @@ Command hooks run on configured events and receive JSON on stdin. Other hook typ
 | `SessionEnd` | Session ends | No |
 | `UserPromptSubmit` | Before prompt processing | Yes |
 | `PreToolUse` | Before a tool call | Yes |
+| `PreSkillShellCommand` | Skill's inline shell command (v2.1.332+) | Yes |
 | `PostToolUse` | After a tool succeeds | No |
 | `PreCompact` | Before context compaction | Yes |
 | `Notification` | Claude sends a notification | No |

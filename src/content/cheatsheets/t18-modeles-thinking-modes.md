@@ -10,14 +10,14 @@ order: 18
 
 ## Current models
 
-Standard API rates verified October 27, 2026. USD per million input/output tokens, excluding caching.
+Standard API rates verified November 11, 2026. USD per million input/output tokens, excluding caching.
 
 | Model | Input / output | Context | Default effort |
 |-------|----------------|---------|----------------|
 | Haiku 5.5 | $0.10 / $0.50 (over 100K: $0.50 / $2.50) | 1M | medium |
 | Sonnet 5.5 | $2 / $10 | 1M | medium |
 | Opus 5.5 | $4 / $20 | 1M | medium |
-| Fable 5.1 | $10 / $50 | 1M | high |
+| Fable 5.2 | $8 / $40 | 1M | medium |
 
 Sonnet's published rate remains $2/$10 after the launch promotion. Opus 5.5 is the direct-service default; account policy can override it. Model choice does not establish a typical task cost. Effort shown is the Claude Code default; the API default for Sonnet 5.5 is `high`.
 
@@ -25,13 +25,13 @@ Sonnet's published rate remains $2/$10 after the launch promotion. Opus 5.5 is t
 
 `/model` opens the picker. **Enter** saves a default; **s** applies it to this session only. `claude --model sonnet` applies to the launched session. Project and managed settings can reapply at the next launch.
 
-Aliases depend on the provider. `opus` maps to 5.5 on most providers, but 4.6 on Foundry. `sonnet` maps to 5.5 on the direct API, 4.6 on Claude Platform on AWS, and 4.5 on Bedrock, Google, and Foundry.
+Aliases depend on the provider. `opus` maps to 5.5. `sonnet` maps to 5.5 on the direct API, Google Cloud's Agent Platform and Foundry (v2.1.332+), 4.6 on Claude Platform on AWS, 4.5 on Bedrock, and 5 on Mantle alone.
 
-`haiku` selects 5.5 on the Anthropic API (v2.1.293+), 4.5 on AWS, Bedrock, Google, and Foundry. `fable` selects 5.1 where available, or 5 through the Claude apps gateway. `best` selects Fable when available, otherwise Opus. Pin a supported full ID when version identity matters.
+`haiku` selects 5.5 on the Anthropic API (v2.1.293+), 4.5 on AWS, Bedrock, Google, and Foundry. [`fable`](https://code.claude.com/docs/en/model-config#work-with-fable) selects 5.2 where available. In Claude apps gateway sessions, `fable` selects Fable 5; use `claude-fable-5-2` for 5.2. Since v2.1.321, `best` selects the same model as `opus`. Pin a supported full ID when version identity matters.
 
 ## Thinking and effort
 
-Opus 5.5, Sonnet 5.5, Haiku 5.5, and Fable 5.1 use adaptive thinking. Legacy Haiku 4.5 has **no effort parameter**.
+Opus 5.5, Sonnet 5.5, Haiku 5.5, and Fable 5.2 use adaptive thinking. Legacy Haiku 4.5 has **no effort parameter**.
 
 Current adaptive models support `low`, `medium`, `high`, `xhigh`, and `max`. Opus 4.6 and Sonnet 4.6 support `max` but not `xhigh`.
 
@@ -39,7 +39,7 @@ Current adaptive models support `low`, `medium`, `high`, `xhigh`, and `max`. Opu
 
 `Option+T` / `Alt+T` toggles thinking where supported. It has no effect on Opus 5.5, Sonnet 5.5, Haiku 5.5, or Fable, whose thinking cannot be turned off. Lower effort for bounded work instead.
 
-`ultrathink` adds a reasoning instruction without changing API effort. `think hard` is ordinary prompt text.
+`ultrathink` adds a reasoning instruction and, since Claude Code v2.1.311 (terminal) and v2.1.316 (VS Code, desktop app), runs that turn at `xhigh` without changing the session effort. `think hard` is ordinary prompt text.
 
 ## Choose by measured results
 

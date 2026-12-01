@@ -70,7 +70,7 @@ Two modes via `sandbox.network.strictAllowlist`: permissive (default, a host out
 
 ## Two operating modes
 
-**Auto-allow**: bash commands inside the sandbox are automatically approved. Commands incompatible with the sandbox (e.g., `docker`) trigger a fallback to the normal permissions flow. Recommended for day-to-day development.
+**Auto-allow**: bash commands inside the sandbox are automatically approved. Commands incompatible with the sandbox (e.g., `docker`) trigger a fallback to the normal permissions flow. Opt-in since v2.1.325: `sandbox.autoAllowBashIfSandboxed: true`.
 
 **Regular permissions**: sandboxed commands follow the normal permission rules; existing allow rules still apply. Useful for high-security environments or untrusted codebases.
 

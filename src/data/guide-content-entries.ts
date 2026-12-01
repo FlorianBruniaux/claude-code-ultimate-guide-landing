@@ -2084,7 +2084,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-claude-code-releases-quick-jump",
     "title": "Quick jump",
-    "keywords": "quick jump claude code release history - v2.1.330: ⭐ enterprise admin console sign-in, easel chart mod, 30-day scheduled tasks and stricter prompts - v2.1.329: hook source in the trust dial",
+    "keywords": "quick jump claude code release history - v2.1.333: ⭐ in , stopping single workflow agents, new mod apis and compaction change - v2.1.332: ⭐ skills from mcp servers (beta), hook and model al",
     "category": "Core Guides",
     "url": "/releases/",
     "source": "guide"
@@ -2100,7 +2100,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-claude-code-releases-2-1-x-series-january-august-2026",
     "title": "2.1.x series (January-August 2026)",
-    "keywords": "2 1 x series january august 2026 claude code release history v2.1.330 (2026-11-20) - ⭐ after , organizations managed in anthropic's enterprise admin console apply their settings and their cloud provider or gatew v2 1 330 2026 11 20 v2 1 329 2026 11 19 v2 1 328 2026 11 18 v2 1 327 2026 11 17 v2 1 326 2026 11 16 v2 1 325 2026 11 13 v2 1 323 2026 11 12 v2 1 322 2026 11 10 v2 1 321 2026 11 09 v2 1 319 2026 11 06 v2 1 318 2026 11 03 v2 1 317 2026 11 02 v2 1 316 2026 10 31 v2 1 314 2026 10 30 v2 1 312",
+    "keywords": "2 1 x series january august 2026 claude code release history v2.1.333 (2026-11-30) - ⭐ local follows the root on the repository's default branch. claude can stop one running agent of a workflow while the others v2 1 333 2026 11 30 v2 1 332 2026 11 24 v2 1 331 2026 11 23 v2 1 330 2026 11 20 v2 1 329 2026 11 19 v2 1 328 2026 11 18 v2 1 327 2026 11 17 v2 1 326 2026 11 16 v2 1 325 2026 11 13 v2 1 323 2026 11 12 v2 1 322 2026 11 10 v2 1 321 2026 11 09 v2 1 319 2026 11 06 v2 1 318 2026 11 03 v2 1 317 ",
     "category": "Core Guides",
     "url": "/releases/",
     "source": "guide"
@@ -2124,7 +2124,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-claude-code-releases-milestone-features",
     "title": "Milestone features",
-    "keywords": "milestone features claude code release history version key features --------- -------------- v2.1.330 sign-in to enterprise admin console organizations, the built-in easel chart mod, and scheduled",
+    "keywords": "milestone features claude code release history version key features --------- -------------- v2.1.332 skills from mcp servers (beta) and the hook event v2.1.330 sign-in to enterprise admin console",
     "category": "Core Guides",
     "url": "/releases/",
     "source": "guide"
@@ -3204,7 +3204,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-hooks-events-reference-matcher-values-by-event",
     "title": "Matcher values by event",
-    "keywords": "matcher values by event claude code hooks events json the field filters on a different field depending on the event type. tool events: matcher filters on events: , , , , values: , , , , , , , , , , , and tool events matcher filters on tool name sessionstart matcher filters on source setup matcher filters on trigger sessionend matcher filters on reason notification matcher filters on notification type subagentstart subagentstop matcher filters on agent type precompact postcompact matcher filters ",
+    "keywords": "matcher values by event claude code hooks events json the field filters on a different field depending on the event type. tool events: matcher filters on events: , , , , , ( or only) values: , , , , , , , tool events matcher filters on tool name sessionstart matcher filters on source setup matcher filters on trigger sessionend matcher filters on reason notification matcher filters on notification type subagentstart subagentstop matcher filters on agent type precompact postcompact matcher filters",
     "category": "Core Guides",
     "url": "/guide/hooks-events-reference/#matcher-values-by-event",
     "source": "guide"
@@ -3220,7 +3220,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-hooks-events-reference-decision-control-format-per-event",
     "title": "Decision control format per event",
-    "keywords": "decision control format per event claude code hooks events json top-level field used by: , , , , , , , , only is valid. omit to allow. for and , the becomes claude's next instruction. pretooluse uses for richer con top level decision field pretooluse premodelswitch taskcreated permissionrequest permissiondenied posttooluse worktreecreate messagedisplay sessionstart additional fields elicitation elicitationresult universal fields all events",
+    "keywords": "decision control format per event claude code hooks events json top-level field used by: , , , , , , , , only is valid. omit to allow. for and , the becomes claude's next instruction. pretooluse uses for richer con top level decision field pretooluse preskillshellcommand premodelswitch taskcreated permissionrequest permissiondenied posttooluse worktreecreate messagedisplay sessionstart additional fields elicitation elicitationresult universal fields all events",
     "category": "Core Guides",
     "url": "/guide/hooks-events-reference/#decision-control-format-per-event",
     "source": "guide"
@@ -3236,7 +3236,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-hooks-events-reference-hook-handler-fields",
     "title": "Hook handler fields",
-    "keywords": "hook handler fields claude code hooks events json common fields (all types) field description ------- ------------- , , , , or permission rule syntax to narrow the handler. tool events only ( , , , , common fields all types command hook fields http hook fields mcp tool hook fields prompt hook fields agent hook fields hook type support per event",
+    "keywords": "hook handler fields claude code hooks events json common fields (all types) field description ------- ------------- , , , , or permission rule syntax to narrow the handler. evaluated only on , , , , , common fields all types command hook fields http hook fields mcp tool hook fields prompt hook fields agent hook fields hook type support per event",
     "category": "Core Guides",
     "url": "/guide/hooks-events-reference/#hook-handler-fields",
     "source": "guide"
@@ -5508,7 +5508,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-sandbox-native-5-sandbox-modes",
     "title": "5. Sandbox modes",
-    "keywords": "5 sandbox modes native sandboxing in claude code auto-allow mode behavior : - bash commands automatically approved if they run inside sandbox - commands incompatible with sandbox (e.g., need non-allo auto allow mode what still applies in auto allow mode subagents regular permissions mode switching modes",
+    "keywords": "5 sandbox modes native sandboxing in claude code auto-allow mode auto-allow applies when is . it now defaults to (the setting reference says v2.1.324, the changelog lists the change under 2.1.325) an auto allow mode what still applies in auto allow mode subagents regular permissions mode switching modes",
     "category": "Core Guides",
     "url": "/guide/sandbox-native/#5-sandbox-modes",
     "source": "guide"
@@ -5724,7 +5724,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-settings-reference-environment-variables",
     "title": "Environment variables",
-    "keywords": "environment variables claude code settings reference set in your shell before launching , or configure under the key in to apply to every session. when an env var and an equivalent settings field both ap authentication model selection cloud providers amazon bedrock bedrock mantle google vertex ai microsoft foundry claude platform on aws multi cloud timeouts and limits behavior control context window and compaction telemetry and observability opentelemetry feature toggles prompt caching mcp confi",
+    "keywords": "environment variables claude code settings reference set in your shell before launching , or configure under the key in to apply to every session. when an env var and an equivalent settings field both ap authentication model selection cloud providers amazon bedrock bedrock mantle google vertex ai microsoft foundry claude platform on aws multi cloud timeouts and limits additional feature variables behavior control context window and compaction telemetry and observability opentelemetry feature tog",
     "category": "Core Guides",
     "url": "/guide/settings-reference/#environment-variables",
     "source": "guide"
@@ -6292,7 +6292,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-tools-reference-per-tool-behaviors",
     "title": "Per-tool behaviors",
-    "keywords": "per tool behaviors built in tools reference bash each command runs in a separate process. working directory changes made with carry over to later bash calls in the main session (but not in subag bash edit glob grep lsp monitor v2 1 98 notebookedit powershell read webfetch websearch write workflow dynamic workflows v2 1 154",
+    "keywords": "per tool behaviors built in tools reference bash each command runs in a separate process. working directory changes made with carry over to later bash calls in the main session (but not in subag bash edit glob grep lsp monitor v2 1 98 notebookedit powershell read webfetch websearch write workflow dynamic workflows v2 1 154 code mode experimental charts the easel built in mod",
     "category": "Core Guides",
     "url": "/guide/tools-reference/#per-tool-behaviors",
     "source": "guide"
@@ -8047,6 +8047,14 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
     "keywords": "configure reviews code review claude code feature two files control what claude flags. both are additive on top of the default correctness checks. claude.md claude reads all files in your directory hi claude md review md",
     "category": "Workflows",
     "url": "/guide/workflows/code-review/#configure-reviews",
+    "source": "guide"
+  },
+  {
+    "id": "gc-workflows-code-review-claude-ship-ship-and-steward",
+    "title": "Claude Ship, `/ship`, and `/steward`",
+    "keywords": "claude ship ship and steward code review claude code feature claude ship groups three agents for github pull requests on team and enterprise plans: code review, pr steward (works on failing checks, conflicts, an",
+    "category": "Workflows",
+    "url": "/guide/workflows/code-review/#claude-ship-ship-and-steward",
     "source": "guide"
   },
   {

@@ -141,16 +141,17 @@ const jsonLd = [
           <tr><td><strong>Auto-Memories</strong></td><td>v2.1.32</td><td>Automatic cross-session context capture</td></tr>
           <tr><td><strong>Session Forking</strong></td><td>v2.1.19</td><td>Rewind + create parallel timeline</td></tr>
           <tr><td><strong>LSP Tool</strong></td><td>v2.0.74</td><td>Code intelligence (go-to-def, refs)</td></tr>
-          <tr><td><strong>/code-review</strong></td><td>v2.1.146</td><td>Code review with optional effort level (e.g. <code>/code-review high</code>). /review is an alias; /simplify handles cleanup separately.</td></tr>
+          <tr><td><strong>/code-review</strong></td><td>v2.1.146</td><td>Code review with optional effort level (e.g. <code>/code-review high</code>). /review is an alias; /simplify handles cleanup separately. Since v2.1.333, local reviews follow the root REVIEW.md on the default branch.</td></tr>
           <tr><td><strong>/batch</strong></td><td>v2.1.63</td><td>Spawns 5–30 agents in isolated worktrees, each opens a PR</td></tr>
-          <tr><td><strong>/loop</strong></td><td>v2.1.71</td><td>Recurring scheduler: run any prompt or command on an interval (5m, 10m...) while you work</td></tr>
+          <tr><td><strong>/loop</strong></td><td>v2.1.71</td><td>Recurring scheduler: run any prompt or command on an interval (5m, 10m...); up to 30 days while the session keeps running (v2.1.330+)</td></tr>
           <tr><td><strong>/usage</strong></td><td>v2.1.118</td><td>Usage graph, cost breakdown, favorite model, streak (replaces /cost and /stats)</td></tr>
           <tr><td><strong>/recap</strong></td><td>v2.1.x</td><td>Session recap: structured summary of what was done</td></tr>
           <tr><td><strong>/undo</strong></td><td>v2.1.x</td><td>Undo last change (file-level undo)</td></tr>
           <tr><td><strong>/tui</strong></td><td>v2.1.x</td><td>Terminal UI mode: structured interface for session navigation</td></tr>
           <tr><td><strong>/focus</strong></td><td>v2.1.x</td><td>Toggle the compact focus view in fullscreen mode</td></tr>
           <tr><td><strong>/ultrareview</strong></td><td>v2.1.x</td><td>Cloud multi-agent code review; alias for /code-review ultra</td></tr>
-          <tr><td><strong>Routines</strong></td><td>v2.1.x (Apr 14)</td><td>Cloud automation: schedule recurring agents to run without local session</td></tr>
+          <tr><td><strong>Cloud scheduled tasks</strong></td><td>v2.1.x (Apr 14)</td><td>Formerly labeled routines: schedule sessions in the cloud with /schedule; /routines still works</td></tr>
+          <tr><td><strong>Code Mode</strong></td><td>v2.1.323</td><td>Experimental: set CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 (interactive terminal; account, model and version limits apply)</td></tr>
         </table>
         <div class="tip"><strong>Pro tip</strong>: These aren't "secrets." They're in the <a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md" target="_blank">CHANGELOG</a>. Read it!</div>
       </div>
@@ -165,6 +166,7 @@ const jsonLd = [
           <tr><td>Plan Mode</td><td>No file changes</td><td>Read-only tools</td></tr>
         </table>
         <div class="tip"><strong>Shift+Tab</strong> to switch modes. <a href={permissionModesCard.target}>{permissionModesCard.anchor}</a> for every mode and its limits.</div>
+        <p>Unattended session: <code>"permissions": {"{"}"denyInsteadOfPrompting": true{"}"}</code> (user or managed settings, v2.1.319+) denies calls that would wait on a prompt.</p>
       </div>
 
       <!-- Memory & Settings -->
@@ -228,10 +230,10 @@ const jsonLd = [
           <tr><td>Opus 5.5</td><td>$4 / $20</td><td>medium</td></tr>
           <tr><td>Sonnet 5.5</td><td>$2 / $10</td><td>medium</td></tr>
           <tr><td>Haiku 5.5</td><td>$0.10 / $0.50 (prompts up to 100K tokens)</td><td>medium</td></tr>
-          <tr><td>Fable 5.1</td><td>$10 / $50</td><td>high</td></tr>
+          <tr><td>Fable 5.2</td><td>$8 / $40</td><td>medium</td></tr>
         </table>
-        <p>Standard direct-API rates verified October 27, 2026; Haiku 5.5 costs $0.50 / $2.50 above 100K-token prompts. Provider aliases differ. Opus 5.5 is the direct-service default; organization settings can override it.</p>
-        <p><code>/effort</code> saves levels through xhigh per model. Press s for this session only; max is session-only. Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable always use thinking. The ultrathink keyword adds guidance without changing API effort.</p>
+        <p>Standard direct-API rates verified October 27, 2026; Haiku 5.5 costs $0.50 / $2.50 above 100K-token prompts. Fable 5.2 price from the v2.1.321 changelog. <code>/model fable</code> selects it, except in Claude apps gateway sessions (Fable 5); Fable 5.1 stays selectable by model ID. Provider aliases differ. Opus 5.5 is the direct-service default; organization settings can override it.</p>
+        <p><code>/effort</code> saves levels through xhigh per model. Press s for this session only; max is session-only. Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable always use thinking. The ultrathink keyword asks for deeper reasoning on one turn without changing your session effort setting.</p>
         <p><a href="/guide/ultimate-guide/02-core-workflow/#25-model-selection--thinking-guide">Full model and provider reference</a></p>
       </div>
 
