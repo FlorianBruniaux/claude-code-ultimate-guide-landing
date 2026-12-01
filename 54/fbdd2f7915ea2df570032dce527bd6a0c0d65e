@@ -1,0 +1,39 @@
+CHANGELOG.md
+  s_ec6727357f08e0::t_9f516396b5b20e 7-11
+src/components/global/AnnouncementBanner.astro
+  s_ec6727357f08e0::t_193a79f01234fc 13,19-20,24,27,31
+src/data/guide-content-entries.ts
+  s_2cea0b7e0064f4::t_068f359f7012de 239,343,2095
+src/data/guide-search-entries.ts
+  s_2cea0b7e0064f4::t_0b5113bb5655fe 1006-1029
+src/data/landing-sync.test.ts
+  s_2cea0b7e0064f4::t_399d0b5dc6878a 110-115
+src/data/recap-cards-data.ts
+  s_2cea0b7e0064f4::t_6294c7b4f54b03 43-44,53-54,63-64,71-84,86-107,109-130,139-152,154-175,177-198
+src/data/whitepapers-data.ts
+  s_2cea0b7e0064f4::t_3351599977b6f3 46-47,62-63,78-79,94-95,110-111,126-127,142-143,159-160,175-176,191-192,207-208,224-225,241-242
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "54fbdd2f7915ea2df570032dce527bd6a0c0d65e",
+  "prompts": {},
+  "sessions": {
+    "s_2cea0b7e0064f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ae4b11b-a24a-474d-860c-aeefdb1ac50a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_ec6727357f08e0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a19d4f-990d-70e1-9842-d4dc84bdcda2",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
