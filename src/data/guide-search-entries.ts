@@ -7876,6 +7876,14 @@ export const GUIDE_ENTRIES: GuideSearchEntry[] = [
     "source": "guide"
   },
   {
+    "id": "guide-pr-steward",
+    "title": "PR Steward",
+    "keywords": "pr steward guide workflows code review md#pr steward what know before turning",
+    "category": "Guide > Workflows",
+    "url": "/guide/workflows/code-review/#pr-steward-what-to-know-before-turning-it-on",
+    "source": "guide"
+  },
+  {
     "id": "guide-code-review-outside-github",
     "title": "Code Review Outside Github",
     "keywords": "code review outside github guide workflows code review md#using claude review outside github",

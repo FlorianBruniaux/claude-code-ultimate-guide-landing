@@ -8028,7 +8028,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-workflows-code-review-setup",
     "title": "Setup",
-    "keywords": "setup code review claude code feature an owner of the claude organization turns on code review in admin settings claude code (claude.ai/admin-settings/claude-code). reviews run on anthropi set when reviews run",
+    "keywords": "setup code review claude code feature an owner of the claude organization turns on code review in organization settings claude ship . reviews run on anthropic infrastructure, so no workflo set when reviews run",
     "category": "Workflows",
     "url": "/guide/workflows/code-review/#setup",
     "source": "guide"
@@ -8052,7 +8052,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-workflows-code-review-claude-ship-ship-and-steward",
     "title": "Claude Ship, `/ship`, and `/steward`",
-    "keywords": "claude ship ship and steward code review claude code feature claude ship groups three agents for github pull requests on team and enterprise plans: code review, pr steward (works on failing checks, conflicts, an",
+    "keywords": "claude ship ship and steward code review claude code feature claude ship groups three agents for github pull requests on team and enterprise plans: code review, pr steward (works on failing checks, conflicts, an pr steward what to know before turning it on ship and steward in your session",
     "category": "Workflows",
     "url": "/guide/workflows/code-review/#claude-ship-ship-and-steward",
     "source": "guide"
@@ -8060,7 +8060,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-workflows-code-review-pricing",
     "title": "Pricing",
-    "keywords": "pricing code review claude code feature code review is billed on token usage through usage credits, separately from your plan's included usage , and billed to the organization rather than to",
+    "keywords": "pricing code review claude code feature code review is billed on token usage through usage credits, separately from your plan's included usage , and billed to the organization rather than to which budget each route uses",
     "category": "Workflows",
     "url": "/guide/workflows/code-review/#pricing",
     "source": "guide"
