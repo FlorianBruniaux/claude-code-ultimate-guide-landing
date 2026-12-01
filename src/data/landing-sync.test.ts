@@ -107,12 +107,12 @@ test('Announcement banner keeps at most four links, rotates its id, and announce
   const linkCount = (banner.match(/class=\"ann-link\"/g) ?? []).length
 
   assert.equal(linkCount, 4)
-  assert.match(banner, /const BANNER_ID = 'banner-new-identity-2026-11'/)
-  assert.match(banner, /<span class="ann-badge">NOV 2026<\/span>/)
-  assert.match(banner, /<span class="ann-badge ann-badge--new">New identity<\/span>/)
-  assert.match(banner, /href="\/ai-design-patterns\/" class="ann-link">AI Design Patterns<\/a>/)
-  assert.match(banner, /href="\/guide\/local-vs-cloud-inference\/" class="ann-link">Local vs cloud AI<\/a>/)
-  assert.match(banner, /href="\/guide\/workflows\/spec-first\/#interview-before-the-spec-grill-me" class="ann-link">Grill me<\/a>/)
+  assert.match(banner, /const BANNER_ID = 'banner-december-2026-12'/)
+  assert.match(banner, /<span class="ann-badge">DEC 2026<\/span>/)
+  assert.match(banner, /<span class="ann-badge ann-badge--new">New<\/span>/)
+  assert.match(banner, /href="\/guide\/workflows\/code-review\/#claude-ship-ship-and-steward" class="ann-link">Claude Ship<\/a>/)
+  assert.match(banner, /href="\/guide\/security-hardening\/#december-2026-review" class="ann-link">Security review<\/a>/)
+  assert.match(banner, /href="\/releases\/" class="ann-link">CLI releases<\/a>/)
   assert.match(banner, /href="\/changelog\/" class="ann-link">Changelog &rarr;<\/a>/)
 })
 

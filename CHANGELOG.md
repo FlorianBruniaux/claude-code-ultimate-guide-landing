@@ -4,6 +4,11 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ## [Unreleased]
 
+### Changed
+
+- Announcement banner now reads December 2026 and links to Claude Ship, the December security review and the CLI releases.
+- Whitepaper, recap card, series ZIP and cheatsheet downloads point to the December 1 renders with Inter and JetBrains Mono. The 28 EPUB files are rebuilt.
+
 ### Fixed
 
 - The `smart-explore` example description no longer mentions a tree-sitter script: the guide template now uses regex patterns.

@@ -236,7 +236,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-agent-harness-landscape-core-coding-harnesses",
     "title": "Core coding harnesses",
-    "keywords": "core coding harnesses agent harness landscape the strict map contains 42 runtimes. every name links to its official product page or canonical repository. open-source rows include github stars when creator interviews as supplementary evidence",
+    "keywords": "core coding harnesses agent harness landscape the strict map contains 42 runtimes. every name links to its official product page or canonical repository. open-source rows include github stars when creator interviews as supplementary evidence illustrated anatomy of pi opencode hermes and openclaw",
     "category": "Core Guides",
     "url": "/guide/agent-harness-landscape/#core-coding-harnesses",
     "source": "guide"
@@ -340,7 +340,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-agent-harness-2-the-nine-components",
     "title": "2. The nine components",
-    "keywords": "2 the nine components claude code agent harness engineering these nine components appear across claude code, anthropic sdk, openai agents sdk, langgraph, aws bedrock agentcore, and factory.ai missions. no singl 2 1 while loop engine three loop horizons 2 2 context management context beyond the repository 2 3 tool registry 2 4 sub agent management 2 5 native tools and loadable skills 2 6 session persistence 2 7 dynamic prompt assembly 2 8 lifecycle hooks 2 9 permission enforcement claude code imp",
+    "keywords": "2 the nine components claude code agent harness engineering these nine components appear across claude code, anthropic sdk, openai agents sdk, langgraph, aws bedrock agentcore, and factory.ai missions. no singl 2 1 while loop engine three loop horizons 2 2 context management memory flush before compaction context beyond the repository 2 3 tool registry 2 4 sub agent management 2 5 native tools and loadable skills post turn skill review 2 6 session persistence 2 7 dynamic prompt assembly 2 8 life",
     "category": "Core Guides",
     "url": "/guide/agent-harness/#2-the-nine-components",
     "source": "guide"
@@ -2092,7 +2092,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-claude-code-releases-product-changes-outside-the-cli-changelog-septembe",
     "title": "Product changes outside the CLI changelog (September-October 2026)",
-    "keywords": "product changes outside the cli changelog september october 2026 claude code release history these changes affect claude code users but do not appear in the cli changelog. each was checked on 2026-11-01 against the linked official page. date c",
+    "keywords": "product changes outside the cli changelog september october 2026 claude code release history these changes affect claude code users but do not appear in the cli changelog. each was checked on 2026-11-01 against the linked official page, except",
     "category": "Core Guides",
     "url": "/releases/",
     "source": "guide"

@@ -1004,6 +1004,30 @@ export const GUIDE_ENTRIES: GuideSearchEntry[] = [
     "source": "guide"
   },
   {
+    "id": "guide-agent-harness-memory-flush-before-compaction",
+    "title": "Agent Harness Memory Flush Before Compaction",
+    "keywords": "agent harness memory flush before compaction guide core agent harness md#memory flush before compaction",
+    "category": "Guide",
+    "url": "/guide/agent-harness/#memory-flush-before-compaction",
+    "source": "guide"
+  },
+  {
+    "id": "guide-agent-harness-post-turn-skill-review",
+    "title": "Agent Harness Post Turn Skill Review",
+    "keywords": "agent harness post turn skill review guide core agent harness md#post turn skill review",
+    "category": "Guide",
+    "url": "/guide/agent-harness/#post-turn-skill-review",
+    "source": "guide"
+  },
+  {
+    "id": "guide-agent-harness-anatomy-pi-opencode-hermes-openclaw",
+    "title": "Agent Harness Anatomy Pi Opencode Hermes Openclaw",
+    "keywords": "agent harness anatomy pi opencode hermes openclaw guide ecosystem agent harness landscape md#illustrated anatomy opencode hermes and openclaw",
+    "category": "Guide",
+    "url": "/guide/agent-harness-landscape/#illustrated-anatomy-of-pi-opencode-hermes-and-openclaw",
+    "source": "guide"
+  },
+  {
     "id": "guide-agent-harness-smallest-sufficient",
     "title": "Agent Harness Smallest Sufficient",
     "keywords": "agent harness smallest sufficient guide core agent harness md#7 test distribution and component stacking anti patterns",
