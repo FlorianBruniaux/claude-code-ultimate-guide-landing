@@ -1,0 +1,21 @@
+src/data/guide-content-entries.ts
+  s_9aa7f42eda3c0f::t_3792629f42639e 3,407,727,4383,4743,5551
+src/data/guide-search-entries.ts
+  s_9aa7f42eda3c0f::t_db0aedeb5dc84c 4814-4821
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0f9bb6d2d3144c984ec76420f59a13a2b6e39484",
+  "prompts": {},
+  "sessions": {
+    "s_9aa7f42eda3c0f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d14e4518-7306-4e5d-857e-cfb0cd668905",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
