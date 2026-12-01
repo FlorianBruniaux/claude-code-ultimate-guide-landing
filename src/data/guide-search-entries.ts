@@ -4812,6 +4812,14 @@ export const GUIDE_ENTRIES: GuideSearchEntry[] = [
     "source": "guide"
   },
   {
+    "id": "guide-agent-harness-hugo-lassiege",
+    "title": "Agent Harness Hugo Lassiege",
+    "keywords": "agent harness hugo lassiege guide core agent harness md#operator account from agentic crafters",
+    "category": "Guide",
+    "url": "/guide/agent-harness/#operator-account-from-agentic-crafters",
+    "source": "guide"
+  },
+  {
     "id": "guide-agent-harness-reliability-metrics",
     "title": "Agent Harness Reliability Metrics",
     "keywords": "agent harness reliability metrics guide core agent harness md#operational measures beyond telemetry",
