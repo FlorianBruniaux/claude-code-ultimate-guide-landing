@@ -50,6 +50,24 @@ export const PERSONAL_PROJECTS = [
     "featured": true
   },
   {
+    "id": "deterministic-playbook-runner",
+    "icon": "⚙️",
+    "title": "Deterministic Playbook Runner",
+    "description": "Run approved Markdown file workflows with a deterministic Python engine, isolated workers and verified execution receipts. Alpha for local files on macOS.",
+    "useWhen": "You need to execute reviewed file workflows with approval, ordered operations and checked results. Alpha for local files on macOS.",
+    "format": "Python CLI",
+    "tags": [
+      "Playbooks",
+      "Execution Evidence",
+      "Local Files"
+    ],
+    "href": "https://github.com/FlorianBruniaux/deterministic-playbook-runner",
+    "github": "https://github.com/FlorianBruniaux/deterministic-playbook-runner",
+    "website": null,
+    "route": "secure-validate",
+    "featured": true
+  },
+  {
     "id": "agent-router",
     "icon": "🧭",
     "title": "Agent Router",
@@ -115,9 +133,9 @@ export const PERSONAL_PROJECTS = [
       "Harness",
       "Validation"
     ],
-    "href": "https://github.com/FlorianBruniaux/ctxharness",
+    "href": "https://ctxharness.bruniaux.com/",
     "github": "https://github.com/FlorianBruniaux/ctxharness",
-    "website": null,
+    "website": "https://ctxharness.bruniaux.com/",
     "route": "build-run",
     "featured": false
   },
@@ -358,7 +376,7 @@ export const PERSONAL_PROJECTS = [
     "id": "starmapper",
     "icon": "🗺️",
     "title": "StarMapper",
-    "description": "Map the geography of a GitHub repository's stargazers.",
+    "description": "Explore archived GitHub stargazer maps and map repository contributors.",
     "useWhen": "You want an interactive view of repository audience and geographic reach.",
     "format": "Web app",
     "tags": [
