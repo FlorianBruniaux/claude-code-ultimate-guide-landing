@@ -1,0 +1,21 @@
+src/data/homepage-content.test.ts
+  s_50346d5659eae0::t_355c676d288c27 71-73,78-80
+src/data/personal-projects.generated.ts
+  s_50346d5659eae0::t_0d50fc5b42ed82 52-69,136,138,379
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6e949f47f59da9e289bc4c92d6d90d3cd41eac97",
+  "prompts": {},
+  "sessions": {
+    "s_50346d5659eae0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22ba5-d1f9-7a31-b97a-bed678369df0",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
