@@ -4,6 +4,10 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ## [Unreleased]
 
+### Added
+
+- RSS entry for guide release v3.47.0.
+
 ### Changed
 
 - Announcement banner now reads December 2026 and links to Claude Ship, the December security review and the CLI releases.

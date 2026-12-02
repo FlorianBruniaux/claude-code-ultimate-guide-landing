@@ -31,6 +31,13 @@ export interface RssEntry {
 export const rssEntries: RssEntry[] = [
   {
     type: 'guide_release',
+    title: 'Claude Code Ultimate Guide v3.47.0: Claude Ship and the December security review',
+    date: 'Dec 2, 2026',
+    description: 'Claude Ship, PR Steward and Claude Approvals join the code review pages, the threat database reaches 2.35.0 with a December security review, two agent harness mechanisms are added, and Claude Code tracking reaches v2.1.333. All whitepapers, recap cards and cheatsheets were rebuilt.',
+    link: 'https://github.com/FlorianBruniaux/claude-code-ultimate-guide/releases/tag/v3.47.0',
+  },
+  {
+    type: 'guide_release',
     title: 'Claude Code Ultimate Guide v3.46.0: reviewing agent-written changes',
     date: 'Nov 22, 2026',
     description: "A new page keeps an agent's rationale beside each hunk, copy-paste commands stop naming unpublished packages or piping moving branches into bash, practitioner cases and a day-7 review join the workflows, and Claude Code tracking reaches v2.1.330.",
