@@ -1,4 +1,5 @@
 ---
+import { emailPattern } from '../../scripts/email-validation.mjs'
 import ChapterLabel from '../../components/global/ChapterLabel.astro'
 import Layout from '../../layouts/Layout.astro'
 import PublicationEdition from '../../components/global/PublicationEdition.astro'
@@ -169,10 +170,10 @@ const cardUrls = cardUrlsFr
           <p class="gate-title" id="gate-title">Get the full Technical series as a PDF bundle delivered to your inbox</p>
           <p class="gate-sub">Enter your email to get the full series as a PDF bundle delivered to your inbox.</p>
         </div>
-        <form class="gate-form" id="gate-form" novalidate>
+        <form class="gate-form" id="gate-form">
           <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
           <input type="text" name="firstname" id="gate-firstname" placeholder="Full name (optional)" autocomplete="name" maxlength="100">
-          <input type="email" name="email" id="gate-email" placeholder="you@example.com" required autocomplete="email">
+          <input type="email" maxlength="254" pattern={emailPattern} name="email" id="gate-email" placeholder="you@example.com" required autocomplete="email">
           <input type="url" name="linkedin" id="gate-linkedin" placeholder="LinkedIn profile (optional)" autocomplete="url" maxlength="200">
           <div class="gate-lang-selector">
             <span class="gate-lang-label">PDF:</span>
@@ -206,10 +207,10 @@ const cardUrls = cardUrlsFr
       <div class="coming-soon-msg hidden" id="coming-soon-msg">
         <p>Design series, 14 cards.</p>
         <p class="coming-soon-sub">14 cards on trust calibration, prompting, security, architecture, and agent harness design.</p>
-        <form id="waitlist-form" class="waitlist-form" novalidate>
+        <form id="waitlist-form" class="waitlist-form">
           <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="waitlist-row">
-            <input type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+            <input type="email" maxlength="254" pattern={emailPattern} name="email" placeholder="you@example.com" required autocomplete="email">
             <button type="submit" class="btn btn-primary btn-sm">Notify me</button>
           </div>
         </form>
@@ -293,62 +294,10 @@ const cardUrls = cardUrlsFr
 
 </Layout>
 
-<script define:vars={{ RECAP_BASE_URL, RECAP_SERIES, API_BASE, cardUrlsMapFr: cardUrlsFr, cardUrlsMapEn: cardUrlsEn }}>
+<script define:vars={{ RECAP_SERIES, API_BASE }}>
 // ──────────────────────────────────────────────────────────────────────────────
 // Recap Cards Gating Logic
 // ──────────────────────────────────────────────────────────────────────────────
-
-const LS_SUBSCRIBER = 'cc-subscriber'
-const lsUnlockKey = (s) => `cc-unlocked-${s}`
-
-function isUnlocked(seriesId) {
-  try {
-    return localStorage.getItem(LS_SUBSCRIBER) === '1' ||
-           localStorage.getItem(lsUnlockKey(seriesId)) === '1'
-  } catch { return false }
-}
-
-function setUnlocked(seriesId) {
-  try {
-    localStorage.setItem(lsUnlockKey(seriesId), '1')
-  } catch {}
-}
-
-// Upgrade gated PDF spans to dual FR/EN links for unlocked series
-function upgradeUnlockedPDFs() {
-  document.querySelectorAll('.pdf-gated').forEach(span => {
-    const series = span.dataset.series
-    const cardId = span.dataset.cardId
-    if (!series || !isUnlocked(series)) return
-
-    const urlFr = (span.dataset.urlFr) || cardUrlsMapFr[cardId]
-    const urlEn = (span.dataset.urlEn) || cardUrlsMapEn[cardId]
-    if (!urlFr && !urlEn) return
-
-    const frag = document.createDocumentFragment()
-
-    if (urlFr) {
-      const aFr = document.createElement('a')
-      aFr.href = urlFr
-      aFr.className = 'pdf-pill pdf-fr'
-      aFr.setAttribute('download', '')
-      aFr.setAttribute('aria-label', `Download FR PDF`)
-      aFr.innerHTML = span.innerHTML.replace('PDF', 'FR')
-      frag.appendChild(aFr)
-    }
-    if (urlEn) {
-      const aEn = document.createElement('a')
-      aEn.href = urlEn
-      aEn.className = 'pdf-pill pdf-en'
-      aEn.setAttribute('download', '')
-      aEn.setAttribute('aria-label', `Download EN PDF`)
-      aEn.innerHTML = span.innerHTML.replace('PDF', 'EN')
-      frag.appendChild(aEn)
-    }
-
-    span.parentNode.replaceChild(frag, span)
-  })
-}
 
 // Gate banner state
 let activeSeries = null  // 'T' | 'M' | 'C' | null (null = "All" tab)
@@ -380,98 +329,6 @@ const comingSoon = document.getElementById('coming-soon-msg')
 
 function seriesData(id) {
   return RECAP_SERIES.find(s => s.id === id)
-}
-
-function showUnlockedBanner(seriesIds) {
-  const gateUnlocked = document.getElementById('gate-unlocked')
-  const gateUnlockedLinks = document.getElementById('gate-unlocked-links')
-  const gateUnlockedTitle = document.getElementById('gate-unlocked-title')
-  const gateUnlockedSub = document.getElementById('gate-unlocked-sub')
-  const gateUnlockedDesign = document.getElementById('gate-unlocked-design')
-  const gateUnlockedDesignLinks = document.getElementById('gate-unlocked-design-links')
-  const gateIcon = gateBanner.querySelector('.gate-icon')
-  const gateTextEl = gateBanner.querySelector('.gate-text')
-
-  if (!gateUnlocked || !gateUnlockedLinks) return
-
-  // Switch icon to green checkmark
-  if (gateIcon) {
-    gateIcon.textContent = '✓'
-    gateIcon.classList.add('gate-icon--unlocked')
-  }
-
-  // Hide the locked text (title + subtitle)
-  if (gateTextEl) gateTextEl.classList.add('hidden')
-
-  // Update unlocked header text
-  const names = seriesIds.map(function(id) { return seriesData(id) ? seriesData(id).name : null }).filter(Boolean)
-  if (gateUnlockedTitle) {
-    gateUnlockedTitle.textContent = names.length > 1
-      ? names.join(' + ') + ' series unlocked'
-      : names[0] + ' series unlocked'
-  }
-  if (gateUnlockedSub) {
-    gateUnlockedSub.textContent = 'Download your PDF bundles below'
-  }
-
-  // Populate ZIP download buttons
-  gateUnlockedLinks.innerHTML = ''
-  for (var i = 0; i < seriesIds.length; i++) {
-    var sid = seriesIds[i]
-    var s = seriesData(sid)
-    if (!s) continue
-    if (s.hashedZipFr) {
-      var aFr = document.createElement('a')
-      aFr.href = RECAP_BASE_URL + '/' + s.hashedZipFr
-      aFr.className = 'zip-dl-btn'
-      aFr.setAttribute('download', '')
-      aFr.setAttribute('aria-label', 'Download ' + s.name + ' FR PDF bundle')
-      aFr.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/></svg>' + s.name + ' FR'
-      gateUnlockedLinks.appendChild(aFr)
-    }
-    if (s.hashedZipEn) {
-      var aEn = document.createElement('a')
-      aEn.href = RECAP_BASE_URL + '/' + s.hashedZipEn
-      aEn.className = 'zip-dl-btn'
-      aEn.setAttribute('download', '')
-      aEn.setAttribute('aria-label', 'Download ' + s.name + ' EN PDF bundle')
-      aEn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/></svg>' + s.name + ' EN'
-      gateUnlockedLinks.appendChild(aEn)
-    }
-  }
-
-  // Show Design free cards section (when "All" tab or Design relevant)
-  if (gateUnlockedDesign && gateUnlockedDesignLinks) {
-    var designCards = [
-      { id: 'c01-trust-calibration', label: 'Trust Calibration' },
-      { id: 'c02-prompting-basics', label: 'Prompting Basics' },
-      { id: 'c03-xml-prompting-anchors', label: 'XML Anchors' },
-    ]
-    gateUnlockedDesignLinks.innerHTML = ''
-    var hasDesignLinks = false
-    for (var j = 0; j < designCards.length; j++) {
-      var dc = designCards[j]
-      var urlFr = cardUrlsMapFr[dc.id]
-      var urlEn = cardUrlsMapEn[dc.id]
-      if (!urlFr && !urlEn) continue
-      hasDesignLinks = true
-      var lang = urlEn ? urlEn : urlFr
-      var designA = document.createElement('a')
-      designA.href = urlFr || urlEn
-      designA.className = 'zip-dl-btn zip-dl-btn--design'
-      designA.setAttribute('download', '')
-      designA.setAttribute('aria-label', 'Download ' + dc.label + ' FR PDF')
-      designA.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/></svg>' + dc.label
-      gateUnlockedDesignLinks.appendChild(designA)
-    }
-    if (hasDesignLinks) {
-      gateUnlockedDesign.classList.remove('hidden')
-    }
-  }
-
-  if (gateForm) gateForm.classList.add('hidden')
-  gateUnlocked.classList.remove('hidden')
-  gateBanner.classList.remove('hidden')
 }
 
 function resetBannerState() {
@@ -510,27 +367,17 @@ function updateGateBanner(filter) {
 
   // Specific released series (not Design, no ZIP yet)
   if (series && series.released && sid !== 'C') {
-    if (!isUnlocked(sid)) {
-      gateBanner.classList.remove('hidden')
-      if (gateTitle) gateTitle.textContent = `Get the full ${series.name} series as a PDF bundle delivered to your inbox`
-      resetGateForm()
-    } else {
-      showUnlockedBanner([sid])
-    }
+    gateBanner.classList.remove('hidden')
+    if (gateTitle) gateTitle.textContent = `Get the full ${series.name} series as a PDF bundle delivered to your inbox`
+    resetGateForm()
     return
   }
 
   // "All" tab
   if (!sid) {
-    const tLocked = !isUnlocked('T')
-    const mLocked = !isUnlocked('M')
-    if (tLocked || mLocked) {
-      gateBanner.classList.remove('hidden')
-      if (gateTitle) gateTitle.textContent = `Get the full PDF bundles: Technical + Methodology + Design series`
-      resetGateForm()
-    } else {
-      showUnlockedBanner(['T', 'M', 'C'])
-    }
+    gateBanner.classList.remove('hidden')
+    if (gateTitle) gateTitle.textContent = `Get the full PDF bundles: Technical + Methodology + Design series`
+    resetGateForm()
     return
   }
 
@@ -559,16 +406,8 @@ if (gateForm) {
       return
     }
 
-    // Determine which series to send (for "all" tab, send the first locked one then the other)
-    const seriesesToSend = activeSeries
-      ? [activeSeries].filter(s => !isUnlocked(s))
-      : ['T', 'M'].filter(s => !isUnlocked(s))
-
-    if (seriesesToSend.length === 0) {
-      gateBanner.classList.add('hidden')
-      upgradeUnlockedPDFs()
-      return
-    }
+    // Each request emails the selected bundles, including for previous subscribers.
+    const seriesesToSend = activeSeries ? [activeSeries] : ['T', 'M']
 
     setLoading(true)
 
@@ -609,9 +448,7 @@ if (gateForm) {
           }),
         })
         const data = await res.json()
-        if (data.success) {
-          setUnlocked(sid)
-        } else {
+        if (!res.ok || data.success !== true || 'downloadUrl' in data) {
           errors.push(data.error || 'Request failed')
         }
       } catch {
@@ -626,9 +463,6 @@ if (gateForm) {
       return
     }
 
-    // Set shared subscriber flag
-    try { localStorage.setItem(LS_SUBSCRIBER, '1') } catch {}
-
     // Fire GA event
     try {
       if (typeof gtag !== 'undefined') {
@@ -640,7 +474,6 @@ if (gateForm) {
     } catch {}
 
     showSuccess('Check your inbox. The PDF bundle is on its way!')
-    upgradeUnlockedPDFs()
 
     // Hide banner after short delay
     setTimeout(() => {
@@ -717,9 +550,6 @@ document.querySelectorAll('.gate-lang-btn').forEach(btn => {
     })
   })
 })
-
-// ── Init ─────────────────────────────────────────────────────────────────────
-upgradeUnlockedPDFs()
 
 // ── Waitlist form (Design series) ────────────────────────────────────────────
 const waitlistForm = document.getElementById('waitlist-form')

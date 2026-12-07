@@ -1,4 +1,5 @@
 ---
+import { emailPattern } from '../../scripts/email-validation.mjs'
 import Layout from '../../layouts/Layout.astro'
 import PublicationEdition from '../../components/global/PublicationEdition.astro'
 import { getCollection, render } from 'astro:content'
@@ -116,7 +117,7 @@ const jsonLd = [
             )}
           </div>
         ) : (
-          <!-- Gated: same visual as direct access, but buttons scroll to gate; JS upgrades to download links after unlock -->
+          <!-- Gated PDF buttons request delivery by email, including for previous subscribers. -->
           <div
             id="slug-pdf-btn"
             class="pdf-lang-group pdf-lang-group--gated"
@@ -159,9 +160,9 @@ const jsonLd = [
           <div class="content-gate-inner">
             <p class="content-gate-msg">Enter your email to read the full card and get the complete PDF bundle.</p>
             <p class="content-gate-note">All content is free and open-source. We just ask for your email.</p>
-            <form id="content-gate-form" class="content-gate-form" novalidate>
+            <form id="content-gate-form" class="content-gate-form">
               <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-              <input type="email" name="email" id="content-gate-email" placeholder="you@example.com" required autocomplete="email">
+              <input type="email" maxlength="254" pattern={emailPattern} name="email" id="content-gate-email" placeholder="you@example.com" required autocomplete="email">
               <input type="url" name="linkedin" id="content-gate-linkedin" placeholder="LinkedIn profile (optional)" autocomplete="url" maxlength="200">
               <div class="gate-lang-selector">
                 <span class="gate-lang-label">PDF:</span>
@@ -220,7 +221,7 @@ const jsonLd = [
 
 </Layout>
 
-<script define:vars={{ seriesId, cardHashedUrl, cardHashedUrlFr, cardHashedUrlEn, API_BASE, isDirectAccess }}>
+<script define:vars={{ seriesId, API_BASE, isDirectAccess }}>
   const LS_SUBSCRIBER = 'cc-subscriber'
   const lsUnlockKey = (s) => `cc-unlocked-${s}`
 
@@ -236,34 +237,8 @@ const jsonLd = [
   const pdfBtn = document.getElementById('slug-pdf-btn')
 
   function unlock() {
-    // Remove blur/truncation from prose
+    // Reading online remains available after the request. PDF delivery stays in email.
     if (prose) prose.classList.remove('is-locked')
-    // Hide content gate
-    if (contentGate) contentGate.style.display = 'none'
-    // Upgrade PDF button to direct link
-    upgradePdfBtn()
-  }
-
-  function upgradePdfBtn() {
-    if (!pdfBtn) return
-    const urlFr = pdfBtn.dataset.hashedUrlFr || cardHashedUrlFr
-    const urlEn = pdfBtn.dataset.hashedUrlEn || cardHashedUrlEn
-    if (!urlFr && !urlEn) return
-
-    // Replace gated buttons with direct download links (keep same wrapper div)
-    pdfBtn.classList.remove('pdf-lang-group--gated')
-    const triggers = pdfBtn.querySelectorAll('.gate-lang-trigger')
-    triggers.forEach(btn => {
-      const lang = btn.dataset.lang
-      const url = lang === 'fr' ? urlFr : urlEn
-      if (!url) { btn.remove(); return }
-      const a = document.createElement('a')
-      a.href = url
-      a.className = btn.className.replace('gate-lang-trigger', '').trim()
-      a.setAttribute('download', '')
-      a.textContent = btn.textContent
-      pdfBtn.replaceChild(a, btn)
-    })
   }
 
   // Direct access cards: nothing to gate
@@ -273,27 +248,27 @@ const jsonLd = [
     } else {
       // Apply locked state: truncate + blur prose
       if (prose) prose.classList.add('is-locked')
+    }
 
-      // FR/EN gate trigger buttons: pre-select lang, scroll to gate
-      if (pdfBtn) {
-        pdfBtn.querySelectorAll('.gate-lang-trigger').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const lang = btn.dataset.lang
-            // Pre-select the corresponding radio
-            const radio = document.getElementById(`gate-lang-${lang}`)
-            if (radio) radio.checked = true
-            // Sync active state on gate-lang-btn buttons in the form
-            document.querySelectorAll('.gate-lang-btn').forEach(b => {
-              b.classList.toggle('gate-lang-btn--active', b.dataset.lang === lang)
-              b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false')
-            })
-            if (contentGate) {
-              contentGate.scrollIntoView({ behavior: 'smooth', block: 'center' })
-              document.getElementById('content-gate-email')?.focus()
-            }
+    // FR/EN gate trigger buttons: pre-select lang, scroll to gate
+    if (pdfBtn) {
+      pdfBtn.querySelectorAll('.gate-lang-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const lang = btn.dataset.lang
+          // Pre-select the corresponding radio
+          const radio = document.getElementById(`gate-lang-${lang}`)
+          if (radio) radio.checked = true
+          // Sync active state on gate-lang-btn buttons in the form
+          document.querySelectorAll('.gate-lang-btn').forEach(b => {
+            b.classList.toggle('gate-lang-btn--active', b.dataset.lang === lang)
+            b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false')
           })
+          if (contentGate) {
+            contentGate.scrollIntoView({ behavior: 'smooth', block: 'center' })
+            document.getElementById('content-gate-email')?.focus()
+          }
         })
-      }
+      })
     }
   }
 
@@ -345,7 +320,7 @@ const jsonLd = [
 
         if (submitBtn) { submitBtn.disabled = false; submitBtn.querySelector('.submit-label').classList.remove('hidden'); submitBtn.querySelector('.submit-spinner').classList.add('hidden') }
 
-        if (data.success) {
+        if (res.ok && data.success === true && !('downloadUrl' in data)) {
           try {
             localStorage.setItem(lsUnlockKey(seriesId), '1')
             localStorage.setItem(LS_SUBSCRIBER, '1')
