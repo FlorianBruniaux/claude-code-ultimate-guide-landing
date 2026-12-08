@@ -2644,7 +2644,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-data-privacy-3-protective-measures",
     "title": "3. Protective measures",
-    "keywords": "3 protective measures claude code privacy data retention immediate actions 3.1 configure file exclusions in , use to block access to sensitive files: note : the old and settings were deprecated in october 20 immediate actions 3 1 configure file exclusions 3 2 use security hooks 3 3 opt out of telemetry and error reporting mcp best practices reversible tokenization at the model boundary for teams",
+    "keywords": "3 protective measures claude code privacy data retention immediate actions 3.1 configure file exclusions in , use to block access to sensitive files: note : the old and settings were deprecated in october 20 immediate actions 3 1 configure file exclusions 3 2 use security hooks 3 3 opt out of telemetry and error reporting mcp best practices reversible tokenization at the model boundary inference intermediaries and canary monitoring for teams",
     "category": "Core Guides",
     "url": "/guide/data-privacy/#3-protective-measures",
     "source": "guide"

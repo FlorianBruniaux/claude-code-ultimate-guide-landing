@@ -4,6 +4,10 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ## [Unreleased]
 
+### Inference privacy and canary monitoring
+
+- Refresh the generated guide search indexes for the canary-monitoring subsection. The guide documents synthetic checks, scanner false positives, retention-policy scope and attribution limits, without claiming a reproduced provider breach.
+
 ### DevFest integration
 
 - Normalize hyphens consistently during search scoring so `contract-first`, `contract first` and a nonbreaking-hyphen spelling find the new local workflow. Add a regression against the generated search payload.

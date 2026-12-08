@@ -4252,6 +4252,14 @@ export const GUIDE_ENTRIES: GuideSearchEntry[] = [
     "source": "guide"
   },
   {
+    "id": "guide-data-privacy-canary-monitoring",
+    "title": "Data Privacy Canary Monitoring",
+    "keywords": "data privacy canary monitoring guide security data privacy md#inference intermediaries and canary monitoring",
+    "category": "Guide",
+    "url": "/guide/data-privacy/#inference-intermediaries-and-canary-monitoring",
+    "source": "guide"
+  },
+  {
     "id": "guide-data-privacy-guide",
     "title": "Data Privacy Guide",
     "keywords": "data privacy guide guide security data privacy",
