@@ -1,0 +1,37 @@
+src/data/glossary-data.ts
+  s_550058a94af771::t_42aca652a4851e 7,15-23,26,29-33,35,37-38,40-41,46,49-50,53,57,60,64,66-68,70,72,74,77,81-83,86-87,92,95-98,100,106-107,113,116-117,124,127-128,130-135,138,141-142,147,150-151,153-154,157-158,169,171-173,175,177-182,184-185,187-220,226
+src/data/glossary-discovery.test.ts
+  s_550058a94af771::t_f41236e45fdd10 1-26
+src/data/glossary-seo.test.ts
+  s_550058a94af771::t_31d783b3418155 29,33
+src/data/guide-content-entries.ts
+  s_550058a94af771::t_fda57947767573 3,3047,3055,3063,3071,3079,3084-3091,3095,3103,3127,3151,3159,3167,3175,3180-3187,3199
+src/data/guide-search-entries.ts
+  s_550058a94af771::t_60da6a78546236 566-701
+src/data/search-index.ts
+  s_550058a94af771::t_bd4ab0218ae2cd 11,215,805,807
+src/pages/glossary/[slug].astro
+  s_550058a94af771::t_7a223780b3b76b 84
+src/pages/glossary/index.astro
+  s_550058a94af771::t_ff179ee64255f6 21
+src/scripts/glossary-tooltips.test.ts
+  s_550058a94af771::t_6e1ea5872f5c79 281-293
+src/scripts/glossary-tooltips.ts
+  s_550058a94af771::t_6bbfbba9f903b1 7,72,89-91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6f65f58880d9eacd07fc196a86daf850e62909e6",
+  "prompts": {},
+  "sessions": {
+    "s_550058a94af771": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a255f8-3ac3-7692-a1c3-4f73c55ce53f",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
