@@ -4,6 +4,14 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ## [Unreleased]
 
+### DevFest integration
+
+- Normalize hyphens consistently during search scoring so `contract-first`, `contract first` and a nonbreaking-hyphen spelling find the new local workflow. Add a regression against the generated search payload.
+
+- Reuse the shared heading parser in the diagram-link checker instead of resolving an undeclared transitive mdast utility, so the existing diagram-link test runs with pnpm dependency isolation.
+
+- Expose the contract-first workflow in guide navigation, the HTML sitemap, RSS and the examples catalog. Rebuild guide content and both search indexes from the reviewed guide sources, retaining the separate simulation and real-provider evidence boundaries.
+
 ### Added
 
 - RSS entry for guide release v3.47.0.

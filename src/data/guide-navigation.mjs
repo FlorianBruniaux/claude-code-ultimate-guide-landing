@@ -187,6 +187,7 @@ export const guideSections = [
     desc: 'Runnable patterns for planning, implementation, review, and delegation.',
     links: [
       { title: 'All Workflows', href: '/guide/workflows/', desc: 'Browse the complete workflow index.', time: 'Index' },
+      { title: 'Contract-First Agent Development', href: '/guide/workflows/contract-first-agent-development/', desc: 'Generate from a contract, exercise simulated scenarios, then qualify the real provider.', time: 'Workflow' },
       { title: 'TDD with Claude', href: '/guide/workflows/tdd-with-claude/', desc: 'Test-driven development with an agent.', time: '15 min' },
       { title: 'Spec-First', href: '/guide/workflows/spec-first/', desc: 'Intent, specification, plan, and implementation gates.', time: '20 min' },
       { title: 'Plan-Driven', href: '/guide/workflows/plan-driven/', desc: 'Use planning as an explicit control boundary.', time: '15 min' },

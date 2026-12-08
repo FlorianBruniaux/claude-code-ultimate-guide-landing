@@ -161,3 +161,11 @@ test('a misspelled query gets close index words as suggestions', () => {
   assert.deepEqual(suggestQueries(entries, 'hoks skils'), ['hooks skills'])
   assert.deepEqual(suggestQueries(entries, 'xyzzyqwerty'), [])
 })
+
+
+test('hyphenated contract-first queries find the new local workflow', () => {
+  for (const query of ['contract-first', 'contract first', 'contract\u2011first']) {
+    const hits = groupHits(SEARCH_PAYLOAD, query)
+    assert.ok(hits.some(hit => hit.key === '/guide/workflows/contract-first-agent-development/'), query)
+  }
+})

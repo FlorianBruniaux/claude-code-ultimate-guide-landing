@@ -2,14 +2,13 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
+import { headingIds } from './lib/heading-slug.mjs'
 
 // Reuse Astro's installed Markdown parser and heading slugger, with no new dependency.
 const astroRequire = createRequire(import.meta.resolve('astro'))
 const markdownRequire = createRequire(astroRequire.resolve('@astrojs/markdown-remark'))
 const { unified } = await import(markdownRequire.resolve('unified'))
 const { default: remarkParse } = await import(markdownRequire.resolve('remark-parse'))
-const { default: Slugger } = await import(markdownRequire.resolve('github-slugger'))
-const { toString } = await import(markdownRequire.resolve('mdast-util-to-string'))
 const BASE = 'https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/'
 
 /** Validate diagram Markdown and click links against the selected guide checkout. */
@@ -53,12 +52,7 @@ export function checkDiagramLinks(guideRoot) {
     }
     if (!target.hash) continue
     if (!anchorCache.has(file)) {
-      const slugger = new Slugger()
-      const ids = new Set()
-      walk(parse(file), node => {
-        if (node.type === 'heading') ids.add(slugger.slug(toString(node)))
-        if (node.type === 'html') for (const match of node.value.matchAll(/(?:id|name)=["']([^"']+)["']/g)) ids.add(match[1])
-      })
+      const ids = headingIds(readFileSync(resolve(guideRoot, file), 'utf8'))
       anchorCache.set(file, ids)
     }
     if (!anchorCache.get(file).has(decodeURIComponent(target.hash.slice(1)))) {

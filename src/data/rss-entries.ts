@@ -30,6 +30,13 @@ export interface RssEntry {
 // This file is for guide-side news only: new pages, cards, whitepapers, sections.
 export const rssEntries: RssEntry[] = [
   {
+    type: 'new_page',
+    title: 'Contract-First Agent Development',
+    date: 'Dec 8, 2026',
+    description: 'A workflow for deterministic generation, typed clients and simulated scenarios, with a runnable eight-check teaching example. DevFest operator accounts clarify test protection, evaluation and the separate qualification of real services.',
+    link: 'https://cc.bruniaux.com/guide/workflows/contract-first-agent-development/',
+  },
+  {
     type: 'guide_release',
     title: 'Claude Code Ultimate Guide v3.47.0: Claude Ship and the December security review',
     date: 'Dec 2, 2026',

@@ -55,9 +55,10 @@ export const isOffSite = (url: string): boolean => /^https?:\/\//.test(url)
  * Score an entry against the query. Returns 0 if no match.
  * Higher = more relevant.
  */
+// Treat hyphenated and space-separated topic names as the same search terms.
 /** Lower case without diacritics, so "securite" finds "sécurité" and the reverse. */
 export function foldText(text: string): string {
-  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[-\u2010-\u2015]+/g, ' ').replace(/\s+/g, ' ').toLowerCase()
 }
 
 export function score(entry: Pick<SearchEntry, 'title' | 'keywords' | 'category'>, query: string): number {

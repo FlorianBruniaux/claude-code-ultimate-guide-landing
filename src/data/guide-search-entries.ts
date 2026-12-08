@@ -20,6 +20,70 @@ export const GUIDE_ENTRIES: GuideSearchEntry[] = [
     "source": "guide"
   },
   {
+    "id": "guide-factory-operator-trajectories",
+    "title": "Factory Operator Trajectories",
+    "keywords": "factory operator trajectories guide workflows agentic software factories md#operator accounts three different factory shapes",
+    "category": "Guide > Workflows",
+    "url": "/guide/workflows/agentic-software-factories/#operator-accounts-three-different-factory-shapes",
+    "source": "guide"
+  },
+  {
+    "id": "guide-evaluation-presentation-changes",
+    "title": "Evaluation Presentation Changes",
+    "keywords": "evaluation presentation changes guide roles agent evaluation md#test irrelevant presentation changes",
+    "category": "Guide",
+    "url": "/guide/agent-evaluation/#test-irrelevant-presentation-changes",
+    "source": "guide"
+  },
+  {
+    "id": "guide-sql-collection-without-execution",
+    "title": "Sql Collection Without Execution",
+    "keywords": "sql collection without execution guide roles agent evaluation md#metrics collection not query execution",
+    "category": "Guide",
+    "url": "/guide/agent-evaluation/#metrics-collection-is-not-query-execution",
+    "source": "guide"
+  },
+  {
+    "id": "guide-mcp-server-authorization-boundary",
+    "title": "MCP Server Authorization Boundary",
+    "keywords": "mcp server authorization boundary guide ultimate guide md#tool visibility and server authorization",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md#tool-visibility-and-server-authorization",
+    "source": "guide"
+  },
+  {
+    "id": "guide-skill-distribution-field-case",
+    "title": "Skill Distribution Field Case",
+    "keywords": "skill distribution field case guide ultimate guide md#field case distribution without behavioral evaluation",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md#field-case-distribution-without-behavioral-evaluation",
+    "source": "guide"
+  },
+  {
+    "id": "guide-rendered-user-path-checks",
+    "title": "Rendered User Path Checks",
+    "keywords": "rendered user path checks guide workflows design code md#verify the user path well the screenshot",
+    "category": "Guide > Workflows",
+    "url": "/guide/workflows/design-to-code/#verify-the-user-path-as-well-as-the-screenshot",
+    "source": "guide"
+  },
+  {
+    "id": "guide-contract-first-agent-development",
+    "title": "Contract First Agent Development",
+    "keywords": "contract first agent development guide workflows contract first agent development",
+    "category": "Guide > Workflows",
+    "url": "/guide/workflows/contract-first-agent-development/",
+    "source": "guide"
+  },
+  {
+    "id": "guide-contract-first-local-demo",
+    "title": "Contract First Local Demo",
+    "keywords": "contract first local demo examples workflows contract first demo",
+    "category": "Examples",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/examples/workflows/contract-first-demo.py",
+    "source": "guide"
+  },
+  {
     "id": "guide-computer-use-guide",
     "title": "Computer Use Guide",
     "keywords": "computer use guide guide core computer use",
