@@ -26,11 +26,11 @@ test('prefers a complete first sentence when the rest exceeds the budget', () =>
   )
 })
 
-test('keeps the Lost-in-the-middle citation inside its full explanatory sentence', () => {
+test('keeps the bounded Lost-in-the-middle definition in its explanatory snippet', () => {
   const term = glossaryTerms.find((candidate) => candidate.term === 'Lost-in-the-middle')!
   assert.equal(
     getGlossaryDescription(term),
-    'Lost-in-the-middle: Attention phenomenon (Liu et al. 2023, arXiv:2307.03172) where models show degraded recall for information in the middle of long contexts.',
+    'Lost-in-the-middle: Some models retrieve information less reliably from the middle of a long input than from its ends.',
   )
 })
 

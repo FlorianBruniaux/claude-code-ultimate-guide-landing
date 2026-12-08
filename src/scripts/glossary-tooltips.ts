@@ -4,6 +4,7 @@ export interface TooltipTerm {
   term: string
   definition: string
   slug: string
+  aliases?: string[]
 }
 
 const TOOLTIP_ALLOWLIST = [
@@ -68,6 +69,7 @@ export function resolveTooltipTerms(terms: GlossaryTerm[]): TooltipTerm[] {
       term: definition.term,
       definition: definition.definition,
       slug: normalizeGlossarySlug(definition.term),
+      aliases: definition.aliases,
     }
   })
 }
@@ -84,7 +86,9 @@ function escapeRegExp(value: string): string {
 }
 
 export function createTooltipMatcher(terms: TooltipTerm[], cap = MAX_TOOLTIPS_PER_PAGE) {
-  const termsByText = new Map(terms.map((term) => [term.term.toLowerCase(), term]))
+  const termsByText = new Map(terms.flatMap(term =>
+    [term.term, ...(term.aliases ?? [])].map(name => [name.toLowerCase(), term] as const),
+  ))
   const alternatives = [...termsByText.keys()]
     .sort((left, right) => right.length - left.length)
     .map(escapeRegExp)

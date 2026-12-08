@@ -278,3 +278,16 @@ test('scanning stops once the page cap is reached', () => {
   assert.equal(document.querySelectorAll('.glossary-tooltip-trigger').length, 8)
   assert.ok(checks <= 8, `expected at most 8 eligibility checks, got ${checks}`)
 })
+
+test('matches common aliases once per canonical glossary term', () => {
+  const matcher = createTooltipMatcher(resolveTooltipTerms(glossaryTerms))
+  const result = matcher.match('MCP, Subagent, hooks. MCP (Model Context Protocol), Sub-agent, Hook. XMCP MCP-extra Subagency.')
+  assert.deepEqual(result.matches.map(match => match.term.term), ['MCP (Model Context Protocol)', 'Sub-agent', 'Hook'])
+  assert.deepEqual(result.matches.map(match => match.matchedText), ['MCP', 'Subagent', 'hooks'])
+})
+
+test('does not label repository and evaluation harnesses as runtime harnesses', () => {
+  const matcher = createTooltipMatcher(resolveTooltipTerms(glossaryTerms))
+  assert.deepEqual(matcher.match('Repository harness, evaluation harness, and harness optimizer.').matches, [])
+  assert.equal(matcher.match('A runtime harness runs the loop.').matches[0]?.term.term, 'Agent harness')
+})
