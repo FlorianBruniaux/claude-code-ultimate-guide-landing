@@ -68,13 +68,16 @@ test('the resources hub catalog still lists the cheat sheet and the security dat
   for (const href of ['/guide/', '/cheatsheet/', '/examples/', '/security/', '/quiz/']) assert.ok(hrefs.includes(href), href)
 })
 
-test('the homepage features five canonical projects while the projects hub exposes five routes and 20 projects', () => {
-  assert.equal(FEATURED_PROJECTS.length, 5)
-  assert.equal(RELATED_PROJECTS.length, 20)
+test('the homepage features six canonical projects while the projects hub exposes five routes and 21 projects', () => {
+  assert.equal(FEATURED_PROJECTS.length, 6)
+  assert.equal(RELATED_PROJECTS.length, 21)
   assert.equal(new Set(RELATED_PROJECTS.map((project) => project.route)).size, 5)
   assert.ok(FEATURED_PROJECTS.every((project) => project.featured))
   assert.ok(FEATURED_PROJECTS.some((project) => project.id === 'cc-skill-usage'))
   assert.ok(FEATURED_PROJECTS.some((project) => project.id === 'agent-router'))
+  const dpr = FEATURED_PROJECTS.find((project) => project.id === 'deterministic-playbook-runner')
+  assert.equal(dpr?.href, 'https://github.com/FlorianBruniaux/deterministic-playbook-runner')
+  assert.equal(dpr?.route, 'secure-validate')
   assertUnique(RELATED_PROJECTS.map((project) => project.href), 'project hrefs')
 
   const rtk = RELATED_PROJECTS.find((project) => project.id === 'rtk')

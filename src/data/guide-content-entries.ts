@@ -3044,7 +3044,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-glossary-a",
     "title": "A",
-    "keywords": "a glossary agent teams multiple independent claude code sessions coordinated by a team lead, with a shared task list and peer-to-peer messaging. unlike subagents agent teams agentic loop agent computer interface auto memory auto mode",
+    "keywords": "a glossary agent a system in which a model chooses actions through a loop of instructions, tool calls, observations, and stopping conditions. in claude code, a c agent agent sdk agent teams agent computer interface agentic loop agents md auto memory auto mode",
     "category": "Core Guides",
     "url": "/guide/glossary/#a",
     "source": "guide"
@@ -3052,7 +3052,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-glossary-b",
     "title": "B",
-    "keywords": "b glossary bare mode a startup flag ( ) that skips auto-discovery of hooks, skills, plugins, mcp servers, auto memory, and claude.md. only flags you pass explici bare mode bundled skills",
+    "keywords": "b glossary bare mode the minimal-startup option that skips documented automatic discovery, including project instructions, auto memory, and extension content. ex bare mode bundled skills",
     "category": "Core Guides",
     "url": "/guide/glossary/#b",
     "source": "guide"
@@ -3060,7 +3060,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-glossary-c",
     "title": "C",
-    "keywords": "c glossary channel an mcp server that pushes events into your running session so claude can react to things that happen while you're away from the terminal. chan channel checkpoint claude directory claude md compaction",
+    "keywords": "c glossary directory project or user configuration directories for instructions, rules, settings, skills, hooks, and subagent definitions. main-session auto memo claude directory channel checkpoint claude managed agents claude md code mode compaction context contract first development",
     "category": "Core Guides",
     "url": "/guide/glossary/#c",
     "source": "guide"
@@ -3068,7 +3068,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-glossary-d",
     "title": "D",
-    "keywords": "d glossary dispatch a phone-initiated task router that spawns a claude code session in the desktop app when you send a coding task from the claude mobile app. yo dispatch",
+    "keywords": "d glossary dispatch a phone-initiated task router that spawns a claude code session in the desktop app when you send a coding task from the claude mobile app. yo dispatch dynamic workflows",
     "category": "Core Guides",
     "url": "/guide/glossary/#d",
     "source": "guide"
@@ -3076,15 +3076,23 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-glossary-e",
     "title": "E",
-    "keywords": "e glossary effort level a setting that controls how much of the adaptive-reasoning thinking budget claude uses per turn. higher effort means more thinking tokens effort level extended thinking",
+    "keywords": "e glossary effort level a setting that steers supported adaptive reasoning. available levels and defaults depend on the model and policy. it influences reasoning effort level evaluation evaluation case evaluation judge evaluation rubric extended thinking",
     "category": "Core Guides",
     "url": "/guide/glossary/#e",
     "source": "guide"
   },
   {
+    "id": "gc-glossary-f",
+    "title": "F",
+    "keywords": "f glossary fail-closed refusing a protected action when a required check cannot establish permission, including defined error and timeout cases. a hook needs the fail closed",
+    "category": "Core Guides",
+    "url": "/guide/glossary/#f",
+    "source": "guide"
+  },
+  {
     "id": "gc-glossary-g",
     "title": "G",
-    "keywords": "g glossary graph engineering the design of an agent workflow as an explicit executable graph with versioned state, nodes, edges, routing conditions, joins, check graph engineering",
+    "keywords": "g glossary graph engineering the design of an agent workflow as an explicit executable graph with versioned state, nodes, edges, routing conditions, joins, check graph engineering guardrail",
     "category": "Core Guides",
     "url": "/guide/glossary/#g",
     "source": "guide"
@@ -3092,7 +3100,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-glossary-h",
     "title": "H",
-    "keywords": "h glossary agent harness the runtime around a model that executes an agent loop: it assembles context, exposes tools, applies permissions, preserves or restores agent harness evaluation harness harness model pair harnessability harness optimizer hook",
+    "keywords": "h glossary agent harness the runtime around a model that executes an agent loop: it assembles context, exposes tools, applies permissions, preserves or restores agent harness evaluation harness harness optimizer harness model pair harnessability hook",
     "category": "Core Guides",
     "url": "/guide/glossary/#h",
     "source": "guide"
@@ -3116,7 +3124,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-glossary-m",
     "title": "M",
-    "keywords": "m glossary managed settings a settings file enforced org-wide by it or devops, placed at an os-level path outside . users cannot override or exclude managed sett managed settings meta harness mcp model context protocol mcp tool search",
+    "keywords": "m glossary managed settings a settings file enforced org-wide by it or devops, placed at an os-level path outside . users cannot override or exclude managed sett managed settings mcp model context protocol mcp tool search memory meta harness",
     "category": "Core Guides",
     "url": "/guide/glossary/#m",
     "source": "guide"
@@ -3140,7 +3148,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-glossary-p",
     "title": "P",
-    "keywords": "p glossary permission mode the baseline approval behavior for the session. available modes are , , , , , and . cycle with in the cli or use the mode selector in permission mode permission rule plan mode plugin project trust prompt injection",
+    "keywords": "p glossary permission mode the baseline approval behavior for the session. available modes are , , , , , and . cycle with in the cli or use the mode selector in permission mode permission rule plan mode plugin progressive disclosure project trust prompt injection",
     "category": "Core Guides",
     "url": "/guide/glossary/#p",
     "source": "guide"
@@ -3148,7 +3156,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-glossary-r",
     "title": "R",
-    "keywords": "r glossary repository harness the project-specific layer that makes an agent run repeatably inside a repository: instructions, environment setup, durable state, repository harness remote control rules",
+    "keywords": "r glossary remote control a way to continue a local claude code session from your phone or browser via claude.ai. your code stays on your machine; only the ui is remote control repository harness rules",
     "category": "Core Guides",
     "url": "/guide/glossary/#r",
     "source": "guide"
@@ -3156,7 +3164,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-glossary-s",
     "title": "S",
-    "keywords": "s glossary sandboxing os-level filesystem and network isolation for the bash tool. commands run inside a boundary you define upfront, so claude can work freely w sandboxing scaffold effect session settings layers skill subagent surface",
+    "keywords": "s glossary sandboxing os-level filesystem and network isolation for the bash tool. commands run inside a boundary you define upfront, so claude can work freely w sandboxing scaffold effect session settings layers skill strict tool use structured outputs subagent surface",
     "category": "Core Guides",
     "url": "/guide/glossary/#s",
     "source": "guide"
@@ -3164,9 +3172,17 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-glossary-t",
     "title": "T",
-    "keywords": "t glossary teleport a command ( ) that pulls a cloud claude code session into your local terminal. claude fetches the branch, loads the conversation history, and teleport tool turn",
+    "keywords": "t glossary teleport a command ( ) that pulls a cloud claude code session into your local terminal. claude fetches the branch, loads the conversation history, and teleport tool tool poisoning turn",
     "category": "Core Guides",
     "url": "/guide/glossary/#t",
+    "source": "guide"
+  },
+  {
+    "id": "gc-glossary-u",
+    "title": "U",
+    "keywords": "u glossary ultracode a claude code setting that lets claude orchestrate dynamic workflows for substantive tasks. it is separate from the model’s effort level. so ultracode",
+    "category": "Core Guides",
+    "url": "/guide/glossary/#u",
     "source": "guide"
   },
   {
@@ -3180,7 +3196,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-glossary-w",
     "title": "W",
-    "keywords": "w glossary worktree isolation an isolation mode that runs claude in a separate git worktree under , enabled with the flag or in subagent config. changes stay on worktree isolation",
+    "keywords": "w glossary worktree isolation running work in a separate git working directory and branch. this separates ordinary project edits but does not enforce filesystem, worktree isolation",
     "category": "Core Guides",
     "url": "/guide/glossary/#w",
     "source": "guide"

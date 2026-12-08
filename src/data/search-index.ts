@@ -8,6 +8,7 @@ import { releases } from './releases.ts'
 import { GUIDE_ENTRIES } from './guide-search-entries.ts'
 import { GUIDE_CONTENT_ENTRIES, GUIDE_CONTENT_PAGES } from './guide-content-entries.ts'
 import { glossaryTerms } from './glossary-data.ts'
+import { normalizeGlossarySlug } from '../scripts/glossary-tooltips.ts'
 import { getSectionLinks, navigationSections } from './header-navigation.ts'
 import { guideHighlights } from './guide-navigation.mjs'
 import type { SearchEntry, SearchGroupId, SearchPageInfo, SearchPayload, SearchRoute } from '../scripts/search-model.ts'
@@ -211,7 +212,7 @@ const pageEntries: SearchEntry[] = [
   },
   {
     id: 'page-glossary',
-    title: 'Glossary: 130+ Terms Defined',
+    title: `Glossary: ${glossaryTerms.length} Terms Defined`,
     keywords: 'glossary terms definitions vocabulary concepts patterns claude code reference',
     category: 'Pages',
     url: '/glossary/',
@@ -801,10 +802,9 @@ const guideSpotlightEntries: SearchEntry[] = [
 const glossaryEntries: SearchEntry[] = glossaryTerms.map(t => ({
   id: `glossary-${t.term.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
   title: t.term,
-  keywords: `${t.term.toLowerCase()} ${t.category.toLowerCase()} ${t.subcategory.toLowerCase()} glossary definition`,
+  keywords: `${t.term.toLowerCase()} ${(t.aliases ?? []).join(' ').toLowerCase()} ${t.category.toLowerCase()} ${t.subcategory.toLowerCase()} glossary definition`,
   category: `Glossary › ${t.category}`,
-  // Same grouping as groupByLetter(): non-letters go under `#` (CX-01).
-  url: `/glossary/#letter-${encodeURIComponent(/[a-zA-Z]/.test(t.term[0]) ? t.term[0].toUpperCase() : '#')}`,
+  url: `/glossary/${normalizeGlossarySlug(t.term)}/`,
   source: 'landing' as const,
 }))
 

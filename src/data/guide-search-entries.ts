@@ -628,6 +628,142 @@ export const GUIDE_ENTRIES: GuideSearchEntry[] = [
     "source": "guide"
   },
   {
+    "id": "guide-glossary-agent-sdk",
+    "title": "Glossary Agent SDK",
+    "keywords": "glossary agent sdk guide core glossary md#agent sdk",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/glossary.md#agent-sdk",
+    "source": "guide"
+  },
+  {
+    "id": "guide-glossary-agents-md",
+    "title": "Glossary Agents Md",
+    "keywords": "glossary agents md guide core glossary md#agentsmd",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/glossary.md#agentsmd",
+    "source": "guide"
+  },
+  {
+    "id": "guide-glossary-code-mode",
+    "title": "Glossary Code Mode",
+    "keywords": "glossary code mode guide core glossary md#code mode",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/glossary.md#code-mode",
+    "source": "guide"
+  },
+  {
+    "id": "guide-glossary-dynamic-workflows",
+    "title": "Glossary Dynamic Workflows",
+    "keywords": "glossary dynamic workflows guide core glossary md#dynamic workflows",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/glossary.md#dynamic-workflows",
+    "source": "guide"
+  },
+  {
+    "id": "guide-glossary-ultracode",
+    "title": "Glossary Ultracode",
+    "keywords": "glossary ultracode guide core glossary md#ultracode",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/glossary.md#ultracode",
+    "source": "guide"
+  },
+  {
+    "id": "guide-glossary-evaluation",
+    "title": "Glossary Evaluation",
+    "keywords": "glossary evaluation guide core glossary md#evaluation",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/glossary.md#evaluation",
+    "source": "guide"
+  },
+  {
+    "id": "guide-glossary-evaluation-case",
+    "title": "Glossary Evaluation Case",
+    "keywords": "glossary evaluation case guide core glossary md#evaluation case",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/glossary.md#evaluation-case",
+    "source": "guide"
+  },
+  {
+    "id": "guide-glossary-evaluation-rubric",
+    "title": "Glossary Evaluation Rubric",
+    "keywords": "glossary evaluation rubric guide core glossary md#evaluation rubric",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/glossary.md#evaluation-rubric",
+    "source": "guide"
+  },
+  {
+    "id": "guide-glossary-evaluation-judge",
+    "title": "Glossary Evaluation Judge",
+    "keywords": "glossary evaluation judge guide core glossary md#evaluation judge",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/glossary.md#evaluation-judge",
+    "source": "guide"
+  },
+  {
+    "id": "guide-glossary-mcp-client-roles",
+    "title": "Glossary MCP Client Roles",
+    "keywords": "glossary mcp client roles guide core glossary md#mcp model context protocol",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/glossary.md#mcp-model-context-protocol",
+    "source": "guide"
+  },
+  {
+    "id": "guide-glossary-structured-outputs",
+    "title": "Glossary Structured Outputs",
+    "keywords": "glossary structured outputs guide core glossary md#structured outputs",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/glossary.md#structured-outputs",
+    "source": "guide"
+  },
+  {
+    "id": "guide-glossary-strict-tool-use",
+    "title": "Glossary Strict Tool Use",
+    "keywords": "glossary strict tool use guide core glossary md#strict tool use",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/glossary.md#strict-tool-use",
+    "source": "guide"
+  },
+  {
+    "id": "guide-glossary-guardrail",
+    "title": "Glossary Guardrail",
+    "keywords": "glossary guardrail guide core glossary md#guardrail",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/glossary.md#guardrail",
+    "source": "guide"
+  },
+  {
+    "id": "guide-glossary-fail-closed",
+    "title": "Glossary Fail Closed",
+    "keywords": "glossary fail closed guide core glossary md#fail closed",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/glossary.md#fail-closed",
+    "source": "guide"
+  },
+  {
+    "id": "guide-glossary-contract-first",
+    "title": "Glossary Contract First",
+    "keywords": "glossary contract first guide core glossary md#contract first development",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/glossary.md#contract-first-development",
+    "source": "guide"
+  },
+  {
+    "id": "guide-glossary-managed-agents",
+    "title": "Glossary Managed Agents",
+    "keywords": "glossary managed agents guide core glossary md#claude managed agents",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/glossary.md#claude-managed-agents",
+    "source": "guide"
+  },
+  {
+    "id": "guide-glossary-progressive-disclosure",
+    "title": "Glossary Progressive Disclosure",
+    "keywords": "glossary progressive disclosure guide core glossary md#progressive disclosure",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/glossary.md#progressive-disclosure",
+    "source": "guide"
+  },
+  {
     "id": "guide-ai-concept-boundaries",
     "title": "AI Concept Boundaries",
     "keywords": "ai concept boundaries guide core concept boundaries",
