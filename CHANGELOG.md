@@ -4,6 +4,10 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ## [Unreleased]
 
+### Guide search synchronization
+
+- Refresh generated section search keywords from the current guide through Claude Code 2.1.340. Preserve discovery of the inference privacy and canary-monitoring subsection.
+
 ### Inference privacy and canary monitoring
 
 - Refresh the generated guide search indexes for the canary-monitoring subsection. The guide documents synthetic checks, scanner false positives, retention-policy scope and attribution limits, without claiming a reproduced provider breach.
