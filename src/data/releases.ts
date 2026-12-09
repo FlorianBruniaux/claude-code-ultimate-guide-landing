@@ -18,8 +18,90 @@ export interface BreakingChange {
 
 export const releases: Release[] = [
   {
-    version: 'v2.1.333',
+    version: 'v2.1.340',
     date: LATEST_CLAUDE_CODE_RELEASE_DATE,
+    highlights: [
+      "lockedEffortLevel managed setting lets admins lock the effort level, and /login offers Google sign-in to Vertex AI organizations managed in the Enterprise Admin Console",
+      "Computer use on macOS 15 or later works in the background (\"How Claude uses the apps you allow\" in /config switches back)",
+      "Fixed messages missing from a conversation resumed after a kill, hangs when git doesn't respond, and auto mode refusing many actions a hook had changed",
+    ],
+    breaking: [
+      "Accept edits mode asks before every mv; headless, background and scheduled runs in that mode need an allow rule such as Bash(mv *). Project and plugin skills, commands and agents whose frontmatter is over 64 KB no longer load. Auto mode blocks flagged MCP browser and simulator actions even when a rule allows them. Windows Bash commands treat backslashes as Git Bash does. A Team or Enterprise session usually stops when its login expires. Self-hosted runner sessions use the cloud provider and sign-in command in managed-settings.json.",
+    ],
+    latest: true,
+    initiallyVisible: true,
+  },
+  {
+    version: 'v2.1.339',
+    date: "Dec 7, 2026",
+    highlights: [
+      "⭐ The terminal asks before a conversation continues on a different account or organization (exit, change login or continue in a copy), with a \"don't ask again\" choice and CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn the dialog off",
+      "Haiku 5.5 in /model on Bedrock, Vertex and Foundry, and Remote Control, /background and /fork in Code Mode",
+      "Warnings that auto mode's built-in safety check is ending for direct and gateway sessions, including what changes for hooks that edit tool input",
+      "Fixed worktrees removed despite fresh work, Edit rewriting line endings in mixed CRLF and LF files, and the first message after a pause or resume being sent and counted twice",
+    ],
+    breaking: [
+      "Binaries are compiled ahead of time: they ignore BUN_INSPECT and most BUN_OPTIONS flags and need a stack limit of at least 540 KB on Linux and macOS; on Linux they may not start with vm.overcommit_memory=2 or some ulimit -d values under 7 GB. Remote Control asks before turning on by default, and getting it back where it is now off means removing disableRemoteControl: true. Numeric env vars read 64k as 64000 and ignore durations such as 60s. Permission prompts wait while you have an unsent message. Self-hosted runners get several breaking config changes.",
+    ],
+    initiallyVisible: true,
+  },
+  {
+    version: 'v2.1.337',
+    date: "Dec 4, 2026",
+    highlights: [
+      "/plugin install accepts a git address (git@, https:// or owner/repo) and makes the plugin usable right away",
+      "\"Run in background\" for a running skill in Desktop, cloud and Remote Control sessions (background: false in frontmatter keeps it in the conversation)",
+      "Most warnings, errors and notices in the conversation start with a ∷ mark",
+      "Fixed --allowedTools and --tools launches stopping on old tool names or a bare * (regression in 2.1.333), and /code-review skipping some REVIEW.md rules",
+    ],
+    breaking: [
+      "claude -p and SDK runs end with is_error: true and exit 1 when auto mode could not check an action (CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1 opts out). ← and /background refuse a session that uses CLAUDE_CODE_OAUTH_TOKEN from the shell when the saved login belongs to another organization.",
+    ],
+    initiallyVisible: true,
+  },
+  {
+    version: 'v2.1.336',
+    date: "Dec 3, 2026",
+    highlights: [
+      "Enterprise Admin Console organizations can apply hooks and a status line, set base URLs for Bedrock, Mantle, Agent Platform and Foundry, and sign in to a Bedrock proxy through their identity provider",
+      "New allowedAdminConsoleOrgUUIDs managed setting and BASH_DEFAULT_BACKGROUND_TIMEOUT_MS for background shell commands in SDK and cloud sessions",
+      "Glob searches only the folder a pattern names, and WebFetch gives up after 30 seconds without data (CLAUDE_CODE_WEBFETCH_SILENCE_MS)",
+      "Fixed a freeze on edits that change thousands of lines, and worktree exits hanging up to 10 minutes on slow git",
+    ],
+    breaking: [
+      "Status line used_percentage and remaining_percentage count against the auto-compact window, like /context (use total_input_tokens / context_window_size for the full window). Managed hooks, managed MCP servers and credential helpers no longer get an ANTHROPIC_BASE_URL set by an Enterprise Admin Console organization.",
+    ],
+    initiallyVisible: true,
+  },
+  {
+    version: 'v2.1.335',
+    date: "Dec 2, 2026",
+    highlights: [
+      "⭐ claude mcp add --web adds a remote MCP server as a claude.ai connector, and a new Interrupt hook event says who stopped a turn",
+      "In fullscreen, clicking a file path shows the file beside the chat; Tab completes arguments of /model, /effort, /mcp and others",
+      "/claude-api harness-audit finds agent harness code written for older models, and /desktop arrives on Linux",
+      "Fixed ~/.claude.json being reset to defaults after a drive I/O error, and /import destroying a CLAUDE.md not saved as UTF-8",
+    ],
+    breaking: [
+      "In Enterprise Admin Console organizations, local MCP servers stop when \"Allow local MCP servers\" is off unless an admin's allowlist names them. ssh.bitbucket.org is treated as Bitbucket Cloud: update self-hosted runners whose --git-ssh-rewrite lists only those hosts before users' CLIs update. Computer use approvals end after 2 hours without use and always 24 hours after approval.",
+    ],
+    initiallyVisible: true,
+  },
+  {
+    version: 'v2.1.334',
+    date: "Dec 1, 2026",
+    highlights: [
+      "/code-review also follows REVIEW.md files in folders above a committed change",
+      "Search box in /model past 25 models, and an Auto-compact window row in /config",
+      "Fixed requests failing on models that refuse thinking turned off, sessions stuck behind gateways that rewrite API errors, and Code Mode subagents stalling again in 2.1.333",
+    ],
+    breaking: [
+      "Auto-compact's per-model auto setting moves to near 400K on most current 1M models, -p and SDK runs included (rolling out; see /autocompact). Grep applies fewer ignore files in some sessions. Managed PostToolUse hooks whose rewrite a tool can't use make Claude get an error.",
+    ],
+  },
+  {
+    version: 'v2.1.333',
+    date: "Nov 30, 2026",
     highlights: [
       "⭐ Local /code-review follows the root REVIEW.md on the repository's default branch",
       "Claude can stop one running agent of a workflow while the others continue, and /plugin gains a Built-in tab",
@@ -29,8 +111,6 @@ export const releases: Release[] = [
     breaking: [
       "Compaction no longer re-attaches uploaded files, downloads or saved tool results. --allowedTools and --tools stop the launch on some lists given as several values. SDK sessions end background work once the host is gone and no subagent runs (CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 opts out).",
     ],
-    latest: true,
-    initiallyVisible: true,
   },
   {
     version: 'v2.1.332',
@@ -44,7 +124,6 @@ export const releases: Release[] = [
     breaking: [
       "The sonnet alias becomes Sonnet 5.5 on Google Cloud's Agent Platform and Microsoft Foundry (Foundry's opus becomes Opus 5.5 and its default model Sonnet 5.5, which needs a deployment or a pin); on Bedrock Mantle it means Sonnet 5; on Amazon Bedrock it stays Sonnet 4.5. Desktop Code tab OpenTelemetry service.name becomes claude-code-desktop, and computer-use is reserved as a skill name on Macs with computer use on.",
     ],
-    initiallyVisible: true,
   },
   {
     version: 'v2.1.331',
@@ -57,7 +136,6 @@ export const releases: Release[] = [
     breaking: [
       "Announced: on or after November 30, 2026, a future release auto-updates marketplaces in managed extraKnownMarketplaces by default (\"autoUpdate\": false opts one out). A PermissionDenied hook's retry: true now tells Claude to retry only if you asked for the call. On Windows, check registry managed settings before upgrading.",
     ],
-    initiallyVisible: true,
   },
   {
     version: 'v2.1.330',
@@ -71,7 +149,6 @@ export const releases: Release[] = [
     breaking: [
       "More rm commands aimed at the root, home, a top-level folder or the working folder ask for approval, and are refused where nobody can answer. deniedMcpServers name entries hide only the named claude.ai connector; deny its exact URL to block every connector at that URL.",
     ],
-    initiallyVisible: true,
   },
   {
     version: 'v2.1.329',
@@ -84,7 +161,6 @@ export const releases: Release[] = [
     breaking: [
       "In Code Mode, a PreToolUse hook that errors no longer refuses a script's tool call; set \"onFailure\": \"block\" on a hook that must refuse. In new signed-in sessions, most scheduled tasks saved by earlier versions need scheduling again.",
     ],
-    initiallyVisible: true,
   },
   {
     version: 'v2.1.328',
