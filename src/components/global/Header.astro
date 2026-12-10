@@ -138,7 +138,7 @@ const panels = navigationSections.map((section) => {
                               class:list={['intent-link intent-card', isActive && 'is-active']}
                               aria-current={isActive ? 'page' : undefined}
                             >
-                              <span class="intent-link-title">{link.label}</span>
+                              <span class="intent-link-title">{link.label}{link.badge && <span class="intent-link-badge">{link.badge}</span>}</span>
                               <span class="intent-link-description">{link.description}</span>
                             </a>
                           )
@@ -170,6 +170,7 @@ const panels = navigationSections.map((section) => {
                                         </svg>
                                       )}
                                       {link.label}
+                                      {link.badge && <span class="intent-link-badge">{link.badge}</span>}
                                       {link.external && <span aria-hidden="true">↗</span>}
                                     </span>
                                     <span class="intent-link-description">{link.description}</span>
@@ -784,6 +785,24 @@ const panels = navigationSections.map((section) => {
 
   .intent-link-description {
     display: none;
+  }
+
+  /* "New" marker beside a menu label: orange block, ink text, mono caps. */
+  .intent-link-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.05rem 0.35rem;
+    border: 1px solid #171512;
+    border-radius: var(--radius-control);
+    background: var(--action);
+    color: var(--action-ink);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    text-decoration: none;
   }
 
   .all-pages-link {

@@ -1,0 +1,450 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import ChapterLabel from '../../components/global/ChapterLabel.astro'
+import {
+  APRIL_REGRESSION,
+  CHECKLIST,
+  GUIDE_PAGE,
+  INCIDENTS,
+  MILESTONES,
+  MODEL_LAUNCHES,
+  PLANS,
+  POLICY,
+  READ_ON,
+  RELEASE_CADENCE,
+  RESEARCH,
+  RETIRED_MODEL_COUNT,
+  RETIREMENTS,
+  RETIREMENTS_SOURCE,
+  SIGNALS,
+  SURFACES,
+  TRACKED_RELEASES,
+} from '../../data/claude-2026'
+
+const title = 'Claude in 2026: year in review | Claude Code Guide'
+const headline = 'Claude in 2026'
+const description = `What changed for Claude Code users in 2026: ${MODEL_LAUNCHES.length} model launches, ${TRACKED_RELEASES} tracked Claude Code releases, new surfaces, plan changes, security incidents and research, each with a date and a primary source.`
+
+const jsonLd = [
+  {
+    '@type': 'Article',
+    headline: 'Claude in 2026: year in review',
+    description,
+    url: 'https://cc.bruniaux.com/claude-2026/',
+    author: { '@type': 'Person', '@id': 'https://www.florian.bruniaux.com/#person', name: 'Florian BRUNIAUX', url: 'https://github.com/FlorianBruniaux', jobTitle: 'Fractional Chief AI Officer' },
+    publisher: { '@type': 'Organization', '@id': 'https://cc.bruniaux.com/#organization', name: 'Claude Code Ultimate Guide', url: 'https://cc.bruniaux.com' },
+    datePublished: READ_ON,
+    dateModified: READ_ON,
+    inLanguage: 'en',
+    audience: { '@type': 'Audience', audienceType: 'Developers, engineering managers, tech leads' },
+  },
+]
+
+const nav = [
+  { href: '#models', label: 'Models' },
+  { href: '#cadence', label: 'Cadence' },
+  { href: '#claude-code', label: 'Claude Code' },
+  { href: '#surfaces', label: 'Surfaces & plans' },
+  { href: '#security', label: 'Security' },
+  { href: '#checklist', label: 'Checklist' },
+  { href: '#research', label: 'Research' },
+]
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const byMonth = MONTHS.map((label, index) => ({ label, launches: MODEL_LAUNCHES.filter((m) => m.month === index + 1) }))
+const maxCadence = Math.max(...RELEASE_CADENCE.map((m) => m.count))
+const families = [
+  { id: 'opus', label: 'Opus' },
+  { id: 'sonnet', label: 'Sonnet' },
+  { id: 'haiku', label: 'Haiku' },
+  { id: 'fable', label: 'Fable and Mythos' },
+  { id: 'mythos', label: 'Mythos Preview' },
+]
+const isExternal = (href: string) => /^https?:/.test(href)
+---
+
+<Layout title={title} description={description} ogType="article" jsonLd={jsonLd} publishedDate={READ_ON} modifiedDate={READ_ON}>
+
+  <header class="page-hero y26-hero">
+    <div class="container">
+      <p class="y26-kicker">Year in review, read on {READ_ON}</p>
+      <h1>{headline}</h1>
+      <p class="tagline">What Anthropic shipped around Claude and Claude Code this year, and what it changes in your setup. Every row links to its primary source.</p>
+      <dl class="y26-stats">
+        <div><dt>model launches</dt><dd>{MODEL_LAUNCHES.length}</dd></div>
+        <div><dt>Claude Code releases tracked</dt><dd>{TRACKED_RELEASES}</dd></div>
+        <div><dt>models retired</dt><dd>{RETIRED_MODEL_COUNT}</dd></div>
+        <div><dt>security incidents covered</dt><dd>{INCIDENTS.length}</dd></div>
+      </dl>
+      <div class="y26-actions">
+        <a href="#checklist" class="btn btn-primary">What to check in your setup</a>
+        <a href={GUIDE_PAGE} class="btn btn-secondary">Read the sourced guide page</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="subnav" aria-label="On this page" data-subnav>
+    <div class="container subnav-inner">
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    </div>
+  </nav>
+
+  <section class="band band-base y26-section" id="models">
+    <div class="container">
+      <ChapterLabel number="01" label="Models" />
+      <h2 class="section-title">{MODEL_LAUNCHES.length} launches, month by month</h2>
+      <p class="section-subtitle">The default Opus price fell from $5/$25 to $4/$20 per MTok with Opus 5.5. Prices are input / output per MTok on the Anthropic API.</p>
+
+      <ul class="y26-legend" aria-label="Model families">
+        {families.map((f) => <li><span class={`y26-swatch fam-${f.id}`} aria-hidden="true"></span>{f.label}</li>)}
+      </ul>
+
+      <ol class="y26-months">
+        {byMonth.map((m) => (
+          <li class:list={['y26-month', m.launches.length === 0 && 'is-empty']}>
+            <span class="y26-month-label">{m.label}</span>
+            {m.launches.length > 0 && (
+              <ul class="y26-launches">
+                {m.launches.map((l) => (
+                  <li class={`y26-launch fam-${l.family}`}>
+                    <span class="y26-launch-date">{l.date}</span>
+                    <a class="y26-launch-name" href={l.source} target="_blank" rel="noopener noreferrer">{l.name}<span class="sr-only"> (opens in a new tab)</span></a>
+                    {l.price && <span class="y26-launch-price">{l.price}</span>}
+                    <span class="y26-launch-note">{l.note}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
+
+      <div class="y26-two">
+        <article class="brand-card y26-card y26-card-alert">
+          <p class="y26-card-kicker">June 12 to July 1</p>
+          <h3>The Fable 5 suspension</h3>
+          <p>Three days after launch, Anthropic disabled Fable 5 and Mythos 5 for all customers after a US export control directive. Fable 5 returned on July 1, with AWS, Google Cloud and Microsoft Foundry access to follow. A model can disappear on short notice for reasons unrelated to its quality: keep the model ID in one setting so a switch is one change.</p>
+          <p class="y26-src"><a href="https://www.anthropic.com/news/fable-mythos-access" target="_blank" rel="noopener noreferrer">Suspension notice</a> · <a href="https://www.anthropic.com/news/redeploying-fable-5" target="_blank" rel="noopener noreferrer">Redeployment</a></p>
+        </article>
+        <article class="brand-card y26-card">
+          <p class="y26-card-kicker">{RETIRED_MODEL_COUNT} models retired</p>
+          <h3>Retirements</h3>
+          <ul class="y26-retire">
+            {RETIREMENTS.map((r) => <li><span>{r.date}</span>{r.models}</li>)}
+            <li class="is-next"><span>Jan 22, 2027</span>Opus 4.5 (deprecated Nov 23)</li>
+          </ul>
+          <p class="y26-src"><a href={RETIREMENTS_SOURCE} target="_blank" rel="noopener noreferrer">Model deprecations page</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-ink section-wallpaper y26-section" id="cadence">
+    <div class="container">
+      <h2 class="section-title">{TRACKED_RELEASES} Claude Code releases in one year</h2>
+      <p class="section-subtitle">From 2.0.71 on January 1 to 2.1.340 on December 8, as tracked by this guide from npm publication dates. The official changelog adds 2.1.341 on December 9.</p>
+      <figure class="y26-chart">
+        <ol class="y26-bars" aria-label="Releases per month">
+          {RELEASE_CADENCE.map((m) => (
+            <li>
+              <span class="y26-bar-value">{m.count}</span>
+              <span class="y26-bar" style={`--h: ${(m.count / maxCadence) * 100}%`} aria-hidden="true"></span>
+              <span class="y26-bar-label">{m.month}</span>
+            </li>
+          ))}
+        </ol>
+        <figcaption>Releases tracked per month. December counts to December 8.</figcaption>
+      </figure>
+      <p class="y26-more"><a href="/releases/">Open the release history →</a></p>
+    </div>
+  </section>
+
+  <section class="band band-paper section-wallpaper y26-section" id="claude-code">
+    <div class="container">
+      <ChapterLabel number="02" label="Claude Code" />
+      <h2 class="section-title">From the terminal to auto mode, cloud sessions and mods</h2>
+      <p class="section-subtitle">The milestones that change how a session runs. Version numbers come from the guide's release tracking.</p>
+
+      <ol class="y26-timeline">
+        {MILESTONES.map((m) => (
+          <li>
+            <div class="y26-tl-meta">
+              <span class="y26-tl-date">{m.date}</span>
+              {m.version && <code>v{m.version}</code>}
+            </div>
+            <div class="y26-tl-body">
+              <h3>{m.title}</h3>
+              <p>{m.text} <a href={m.source} target={isExternal(m.source) ? '_blank' : undefined} rel={isExternal(m.source) ? 'noopener noreferrer' : undefined}>{m.sourceLabel}</a></p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <article class="brand-card y26-card y26-regression">
+        <p class="y26-card-kicker">Postmortem, April 23</p>
+        <h3>The spring quality regression</h3>
+        <p>Three changes degraded Claude Code, the Claude Agent SDK and Claude Cowork. The API was not affected, and Anthropic reset usage limits for all subscribers. When output quality drops, check the effort level and the Claude Code version before blaming the model.</p>
+        <div class="y26-table-wrap">
+          <table>
+            <thead><tr><th scope="col">Change</th><th scope="col">Shipped</th><th scope="col">Undone</th></tr></thead>
+            <tbody>
+              {APRIL_REGRESSION.rows.map((r) => <tr><td>{r.change}</td><td>{r.shipped}</td><td>{r.undone}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p class="y26-src"><a href={APRIL_REGRESSION.source} target="_blank" rel="noopener noreferrer">Read the postmortem</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band band-base y26-section" id="surfaces">
+    <div class="container">
+      <ChapterLabel number="03" label="Surfaces" />
+      <h2 class="section-title">Surfaces, platform and plans</h2>
+      <p class="section-subtitle">Claude Code and Claude reached Slack, pull requests, the browser and customer networks.</p>
+      <div class="y26-grid">
+        {SURFACES.map((s) => (
+          <article class="brand-card y26-card y26-surface">
+            <p class="y26-card-kicker">{s.date}</p>
+            <h3>{s.name}</h3>
+            <p>{s.text}</p>
+            <p class="y26-src"><a href={s.source} target="_blank" rel="noopener noreferrer">{s.sourceLabel}</a></p>
+          </article>
+        ))}
+      </div>
+
+      <h3 class="y26-h3">Plans and limits</h3>
+      <ul class="y26-rows">
+        {PLANS.map((p) => (
+          <li><span class="y26-row-date">{p.date}</span><span>{p.text} <a href={p.source} target="_blank" rel="noopener noreferrer">{p.sourceLabel}</a></span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band-ink section-wallpaper y26-section" id="security">
+    <div class="container">
+      <ChapterLabel number="04" label="Security" />
+      <h2 class="section-title">Incidents, campaigns and policy</h2>
+      <p class="section-subtitle">Install Claude Code only from Anthropic's own channels, pin versions in shared environments, and treat instruction files in a cloned repository as untrusted input.</p>
+      <div class="y26-grid y26-grid-4">
+        {INCIDENTS.map((i) => (
+          <article class="brand-card y26-card">
+            <p class="y26-card-kicker">{i.date}</p>
+            <h3>{i.title}</h3>
+            <p>{i.text}</p>
+            <p class="y26-src"><a href={i.source} target="_blank" rel="noopener noreferrer">{i.sourceLabel}</a></p>
+          </article>
+        ))}
+      </div>
+      <h3 class="y26-h3">Policy and data</h3>
+      <ul class="y26-rows">
+        {POLICY.map((p) => (
+          <li><span class="y26-row-date">{p.date}</span><span><strong>{p.title}.</strong> {p.text} <a href={p.source} target="_blank" rel="noopener noreferrer">{p.sourceLabel}</a></span></li>
+        ))}
+      </ul>
+      <p class="y26-more"><a href="/security/">Open the security hub →</a></p>
+    </div>
+  </section>
+
+  <section class="band band-accent section-wallpaper y26-section" id="checklist">
+    <div class="container">
+      <h2 class="section-title">What to check in your setup</h2>
+      <p class="section-subtitle">Six checks that follow from this year's changes.</p>
+      <ol class="y26-checks">
+        {CHECKLIST.map((c) => (
+          <li class="brand-card">
+            <h3>{c.check}</h3>
+            <p>{c.why}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band-paper section-wallpaper y26-section" id="research">
+    <div class="container">
+      <ChapterLabel number="05" label="Research" />
+      <h2 class="section-title">Measured, by Anthropic</h2>
+      <p class="section-subtitle">Studies Anthropic published about agentic coding. Each has its own scope; read the method before reusing a figure.</p>
+      <div class="y26-grid y26-research">
+        {RESEARCH.map((r) => (
+          <article class="brand-card y26-card">
+            <p class="y26-card-kicker">{r.date}</p>
+            <p class="y26-figure">{r.figure}</p>
+            <p>{r.text}</p>
+            <p class="y26-src"><a href={r.source} target="_blank" rel="noopener noreferrer">{r.sourceLabel}</a></p>
+          </article>
+        ))}
+      </div>
+
+      <h3 class="y26-h3">Signals for early 2027</h3>
+      <ul class="y26-rows">
+        {SIGNALS.map((s) => <li><span>{s.text} <a href={s.source} target="_blank" rel="noopener noreferrer">{s.sourceLabel}</a></span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band-base y26-section" id="sources">
+    <div class="container y26-closing">
+      <div>
+        <h2 class="section-title">How this page was checked</h2>
+        <p>The starting point was an AI-generated research report. Each claim kept here was re-read at an Anthropic page, an Anthropic changelog entry, the Claude Code changelog, or the named press or researcher page on {READ_ON}. Claims that a source contradicted or did not confirm, such as "Fable has no zero data retention", are listed on the guide page.</p>
+      </div>
+      <div class="y26-closing-actions">
+        <a href={GUIDE_PAGE} class="btn btn-primary">Read the sourced guide page</a>
+        <a href={`${GUIDE_PAGE}#claims-that-did-not-survive-verification`} class="btn btn-quiet">Claims that failed verification</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-subnav]')
+  if (nav && 'IntersectionObserver' in window) {
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a'))
+    const byId = new Map(links.map((a) => [a.getAttribute('href')?.slice(1) ?? '', a]))
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          for (const a of links) a.removeAttribute('aria-current')
+          byId.get(entry.target.id)?.setAttribute('aria-current', 'location')
+        }
+      },
+      { rootMargin: '-30% 0px -60% 0px' },
+    )
+    for (const id of byId.keys()) {
+      const section = document.getElementById(id)
+      if (section) observer.observe(section)
+    }
+  }
+</script>
+
+<style>
+.y26-hero { padding: var(--space-2xl) 0 var(--space-xl); }
+.y26-kicker { margin: 0; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.055em; text-transform: uppercase; color: var(--text-muted); }
+.y26-hero h1 { margin: 0.3rem 0 var(--space-sm); font-family: var(--font-display); font-size: clamp(3rem, 9vw, 6rem); line-height: 0.95; text-transform: uppercase; }
+.y26-hero .tagline { max-width: 62ch; font-size: 1.1rem; margin-bottom: var(--space-lg); }
+.y26-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0 0 var(--space-lg); border-top: 1px solid var(--border); }
+.y26-stats div { display: flex; flex-direction: column-reverse; padding: var(--space-md) var(--space-md) 0 0; }
+.y26-stats div + div { padding-left: var(--space-md); border-left: 1px solid var(--border); }
+.y26-stats dd { margin: 0; font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 700; line-height: 1; color: var(--accent); }
+.y26-stats dt { font-size: 0.85rem; color: var(--text-secondary); }
+.y26-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+
+.subnav { position: sticky; top: 3.5rem; z-index: 40; background: color-mix(in srgb, var(--bg-primary) 94%, transparent); backdrop-filter: blur(12px); border-block: 1px solid var(--border); }
+.subnav-inner { display: flex; align-items: center; gap: 0.25rem; }
+.subnav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.75rem; border-radius: var(--border-radius); color: var(--text-secondary); font-size: 0.9rem; font-weight: 600; white-space: nowrap; text-decoration: none; }
+.subnav a:hover { color: var(--accent); background: var(--bg-secondary); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.subnav a:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.subnav a[aria-current] { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
+
+.y26-section { padding: var(--space-2xl) 0; scroll-margin-top: 7rem; }
+.y26-section .section-subtitle { max-width: 75ch; margin-bottom: var(--space-lg); }
+.y26-h3 { margin: var(--space-xl) 0 var(--space-sm); font-size: 1.15rem; }
+.y26-more { margin: var(--space-lg) 0 0; font-weight: 600; }
+
+/* Families: category colours, with a text legend. */
+.fam-opus { --fam: var(--action); }
+.fam-sonnet { --fam: var(--text-primary); }
+.fam-haiku { --fam: var(--text-muted); }
+.fam-fable { --fam: #a33d08; }
+.fam-mythos { --fam: var(--text-muted); --fam-style: dashed; }
+[data-theme="dark"] .fam-fable { --fam: #ffad73; }
+
+.y26-legend { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: 0 0 var(--space-md); padding: 0; list-style: none; font-size: 0.85rem; color: var(--text-secondary); }
+.y26-legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.y26-swatch { width: 14px; height: 14px; border: 3px var(--fam-style, solid) var(--fam); border-radius: 2px; }
+
+.y26-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--text-primary); }
+.y26-month { min-width: 0; padding: var(--space-xs) 0.3rem var(--space-sm); border-left: 1px solid var(--border); }
+.y26-month:first-child { border-left: 0; }
+.y26-month-label { display: block; margin-bottom: var(--space-xs); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+.y26-launches { display: grid; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+.y26-launch { display: grid; gap: 0.1rem; padding: 0.4rem 0.45rem; background: var(--surface-elevated); border: 1px solid var(--border); border-top: 4px var(--fam-style, solid) var(--fam); border-radius: var(--border-radius); }
+.y26-launch-date { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
+.y26-launch-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; line-height: 1.1; color: var(--text-primary); text-decoration: none !important; }
+.y26-launch-name:hover, .y26-launch-name:focus-visible { color: var(--accent); text-decoration: underline !important; }
+.y26-launch-price { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-secondary); }
+.y26-launch-note { display: none; }
+
+.y26-two { display: grid; grid-template-columns: 3fr 2fr; gap: var(--space-lg); margin-top: var(--space-xl); }
+.y26-card { padding: var(--space-lg); }
+.y26-card h3 { margin: 0.2rem 0 var(--space-sm); font-size: 1.2rem; }
+.y26-card p { margin: 0 0 var(--space-sm); font-size: 0.95rem; line-height: 1.6; color: var(--text-secondary); }
+.y26-card-kicker { margin: 0 !important; font-family: var(--font-mono); font-size: 0.72rem !important; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent) !important; }
+.y26-card-alert { border-left: 4px solid var(--action); }
+.y26-src { margin: 0 !important; font-size: 0.85rem !important; }
+.y26-retire { display: grid; gap: 0.35rem; margin: 0 0 var(--space-sm); padding: 0; list-style: none; font-size: 0.92rem; }
+.y26-retire li { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--space-sm); }
+.y26-retire span { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
+.y26-retire .is-next { padding-top: 0.35rem; border-top: 1px dashed var(--border); font-weight: 600; }
+
+.y26-chart { margin: 0; }
+.y26-bars { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; gap: 0.5rem; height: 16rem; margin: 0; padding: 0; list-style: none; border-bottom: 2px solid var(--text-primary); }
+.y26-bars li { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; height: 100%; text-align: center; }
+.y26-bar { display: block; height: var(--h); min-height: 4px; background: var(--action); border: 1px solid #171512; border-bottom: 0; }
+.y26-bar-value { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.2rem; }
+.y26-bar-label { position: relative; top: 1.6rem; height: 0; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); }
+.y26-chart figcaption { margin-top: 2.4rem; font-size: 0.85rem; color: var(--text-muted); }
+
+.y26-timeline { position: relative; display: grid; gap: 0; margin: 0 0 var(--space-xl); padding: 0; list-style: none; }
+.y26-timeline li { display: grid; grid-template-columns: 9rem 1fr; gap: var(--space-lg); padding: var(--space-sm) 0; border-top: 1px solid var(--border); }
+.y26-tl-meta { display: flex; flex-direction: column; gap: 0.2rem; }
+.y26-tl-date { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.y26-tl-meta code { align-self: flex-start; font-size: 0.78rem; }
+.y26-tl-body h3 { margin: 0 0 0.15rem; font-size: 1.05rem; }
+.y26-tl-body p { margin: 0; font-size: 0.93rem; line-height: 1.55; color: var(--text-secondary); }
+
+.y26-table-wrap { overflow-x: auto; margin-bottom: var(--space-sm); }
+.y26-regression table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.y26-regression th, .y26-regression td { padding: 0.45rem 0.6rem; text-align: left; border-bottom: 1px solid var(--border); }
+.y26-regression th { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); }
+
+.y26-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+.y26-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.y26-rows { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.y26-rows li { display: grid; grid-template-columns: 9rem 1fr; gap: var(--space-md); padding: 0.6rem 0; border-top: 1px solid var(--border); font-size: 0.95rem; line-height: 1.55; color: var(--text-secondary); }
+.y26-rows li:has(> span:only-child) { grid-template-columns: 1fr; }
+.y26-row-date { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--text-primary); }
+
+.y26-checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin: 0; padding: 0; list-style: none; counter-reset: check; }
+.y26-checks li { position: relative; padding: var(--space-lg) var(--space-lg) var(--space-md); counter-increment: check; }
+.y26-checks li::before { content: counter(check, decimal-leading-zero); display: block; margin-bottom: 0.3rem; font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1; color: #a33d08; }
+.y26-checks h3 { margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--text-primary); }
+.y26-checks p { margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--text-secondary); }
+
+.y26-figure { margin: 0.2rem 0 0.3rem !important; font-family: var(--font-display); font-size: 2.4rem !important; font-weight: 700; line-height: 1 !important; color: var(--text-primary) !important; }
+.y26-research { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+.y26-closing { display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-xl); align-items: center; }
+.y26-closing p { max-width: 70ch; color: var(--text-secondary); line-height: 1.6; }
+.y26-closing-actions { display: flex; flex-direction: column; gap: var(--space-sm); }
+
+@media (max-width: 1100px) {
+  .y26-research { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .y26-months { grid-template-columns: 1fr; border-top: 0; }
+  .y26-month { display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-sm); padding: var(--space-xs) 0; border-left: 0; border-top: 1px solid var(--border); }
+  .y26-month.is-empty { display: none; }
+  .y26-launch-note { display: block; font-size: 0.82rem; line-height: 1.45; color: var(--text-secondary); }
+  .y26-two, .y26-closing { grid-template-columns: 1fr; }
+  .y26-grid, .y26-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .y26-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .y26-stats div:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 640px) {
+  .y26-grid, .y26-grid-4, .y26-checks, .y26-research { grid-template-columns: 1fr; }
+  .y26-timeline li, .y26-rows li { grid-template-columns: 1fr; gap: 0.2rem; }
+  .y26-bars { gap: 0.2rem; height: 12rem; }
+  .y26-bar-value { font-size: 0.65rem; }
+  .y26-bar-label { font-size: 0.6rem; }
+  .y26-hero { padding: var(--space-xl) 0 var(--space-lg); }
+  .y26-actions .btn { width: 100%; }
+  .subnav { overflow-x: auto; }
+  .subnav-inner { min-width: max-content; }
+}
+</style>

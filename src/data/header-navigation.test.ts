@@ -80,7 +80,8 @@ test('Updates live in Resources as a What\'s new column', async () => {
   const { navigationSections } = await import('./header-navigation.ts')
   const resources = navigationSections.find((section) => section.id === 'resources')
   const whatsNew = resources?.groups.find((group) => group.label === "What's new")
-  assert.deepEqual(whatsNew?.links.map((link) => link.href), ['/changelog/', '/releases/', '/rss.xml'])
+  assert.deepEqual(whatsNew?.links.map((link) => link.href), ['/claude-2026/', '/changelog/', '/releases/', '/rss.xml'])
+  assert.equal(whatsNew?.links[0].badge, 'New', 'the year in review carries the New marker')
 })
 
 test('canonical labels: Cheat Sheet, Recap Cards, Ebooks', async () => {

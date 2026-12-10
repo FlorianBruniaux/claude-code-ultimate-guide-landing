@@ -91,6 +91,14 @@ const pageEntries: SearchEntry[] = [
     source: 'landing',
   },
   {
+    id: 'page-claude-2026',
+    title: 'Claude in 2026: year in review',
+    keywords: 'claude 2026 year review recap bilan models releases opus sonnet haiku fable mythos retirements auto mode incidents',
+    category: 'Pages',
+    url: '/claude-2026/',
+    source: 'landing',
+  },
+  {
     id: 'page-token-savings',
     title: 'Token-saving tools, measured',
     keywords: 'token savings tools benchmarks compression context reduction rtk cost preprints',

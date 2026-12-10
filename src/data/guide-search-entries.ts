@@ -332,6 +332,46 @@ export const GUIDE_ENTRIES: GuideSearchEntry[] = [
     "source": "guide"
   },
   {
+    "id": "guide-claude-2026-year-in-review",
+    "title": "Claude 2026 Year In Review",
+    "keywords": "claude 2026 year in review guide core claude 2026 year review",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/claude-2026-year-in-review.md",
+    "source": "guide"
+  },
+  {
+    "id": "guide-claude-2026-models",
+    "title": "Claude 2026 Models",
+    "keywords": "claude 2026 models guide core claude 2026 year review md#1 models",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/claude-2026-year-in-review.md#1-models",
+    "source": "guide"
+  },
+  {
+    "id": "guide-claude-2026-claude-code",
+    "title": "Claude 2026 Claude Code",
+    "keywords": "claude 2026 claude code guide core claude 2026 year review md#2 claude code versions and features",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/claude-2026-year-in-review.md#2-claude-code-versions-and-features",
+    "source": "guide"
+  },
+  {
+    "id": "guide-claude-2026-security",
+    "title": "Claude 2026 Security",
+    "keywords": "claude 2026 security guide core claude 2026 year review md#5 security and policy",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/claude-2026-year-in-review.md#5-security-and-policy",
+    "source": "guide"
+  },
+  {
+    "id": "guide-claude-2026-failed-claims",
+    "title": "Claude 2026 Failed Claims",
+    "keywords": "claude 2026 failed claims guide core claude 2026 year review md#claims that did not survive verification",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/claude-2026-year-in-review.md#claims-that-did-not-survive-verification",
+    "source": "guide"
+  },
+  {
     "id": "guide-skills-commands-merger-guide",
     "title": "Skills Commands Merger Guide",
     "keywords": "skills commands merger guide guide ultimate guide md#6 commands user invocable skills",

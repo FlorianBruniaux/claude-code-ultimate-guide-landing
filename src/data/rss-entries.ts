@@ -31,6 +31,13 @@ export interface RssEntry {
 export const rssEntries: RssEntry[] = [
   {
     type: 'new_page',
+    title: 'Claude in 2026: year in review',
+    date: 'Dec 10, 2026',
+    description: 'Thirteen model launches, 282 tracked Claude Code releases, eight model retirements, new surfaces from cloud sessions to Claude Tag, the spring quality regression, four security incidents and a setup checklist. Every row links to its primary source.',
+    link: 'https://cc.bruniaux.com/claude-2026/',
+  },
+  {
+    type: 'new_page',
     title: 'Contract-First Agent Development',
     date: 'Dec 8, 2026',
     description: 'A workflow for deterministic generation, typed clients and simulated scenarios, with a runnable eight-check teaching example. DevFest operator accounts clarify test protection, evaluation and the separate qualification of real services.',

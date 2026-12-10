@@ -7,6 +7,8 @@ export interface HeaderNavigationLink {
   description: string
   external?: boolean
   rss?: boolean
+  /** Short marker shown beside the label, such as "New". */
+  badge?: string
 }
 
 export interface HeaderNavigationGroup {
@@ -253,6 +255,7 @@ export const navigationSections: HeaderNavigationSection[] = [
       {
         label: "What's new",
         links: [
+          { href: '/claude-2026/', label: 'Claude in 2026', description: 'Review the year\'s models, Claude Code milestones, and incidents.', badge: 'New' },
           { href: '/changelog/', label: 'Guide Changelog', description: 'See new pages, corrections, and major revisions.' },
           { href: '/releases/', label: 'Claude Code Releases', description: 'Track product changes and their operational impact.' },
           { href: '/rss.xml', label: 'RSS Feed', description: 'Follow updates in your preferred reader.', rss: true },
