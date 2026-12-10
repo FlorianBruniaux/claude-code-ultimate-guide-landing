@@ -4,6 +4,11 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ## [Unreleased]
 
+### LLM index internal links
+
+- `public/llms.txt` links every top-level landing page: a new "Topic pages and tools" section adds the 16 pages it missed, including `/claude-2026/` and its guide version, the FAQ, the comparison, roles, ecosystem, diagrams and downloads pages, plus the changelog and the HTML sitemap. Snapshot figures are re-read at their source: guide 3.47.0, 26235 guide lines, 240 examples in 12 categories, 294 CVE records updated 2026-12-01, MCP 1.3.9 with 7 resources. The commit-hash scope line is removed.
+- Remove the unserved root `llms.txt`, which had drifted from `public/llms.txt`. `src/data/llms-index.test.ts` now fails when a top-level page is missing from the index, when a listed page has no source, or when a second copy reappears.
+
 ### Claude in 2026 promotion
 
 - Correct the Claude in 2026 counts from primary sources: 297 Claude Code versions published to npm in 2026 (2.0.77 to 2.1.341) replace 282 entries from the guide's release tracking, "model launches" becomes "model announcements" and "security incidents" becomes "security events". Add the plan and beta qualifiers the sources state, cite the API release notes for the Managed Agents beta, and note that Claude Desktop pauses the 2.1.341 login hiding.
