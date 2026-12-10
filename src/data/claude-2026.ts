@@ -142,9 +142,11 @@ export const INCIDENTS: Incident[] = [
 
 export const POLICY: (Sourced & { date: string; title: string; text: string })[] = [
   { date: 'Jun 12', title: 'Fable 5 suspended', text: 'A US export control directive forced Anthropic to disable Fable 5 and Mythos 5 for all customers. Fable 5 returned on July 1.', source: 'https://www.anthropic.com/news/fable-mythos-access', sourceLabel: 'Anthropic' },
+  { date: 'Oct 6', title: 'Cyber Verification tiers', text: 'Three tiers: Defense, Red Team and Specialized Access, which absorbs Project Glasswing. Generally available models block most cyber work. Enrollment requires data retention, unless the organization already has it waived on Fable or Mythos.', source: 'https://www.anthropic.com/news/cyber-verification-program', sourceLabel: 'Anthropic' },
   { date: 'Nov 9', title: 'Fable retention', text: 'Eligible customers keep zero data retention on Fable 5.2 and Mythos 5.2 until they implement Frontier Safeguards. Others have 30-day retention for safety monitoring.', source: 'https://www.anthropic.com/claude-fable-and-mythos-5-2', sourceLabel: 'Anthropic' },
   { date: 'Nov 23', title: 'Frontier Safeguards beta', text: 'Misuse detection compatible with zero data retention, on storage the customer provides.', source: 'https://claude.com/changelog/enterprise-frontier-safeguards-is-now-available-in-beta', sourceLabel: 'Changelog' },
   { date: 'Dec 8', title: 'Cryptanalysis rule', text: 'The Usage Policy prohibits developing novel or improved methods to break widely used cryptography.', source: 'https://claude.com/changelog/cyber-safeguards-cryptanalysis', sourceLabel: 'Changelog' },
+  { date: 'Dec 15', title: 'Defense Access MFA', text: 'Announced: Cyber Verification Defense Access requires phishing-resistant MFA and no longer allows static or long-lived API keys.', source: 'https://support.claude.com/en/articles/14604842-cyber-verification-program', sourceLabel: 'Support' },
 ]
 
 export const RESEARCH: (Sourced & { date: string; figure: string; text: string })[] = [
