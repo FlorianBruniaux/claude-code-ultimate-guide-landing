@@ -77,6 +77,11 @@ export interface Milestone extends Sourced {
 const RELEASES = '/releases/'
 export const MILESTONES: Milestone[] = [
   { date: 'Feb 5', version: '2.1.32', title: 'Agent teams and automatic memory', text: 'Opus 4.6 arrives with an agent teams preview and automatic memory.', source: RELEASES, sourceLabel: 'Release history' },
+  { date: 'Feb 19', version: '2.1.49', title: 'Worktree isolation', text: '--worktree starts Claude in an isolated git worktree, and subagents accept isolation: "worktree".', source: 'https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md', sourceLabel: 'Claude Code changelog' },
+  { date: 'May 11', version: '2.1.139', title: '/goal and agent view', text: '/goal keeps Claude working across turns until a condition is met. Agent view (research preview) lists every session with claude agents.', source: 'https://claude.com/changelog/claude-code-agent-view', sourceLabel: 'Changelog' },
+  { date: 'Jun 18', title: 'Artifacts', text: 'Claude Code turns its work into shareable live web pages (beta, Team and Enterprise).', source: 'https://claude.com/changelog/claude-code-artifacts-beta', sourceLabel: 'Changelog' },
+  { date: 'Oct 30', version: '2.1.314', title: 'Writes stay in the project', text: 'blockWritesOutsideWorkingDirectories keeps Write, Edit and NotebookEdit inside the working directories in every mode. Shell commands, MCP tools and hooks are not covered.', source: 'https://claude.com/changelog/claude-code-block-outside-edits', sourceLabel: 'Changelog' },
+  { date: 'Nov 6', version: '2.1.319', title: 'Deny instead of prompting', text: 'denyInsteadOfPrompting denies a call that would wait on a prompt and the turn continues. User or managed settings only.', source: 'https://claude.com/changelog/claude-code-deny-instead-of-prompting', sourceLabel: 'Changelog' },
   { date: 'May 28', title: 'Dynamic workflows', text: 'Tens to hundreds of subagents in parallel in one session (research preview on Max, Team and Enterprise).', source: 'https://claude.com/changelog/claude-code-dynamic-workflows', sourceLabel: 'Changelog' },
   { date: 'Jul 1', version: '2.1.198', title: 'Background subagents', text: 'Subagents run in the background by default.', source: RELEASES, sourceLabel: 'Release history' },
   { date: 'Jul 3', version: '2.1.200', title: '"default" becomes Manual', text: 'The default permission mode is renamed Manual.', source: RELEASES, sourceLabel: 'Release history' },
@@ -120,6 +125,19 @@ export const SURFACES: Surface[] = [
   { date: 'Dec 8', name: 'Claude Tag GA', text: 'Claude in Slack channels, generally available on Team and Enterprise (beta since June 23).', source: 'https://claude.com/changelog/claude-tag-in-slack-is-generally-available', sourceLabel: 'Changelog' },
 ]
 
+export const API_CHANGES: (Sourced & { date: string; title: string; text: string })[] = [
+  { date: 'Apr 7', title: 'Messages API on Bedrock', text: 'Research preview at /anthropic/v1/messages, with the same request shape as the first-party API.', source: 'https://platform.claude.com/docs/en/release-notes/overview', sourceLabel: 'API release notes' },
+  { date: 'May 4', title: 'Workload Identity Federation', text: 'Workloads authenticate with short-lived OIDC tokens from their own identity provider instead of long-lived API keys.', source: 'https://platform.claude.com/docs/en/release-notes/overview', sourceLabel: 'API release notes' },
+  { date: 'May 11', title: 'Claude Platform on AWS', text: 'Generally available.', source: 'https://claude.com/changelog/claude-platform-on-aws', sourceLabel: 'Changelog' },
+  { date: 'Jun 26', title: 'Start, Build, Scale', text: 'Sonnet and Haiku rate limits match Opus at every tier, and the usage tiers become Start, Build and Scale.', source: 'https://claude.com/changelog/api-rate-limits-raised', sourceLabel: 'Changelog' },
+  { date: 'Aug 19', title: 'Files and Skills APIs GA', text: 'Both APIs leave beta.', source: 'https://claude.com/changelog/files-and-skills-apis-out-of-beta', sourceLabel: 'Changelog' },
+  { date: 'Aug 20', title: 'Python SDK 1.0', text: 'httpx2 replaces httpx, Python 3.10 or later, and Text Completions plus temperature, top_p and top_k on Messages methods are removed.', source: 'https://platform.claude.com/docs/en/release-notes/overview', sourceLabel: 'API release notes' },
+  { date: 'Oct 21', title: 'API version 2026-10-21', text: 'New SDK majors send it by default (Python 2.0.0, TypeScript 1.0.0, Go 2.0.0, Java 3.0.0 and others) and move from MIT to Apache 2.0.', source: 'https://platform.claude.com/docs/en/api/migration-2026-10-21', sourceLabel: 'Migration guide' },
+  { date: 'Oct 22', title: 'Claude Models on Google Cloud', text: 'Generally available.', source: 'https://claude.com/changelog/claude-models-on-google-cloud', sourceLabel: 'Changelog' },
+  { date: 'Nov 10', title: 'Ramp limits', text: 'After a sharp traffic jump, a request can return 429 with ramp_limit_exceeded even under the rate limits.', source: 'https://claude.com/changelog/claude-api-adds-ramp-limits', sourceLabel: 'Changelog' },
+  { date: 'Dec 1', title: 'Managed Agents on Bedrock', text: 'In beta.', source: 'https://claude.com/changelog/claude-managed-agents-on-amazon-bedrock', sourceLabel: 'Changelog' },
+]
+
 export const PLANS: (Sourced & { date: string; text: string })[] = [
   { date: 'May 6', text: 'Five-hour Claude Code limits doubled for Pro, Max, Team and seat-based Enterprise.', source: 'https://www.anthropic.com/news/higher-limits-spacex', sourceLabel: 'Anthropic' },
   { date: 'May 13 to Sep 13', text: 'Weekly Claude Code limits 50% higher during a promotion on Pro, Max, Team and legacy seat-based Enterprise.', source: 'https://support.claude.com/en/articles/15910845-claude-code-may-august-2026-weekly-limits-promotion', sourceLabel: 'Support' },
@@ -140,6 +158,23 @@ export const INCIDENTS: Incident[] = [
   { date: 'Nov 1', title: '"Yes Mode"', text: 'A researcher reports an AGENTS.md prompt injection that nullifies the auto mode classifier, still effective on v2.1.316. No CVE cited; fix status not found.', source: 'https://matanbt.github.io/post/yesmode2026/', sourceLabel: 'Researcher write-up' },
 ]
 
+export const ADVISORIES = {
+  source: 'https://github.com/anthropics/claude-code/security/advisories',
+  total: 23,
+  bySeverity: [{ label: 'high', count: 17 }, { label: 'medium', count: 4 }, { label: 'low', count: 2 }],
+  desktop: 4,
+  rows: [
+    { date: 'Feb 6', id: 'CVE-2026-25725', issue: 'Sandbox escape through configuration injection in settings.json', fixed: '2.1.2' },
+    { date: 'Mar 18', id: 'CVE-2026-33068', issue: 'Trust dialog bypass through a repository-controlled settings file', fixed: '2.1.53' },
+    { date: 'Apr 20', id: 'CVE-2026-39861', issue: 'Sandbox escape through symlink following', fixed: '2.1.64' },
+    { date: 'Apr 24', id: 'CVE-2026-40068', issue: 'Trust dialog bypass through git worktree spoofing', fixed: '2.1.84' },
+    { date: 'Jun 25', id: 'CVE-2026-55607', issue: 'Sandbox escape through git worktree path confusion', fixed: '2.1.163' },
+    { date: 'Oct 5', id: 'CVE-2026-103435', issue: 'File write through symlink following at write time', fixed: '2.1.129' },
+    { date: 'Oct 9', id: 'CVE-2026-86063', issue: 'Plugin commit SHA pin bypass', fixed: '2.1.179' },
+    { date: 'Oct 26', id: 'CVE-2026-88968', issue: 'TOCTOU race in the Edit tool, writing outside the workspace', fixed: '2.1.251' },
+  ],
+}
+
 export const POLICY: (Sourced & { date: string; title: string; text: string })[] = [
   { date: 'Jun 12', title: 'Fable 5 suspended', text: 'A US export control directive forced Anthropic to disable Fable 5 and Mythos 5 for all customers. Fable 5 returned on July 1.', source: 'https://www.anthropic.com/news/fable-mythos-access', sourceLabel: 'Anthropic' },
   { date: 'Oct 6', title: 'Cyber Verification tiers', text: 'Three tiers: Defense, Red Team and Specialized Access, which absorbs Project Glasswing. Generally available models block most cyber work. Enrollment requires data retention, unless the organization already has it waived on Fable or Mythos.', source: 'https://www.anthropic.com/news/cyber-verification-program', sourceLabel: 'Anthropic' },
@@ -157,13 +192,62 @@ export const RESEARCH: (Sourced & { date: string; figure: string; text: string }
   { date: 'Dec 7', figure: '+14%', text: 'more empirical projects started by 400 social scientists given Claude Code, with no more papers submitted after six months.', source: 'https://www.anthropic.com/research/social-science-rct', sourceLabel: 'Anthropic' },
 ]
 
+export interface EcosystemProject {
+  name: string
+  repo: string
+  what: string
+  stars: number
+  created: string
+  usage?: { value: number; kind: 'npm' | 'Homebrew' | 'plugin installs' }
+}
+
+/** Stars read through the GitHub API on 2026-12-10, rounded to thousands. npm downloads cover 2026-11-09 to 2026-12-08. */
+export const ECOSYSTEM: EcosystemProject[] = [
+  { name: 'Superpowers', repo: 'obra/superpowers', what: 'Skills framework and methodology, "Anthropic verified" plugin', stars: 336, created: 'Oct 2025', usage: { value: 1009371, kind: 'plugin installs' } },
+  { name: 'ECC', repo: 'affaan-m/ECC', what: 'Harness of skills, memory and security rules', stars: 321, created: 'Jan 2026', usage: { value: 68935, kind: 'npm' } },
+  { name: 'Orca', repo: 'stablyai/orca', what: 'Runs a fleet of coding agents', stars: 172, created: 'Mar 2026' },
+  { name: 'cc-switch', repo: 'farion1231/cc-switch', what: 'Desktop provider and settings switcher', stars: 160, created: 'Aug 2025' },
+  { name: 'Graphify', repo: 'Graphify-Labs/graphify', what: 'Codebase as a queryable knowledge graph', stars: 159, created: 'Apr 2026' },
+  { name: 'gstack', repo: 'garrytan/gstack', what: 'Review, QA and a destructive-command guard', stars: 143, created: 'Mar 2026' },
+  { name: 'Caveman', repo: 'JuliusBrussee/caveman', what: 'Shorter answers and smaller tool output', stars: 126, created: 'Apr 2026', usage: { value: 87842, kind: 'npm' } },
+  { name: 'claude-mem', repo: 'thedotmack/claude-mem', what: 'Persistent context across sessions', stars: 122, created: 'Aug 2025', usage: { value: 699659, kind: 'npm' } },
+  { name: 'Paperclip', repo: 'paperclipai/paperclip', what: 'Manages teams of agents', stars: 121, created: 'Mar 2026', usage: { value: 281754, kind: 'npm' } },
+  { name: 'OmniRoute', repo: 'cheaper-inference/OmniRoute', what: 'One endpoint across many providers', stars: 93, created: 'Feb 2026', usage: { value: 299501, kind: 'npm' } },
+  { name: 'RTK', repo: 'rtk-ai/rtk', what: 'Filters command output before the model reads it', stars: 89, created: 'Jan 2026', usage: { value: 26298, kind: 'Homebrew' } },
+  { name: 'ruflo', repo: 'ruvnet/ruflo', what: 'Multi-agent swarm orchestration (formerly claude-flow)', stars: 84, created: 'Jun 2025', usage: { value: 286411, kind: 'npm' } },
+  { name: 'Headroom', repo: 'headroomlabs-ai/headroom', what: 'Compresses tool outputs and logs', stars: 82, created: 'Jan 2026', usage: { value: 128241, kind: 'npm' } },
+  { name: 'CodeGraph', repo: 'colbymchenry/codegraph', what: 'Pre-indexed code graph', stars: 80, created: 'Jan 2026', usage: { value: 840905, kind: 'npm' } },
+  { name: 'claude-code-router', repo: 'musistudio/claude-code-router', what: 'Routes agent requests across models', stars: 39, created: 'Feb 2025', usage: { value: 181945, kind: 'npm' } },
+  { name: 'ccusage', repo: 'ccusage/ccusage', what: 'Token and cost reports from local logs', stars: 20, created: 'May 2025', usage: { value: 1032127, kind: 'npm' } },
+]
+export const CLAUDE_CODE_NPM_MONTH = 68988487
+
+export const COMMUNITY_FIRST: { idea: string; community: string; native: string }[] = [
+  { idea: 'Parallel agents in worktrees', community: 'Claude Squad, March 2025', native: '--worktree and isolation: "worktree", 2.1.49 (Feb 19)' },
+  { idea: 'Memory across sessions', community: 'claude-mem, August 2025', native: 'Auto-memory with /memory, 2.1.59 (Feb 25)' },
+  { idea: 'Cost reports by model', community: 'ccusage, May 2025', native: 'Per-model breakdown in /cost, 2.1.92 (Apr 4)' },
+  { idea: 'Curated plugin collections', community: 'Superpowers and awesome-claude-code, 2025', native: 'Claude Marketplace, 2,000+ connectors and plugins (Sep 23)' },
+  { idea: 'Less tool output in context', community: 'RTK and Headroom, January 2026', native: 'Code Mode, 2.1.323 (Nov 12), a different mechanism' },
+  { idea: 'Terse answers', community: 'Caveman, April 2026', native: 'Not shipped' },
+]
+
+export const ECOSYSTEM_ADVISORIES: { name: string; text: string; source: string }[] = [
+  { name: 'ruflo', text: '13, two critical', source: 'https://github.com/ruvnet/ruflo/security/advisories' },
+  { name: 'Paperclip', text: '12, five critical', source: 'https://github.com/paperclipai/paperclip/security/advisories' },
+  { name: 'RTK', text: '3', source: 'https://github.com/rtk-ai/rtk/security/advisories' },
+  { name: 'Headroom', text: '2', source: 'https://github.com/headroomlabs-ai/headroom/security/advisories' },
+  { name: 'Graphify', text: '2, both high', source: 'https://github.com/Graphify-Labs/graphify/security/advisories' },
+  { name: 'OmniRoute', text: '1, critical', source: 'https://github.com/cheaper-inference/OmniRoute/security/advisories' },
+]
+
 export const CHECKLIST: { check: string; why: string }[] = [
   { check: 'What /model and /status report', why: 'The default Opus changed at least twice in 2026: Opus 5 (v2.1.219), then Opus 5.5 (v2.1.280).' },
   { check: 'Pinned model IDs in scripts, CI and agents', why: 'Eight models retired on Anthropic-operated platforms in 2026. Opus 4.5 retires January 22, 2027.' },
   { check: 'Permission mode in shared settings', why: 'Interactive sessions start in auto mode when no mode is set, and "default" is now called Manual.' },
+  { check: 'Settings for unattended runs', why: 'blockWritesOutsideWorkingDirectories keeps file tools in the project; denyInsteadOfPrompting turns an unanswered prompt into a denial. Neither limits shell commands.' },
   { check: 'CLAUDE.md or only AGENTS.md', why: 'Claude Code falls back to AGENTS.md, so an AGENTS.md in a cloned repository can become instructions.' },
   { check: 'Sandbox access to logins after 2.1.341', why: 'Sandboxed commands no longer read saved SSH and cloud logins by default. Claude Desktop pauses this for now.' },
-  { check: 'Claude Code version on every machine', why: 'Security fixes kept landing, such as v2.1.309 and v2.1.321.' },
+  { check: 'Claude Code version on every machine', why: '23 security advisories were published in 2026, sometimes months after the fix shipped.' },
 ]
 
 export const SIGNALS: (Sourced & { text: string })[] = [

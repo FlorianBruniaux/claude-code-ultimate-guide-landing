@@ -2,7 +2,13 @@
 import Layout from '../../layouts/Layout.astro'
 import ChapterLabel from '../../components/global/ChapterLabel.astro'
 import {
+  ADVISORIES,
+  API_CHANGES,
   APRIL_REGRESSION,
+  CLAUDE_CODE_NPM_MONTH,
+  COMMUNITY_FIRST,
+  ECOSYSTEM,
+  ECOSYSTEM_ADVISORIES,
   CHECKLIST,
   GUIDE_PAGE,
   INCIDENTS,
@@ -47,8 +53,10 @@ const nav = [
   { href: '#cadence', label: 'Cadence' },
   { href: '#claude-code', label: 'Claude Code' },
   { href: '#surfaces', label: 'Surfaces & plans' },
+  { href: '#api', label: 'API & SDKs' },
   { href: '#security', label: 'Security' },
   { href: '#checklist', label: 'Checklist' },
+  { href: '#ecosystem', label: 'Ecosystem' },
   { href: '#research', label: 'Research' },
 ]
 
@@ -63,6 +71,14 @@ const families = [
   { id: 'mythos', label: 'Mythos Preview' },
 ]
 const isExternal = (href: string) => /^https?:/.test(href)
+const byStars = [...ECOSYSTEM].sort((a, b) => b.stars - a.stars)
+const maxStars = byStars[0].stars
+const byUsage = ECOSYSTEM.filter((p) => p.usage?.kind === 'npm').sort((a, b) => (b.usage?.value ?? 0) - (a.usage?.value ?? 0))
+const maxUsage = byUsage[0].usage?.value ?? 1
+const fmtK = (n: number) => n >= 1_000_000 ? `${(n / 1_000_000).toFixed(2)}M` : `${Math.round(n / 1000)}k`
+const created2026 = ECOSYSTEM.filter((p) => p.created.endsWith('2026')).length
+const superpowers = ECOSYSTEM.find((p) => p.name === 'Superpowers')
+const rtk = ECOSYSTEM.find((p) => p.name === 'RTK')
 ---
 
 <Layout title={title} description={description} ogType="article" jsonLd={jsonLd} publishedDate={READ_ON} modifiedDate={READ_ON}>
@@ -224,9 +240,22 @@ const isExternal = (href: string) => /^https?:/.test(href)
     </div>
   </section>
 
+  <section class="band band-paper section-wallpaper y26-section" id="api">
+    <div class="container">
+      <ChapterLabel number="04" label="API & SDKs" />
+      <h2 class="section-title">A new API version, new SDK majors, more clouds</h2>
+      <p class="section-subtitle">An SDK upgrade can now change the API version a script sends. Read the migration guide before moving a pinned SDK to a new major.</p>
+      <ul class="y26-rows">
+        {API_CHANGES.map((a) => (
+          <li><span class="y26-row-date">{a.date}</span><span><strong>{a.title}.</strong> {a.text} <a href={a.source} target="_blank" rel="noopener noreferrer">{a.sourceLabel}</a></span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section class="band band-ink section-wallpaper y26-section" id="security">
     <div class="container">
-      <ChapterLabel number="04" label="Security" />
+      <ChapterLabel number="05" label="Security" />
       <h2 class="section-title">Incidents, campaigns and policy</h2>
       <p class="section-subtitle">Install Claude Code only from Anthropic's own channels, pin versions in shared environments, and treat instruction files in a cloned repository as untrusted input.</p>
       <div class="y26-grid y26-grid-4">
@@ -239,6 +268,23 @@ const isExternal = (href: string) => /^https?:/.test(href)
           </article>
         ))}
       </div>
+      <div class="y26-adv">
+        <div class="y26-adv-head">
+          <p class="y26-figure">{ADVISORIES.total}</p>
+          <p>Claude Code security advisories published on GitHub in 2026: {ADVISORIES.bySeverity.map((s) => `${s.count} ${s.label}`).join(', ')}. {ADVISORIES.desktop} concern Claude Desktop. Publication can trail the fix: 2.1.179 reached npm on June 16, its advisory came out on October 9.</p>
+          <p class="y26-src"><a href={ADVISORIES.source} target="_blank" rel="noopener noreferrer">All advisories</a></p>
+        </div>
+        <div class="y26-table-wrap">
+          <table class="y26-table">
+            <caption>High-severity Claude Code advisories, by publication date</caption>
+            <thead><tr><th scope="col">Published</th><th scope="col">CVE</th><th scope="col">Issue</th><th scope="col">Fixed in</th></tr></thead>
+            <tbody>
+              {ADVISORIES.rows.map((r) => <tr><td>{r.date}</td><td><code>{r.id}</code></td><td>{r.issue}</td><td><code>{r.fixed}</code></td></tr>)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <h3 class="y26-h3">Policy and data</h3>
       <ul class="y26-rows">
         {POLICY.map((p) => (
@@ -252,7 +298,7 @@ const isExternal = (href: string) => /^https?:/.test(href)
   <section class="band band-accent section-wallpaper y26-section" id="checklist">
     <div class="container">
       <h2 class="section-title">What to check in your setup</h2>
-      <p class="section-subtitle">Six checks that follow from this year's changes.</p>
+      <p class="section-subtitle">{CHECKLIST.length} checks that follow from this year's changes.</p>
       <ol class="y26-checks">
         {CHECKLIST.map((c) => (
           <li class="brand-card">
@@ -264,9 +310,63 @@ const isExternal = (href: string) => /^https?:/.test(href)
     </div>
   </section>
 
+  <section class="band band-base y26-section" id="ecosystem">
+    <div class="container">
+      <ChapterLabel number="06" label="Ecosystem" />
+      <h2 class="section-title">The open-source ecosystem</h2>
+      <p class="section-subtitle">{created2026} of these {ECOSYSTEM.length} projects were created in 2026. Stars and downloads rank them differently, so read both. Stars were read on {READ_ON}; downloads cover the 30 days to December 8.</p>
+
+      <div class="y26-rank-grid">
+        <figure class="y26-rank">
+          <figcaption>GitHub stars, in thousands</figcaption>
+          <ol>
+            {byStars.map((p) => (
+              <li>
+                <a href={`https://github.com/${p.repo}`} target="_blank" rel="noopener noreferrer" class="y26-rank-name">{p.name}<span class="sr-only"> (opens in a new tab)</span></a>
+                <span class="y26-rank-track" aria-hidden="true"><span class="y26-rank-bar" style={`--w: ${(p.stars / maxStars) * 100}%`}></span></span>
+                <span class="y26-rank-value">{p.stars}k</span>
+              </li>
+            ))}
+          </ol>
+        </figure>
+        <figure class="y26-rank y26-rank-usage">
+          <figcaption>npm downloads, 30 days</figcaption>
+          <ol>
+            {byUsage.map((p) => (
+              <li>
+                <a href={`https://github.com/${p.repo}`} target="_blank" rel="noopener noreferrer" class="y26-rank-name">{p.name}<span class="sr-only"> (opens in a new tab)</span></a>
+                <span class="y26-rank-track" aria-hidden="true"><span class="y26-rank-bar" style={`--w: ${((p.usage?.value ?? 0) / maxUsage) * 100}%`}></span></span>
+                <span class="y26-rank-value">{fmtK(p.usage?.value ?? 0)}</span>
+              </li>
+            ))}
+          </ol>
+          <p class="y26-rank-note">Outside npm: {superpowers?.name} has {superpowers?.usage?.value.toLocaleString('en-US')} plugin installs, and {rtk?.name} {rtk?.usage?.value.toLocaleString('en-US')} Homebrew installs in 30 days. For scale, Claude Code itself had {CLAUDE_CODE_NPM_MONTH.toLocaleString('en-US')} npm downloads over the same 30 days.</p>
+        </figure>
+      </div>
+
+      <h3 class="y26-h3">Came first in the community, shipped later by Anthropic</h3>
+      <div class="y26-table-wrap">
+        <table class="y26-table">
+          <caption>Dates show order only. No Anthropic page credits these projects.</caption>
+          <thead><tr><th scope="col">Idea</th><th scope="col">Community project</th><th scope="col">Native feature</th></tr></thead>
+          <tbody>
+            {COMMUNITY_FIRST.map((c) => <tr><th scope="row">{c.idea}</th><td>{c.community}</td><td>{c.native}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="y26-h3">Community tools carry their own advisories</h3>
+      <p class="y26-lede">A tool installed to save tokens runs with the agent's permissions. Pin its version like any other dependency. GitHub advisories read on {READ_ON}:</p>
+      <ul class="y26-chips">
+        {ECOSYSTEM_ADVISORIES.map((a) => <li><a href={a.source} target="_blank" rel="noopener noreferrer"><strong>{a.name}</strong> {a.text}</a></li>)}
+      </ul>
+      <p class="y26-more"><a href={`${GUIDE_PAGE}#9-the-open-source-ecosystem`}>Twenty projects with sources on the guide page →</a></p>
+    </div>
+  </section>
+
   <section class="band band-paper section-wallpaper y26-section" id="research">
     <div class="container">
-      <ChapterLabel number="05" label="Research" />
+      <ChapterLabel number="07" label="Research" />
       <h2 class="section-title">Measured, by Anthropic</h2>
       <p class="section-subtitle">Studies Anthropic published about agentic coding. Each has its own scope; read the method before reusing a figure.</p>
       <div class="y26-grid y26-research">
@@ -336,8 +436,8 @@ const isExternal = (href: string) => /^https?:/.test(href)
 .y26-stats dt { font-size: 0.85rem; color: var(--text-secondary); }
 .y26-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 
-.subnav { position: sticky; top: 3.5rem; z-index: 40; background: color-mix(in srgb, var(--bg-primary) 94%, transparent); backdrop-filter: blur(12px); border-block: 1px solid var(--border); }
-.subnav-inner { display: flex; align-items: center; gap: 0.25rem; }
+.subnav { overflow-x: auto; position: sticky; top: 3.5rem; z-index: 40; background: color-mix(in srgb, var(--bg-primary) 94%, transparent); backdrop-filter: blur(12px); border-block: 1px solid var(--border); }
+.subnav-inner { display: flex; align-items: center; gap: 0.25rem; min-width: max-content; }
 .subnav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.75rem; border-radius: var(--border-radius); color: var(--text-secondary); font-size: 0.9rem; font-weight: 600; white-space: nowrap; text-decoration: none; }
 .subnav a:hover { color: var(--accent); background: var(--bg-secondary); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .subnav a:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
@@ -425,6 +525,34 @@ const isExternal = (href: string) => /^https?:/.test(href)
 .y26-closing p { max-width: 70ch; color: var(--text-secondary); line-height: 1.6; }
 .y26-closing-actions { display: flex; flex-direction: column; gap: var(--space-sm); }
 
+.y26-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.y26-table caption { caption-side: top; padding-bottom: var(--space-xs); text-align: left; font-size: 0.85rem; color: var(--text-muted); }
+.y26-table th, .y26-table td { padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.y26-table thead th { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); }
+.y26-table tbody th { font-weight: 700; color: var(--text-primary); }
+.y26-table td { color: var(--text-secondary); }
+
+.y26-adv { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-xl); margin-top: var(--space-xl); align-items: start; }
+.y26-adv-head p { margin: 0 0 var(--space-sm); color: var(--text-secondary); line-height: 1.55; }
+
+.y26-rank-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); }
+.y26-rank { margin: 0; }
+.y26-rank figcaption { margin-bottom: var(--space-sm); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.y26-rank ol { display: grid; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
+.y26-rank li { display: grid; grid-template-columns: 9.5rem 1fr 3.6rem; align-items: center; gap: var(--space-sm); font-size: 0.88rem; }
+.y26-section .y26-rank .y26-rank-name { color: var(--text-primary); font-weight: 600; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.y26-section .y26-rank .y26-rank-name:hover, .y26-section .y26-rank .y26-rank-name:focus-visible { color: var(--accent); text-decoration: underline; }
+.y26-rank-track { display: block; height: 0.75rem; background: var(--bg-secondary); border-radius: 2px; }
+.y26-rank-bar { display: block; width: var(--w); height: 100%; min-width: 2px; background: var(--action); border-radius: 2px; }
+.y26-rank-usage .y26-rank-bar { background: var(--text-primary); }
+.y26-rank-value { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; text-align: right; color: var(--text-primary); }
+.y26-rank-note { margin: var(--space-md) 0 0; font-size: 0.88rem; line-height: 1.55; color: var(--text-secondary); }
+.y26-lede { max-width: 75ch; color: var(--text-secondary); line-height: 1.55; }
+.y26-chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+.y26-section .y26-chips a { display: inline-block; padding: 0.35rem 0.7rem; border: 1px solid var(--border); border-radius: var(--border-radius); background: var(--surface-elevated); color: var(--text-secondary); font-size: 0.88rem; text-decoration: none; }
+.y26-section .y26-chips a:hover, .y26-section .y26-chips a:focus-visible { border-color: var(--accent); color: var(--text-primary); }
+.y26-chips strong { color: var(--text-primary); }
+
 @media (max-width: 1100px) {
   .y26-research { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -433,7 +561,7 @@ const isExternal = (href: string) => /^https?:/.test(href)
   .y26-month { display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-sm); padding: var(--space-xs) 0; border-left: 0; border-top: 1px solid var(--border); }
   .y26-month.is-empty { display: none; }
   .y26-launch-note { display: block; font-size: 0.82rem; line-height: 1.45; color: var(--text-secondary); }
-  .y26-two, .y26-closing { grid-template-columns: 1fr; }
+  .y26-two, .y26-closing, .y26-adv, .y26-rank-grid { grid-template-columns: 1fr; }
   .y26-grid, .y26-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .y26-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .y26-stats div:nth-child(3) { padding-left: 0; border-left: 0; }
@@ -441,6 +569,7 @@ const isExternal = (href: string) => /^https?:/.test(href)
 @media (max-width: 640px) {
   .y26-grid, .y26-grid-4, .y26-checks, .y26-research { grid-template-columns: 1fr; }
   .y26-timeline li, .y26-rows li { grid-template-columns: 1fr; gap: 0.2rem; }
+  .y26-rank li { grid-template-columns: 7rem 1fr 3.2rem; }
   .y26-bars { gap: 0.2rem; height: 12rem; }
   .y26-bar-value { font-size: 0.65rem; }
   .y26-bar-label { font-size: 0.6rem; }
