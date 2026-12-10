@@ -18,12 +18,14 @@ import {
   RETIREMENTS_SOURCE,
   SIGNALS,
   SURFACES,
-  TRACKED_RELEASES,
+  RELEASES_2026,
+  RELEASE_RANGE,
+  NPM_REGISTRY,
 } from '../../data/claude-2026'
 
 const title = 'Claude in 2026: year in review | Claude Code Guide'
 const headline = 'Claude in 2026'
-const description = `What changed for Claude Code users in 2026: ${MODEL_LAUNCHES.length} model launches, ${TRACKED_RELEASES} tracked Claude Code releases, new surfaces, plan changes, security incidents and research, each with a date and a primary source.`
+const description = `What changed for Claude Code users in 2026: ${MODEL_LAUNCHES.length} model announcements, ${RELEASES_2026} Claude Code releases on npm, new surfaces, plan changes, security events and research, each dated and sourced.`
 
 const jsonLd = [
   {
@@ -69,12 +71,12 @@ const isExternal = (href: string) => /^https?:/.test(href)
     <div class="container">
       <p class="y26-kicker">Year in review, read on {READ_ON}</p>
       <h1>{headline}</h1>
-      <p class="tagline">What Anthropic shipped around Claude and Claude Code this year, and what it changes in your setup. Every row links to its primary source.</p>
+      <p class="tagline">What Anthropic shipped around Claude and Claude Code this year, and what it changes in your setup. Every row is dated and links to its source.</p>
       <dl class="y26-stats">
-        <div><dt>model launches</dt><dd>{MODEL_LAUNCHES.length}</dd></div>
-        <div><dt>Claude Code releases tracked</dt><dd>{TRACKED_RELEASES}</dd></div>
+        <div><dt>model announcements</dt><dd>{MODEL_LAUNCHES.length}</dd></div>
+        <div><dt>Claude Code releases on npm</dt><dd>{RELEASES_2026}</dd></div>
         <div><dt>models retired</dt><dd>{RETIRED_MODEL_COUNT}</dd></div>
-        <div><dt>security incidents covered</dt><dd>{INCIDENTS.length}</dd></div>
+        <div><dt>security events</dt><dd>{INCIDENTS.length}</dd></div>
       </dl>
       <div class="y26-actions">
         <a href="#checklist" class="btn btn-primary">What to check in your setup</a>
@@ -92,7 +94,7 @@ const isExternal = (href: string) => /^https?:/.test(href)
   <section class="band band-base y26-section" id="models">
     <div class="container">
       <ChapterLabel number="01" label="Models" />
-      <h2 class="section-title">{MODEL_LAUNCHES.length} launches, month by month</h2>
+      <h2 class="section-title">{MODEL_LAUNCHES.length} model announcements, month by month</h2>
       <p class="section-subtitle">The default Opus price fell from $5/$25 to $4/$20 per MTok with Opus 5.5. Prices are input / output per MTok on the Anthropic API.</p>
 
       <ul class="y26-legend" aria-label="Model families">
@@ -141,8 +143,8 @@ const isExternal = (href: string) => /^https?:/.test(href)
 
   <section class="band band-ink section-wallpaper y26-section" id="cadence">
     <div class="container">
-      <h2 class="section-title">{TRACKED_RELEASES} Claude Code releases in one year</h2>
-      <p class="section-subtitle">From 2.0.71 on January 1 to 2.1.340 on December 8, as tracked by this guide from npm publication dates. The official changelog adds 2.1.341 on December 9.</p>
+      <h2 class="section-title">{RELEASES_2026} Claude Code releases on npm</h2>
+      <p class="section-subtitle">From {RELEASE_RANGE.first} on {RELEASE_RANGE.firstDate} to {RELEASE_RANGE.last} on {RELEASE_RANGE.lastDate}: stable versions in the <a href={NPM_REGISTRY}>npm registry</a>, by UTC month. One of them, 2.1.88, was later unpublished.</p>
       <figure class="y26-chart">
         <ol class="y26-bars" aria-label="Releases per month">
           {RELEASE_CADENCE.map((m) => (
@@ -153,7 +155,7 @@ const isExternal = (href: string) => /^https?:/.test(href)
             </li>
           ))}
         </ol>
-        <figcaption>Releases tracked per month. December counts to December 8.</figcaption>
+        <figcaption>Versions published per month. December counts to December 9.</figcaption>
       </figure>
       <p class="y26-more"><a href="/releases/">Open the release history →</a></p>
     </div>

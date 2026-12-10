@@ -6,6 +6,7 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ### Claude in 2026 promotion
 
+- Correct the Claude in 2026 counts from primary sources: 297 Claude Code versions published to npm in 2026 (2.0.77 to 2.1.341) replace 282 entries from the guide's release tracking, "model launches" becomes "model announcements" and "security incidents" becomes "security events". Add the plan and beta qualifiers the sources state, cite the API release notes for the Managed Agents beta, and note that Claude Desktop pauses the 2.1.341 login hiding.
 - Add a year-in-review band under the homepage hero. Its four counts come from the page data, so the band and `/claude-2026/` cannot disagree.
 - Feature the year in review as the announcement banner's call to action. The link stays visible on narrow screens; Claude Ship, the security review and the changelog follow under "Also", and the banner id rotates so dismissed visitors see it again.
 

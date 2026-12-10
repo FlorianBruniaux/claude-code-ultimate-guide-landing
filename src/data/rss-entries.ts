@@ -33,7 +33,7 @@ export const rssEntries: RssEntry[] = [
     type: 'new_page',
     title: 'Claude in 2026: year in review',
     date: 'Dec 10, 2026',
-    description: 'Thirteen model launches, 282 tracked Claude Code releases, eight model retirements, new surfaces from cloud sessions to Claude Tag, the spring quality regression, four security incidents and a setup checklist. Every row links to its primary source.',
+    description: 'Thirteen model announcements, 297 Claude Code releases on npm, eight model retirements, new surfaces from cloud sessions to Claude Tag, the spring quality regression, four security events and a setup checklist. Every row is dated and sourced.',
     link: 'https://cc.bruniaux.com/claude-2026/',
   },
   {

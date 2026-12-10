@@ -6,14 +6,14 @@
  */
 import {
   MODEL_LAUNCHES,
-  TRACKED_RELEASES,
+  RELEASES_2026,
   RETIRED_MODEL_COUNT,
   INCIDENTS,
 } from '../../data/claude-2026'
 
 const stats = [
-  { value: MODEL_LAUNCHES.length, label: 'model launches' },
-  { value: TRACKED_RELEASES, label: 'Claude Code releases tracked' },
+  { value: MODEL_LAUNCHES.length, label: 'model announcements' },
+  { value: RELEASES_2026, label: 'Claude Code releases on npm' },
   { value: RETIRED_MODEL_COUNT, label: 'models retired' },
   { value: INCIDENTS.length, label: 'security events' },
 ]
@@ -24,7 +24,7 @@ const stats = [
     <div class="yir-copy">
       <p class="yir-kicker"><span class="yir-new">New</span> Year in review</p>
       <h2 class="yir-title" id="yir-title">Claude in 2026</h2>
-      <p class="yir-lede">Models, Claude Code milestones, incidents and what to check in your setup. Every row links to its primary source.</p>
+      <p class="yir-lede">Models, Claude Code milestones, incidents and what to check in your setup. Every row is dated and sourced.</p>
       <a href="/claude-2026/" class="btn btn-primary yir-cta">Read the year in review <span aria-hidden="true">&rarr;</span></a>
     </div>
     <dl class="yir-stats">
