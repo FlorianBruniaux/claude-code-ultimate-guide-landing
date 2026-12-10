@@ -364,6 +364,30 @@ export const GUIDE_ENTRIES: GuideSearchEntry[] = [
     "source": "guide"
   },
   {
+    "id": "guide-claude-2026-advisories",
+    "title": "Claude 2026 Advisories",
+    "keywords": "claude 2026 advisories guide core claude 2026 year review md#claude code security advisories",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/claude-2026-year-in-review.md#claude-code-security-advisories",
+    "source": "guide"
+  },
+  {
+    "id": "guide-claude-2026-api-sdks",
+    "title": "Claude 2026 API Sdks",
+    "keywords": "claude 2026 api sdks guide core claude 2026 year review md#8 api and sdks",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/claude-2026-year-in-review.md#8-api-and-sdks",
+    "source": "guide"
+  },
+  {
+    "id": "guide-claude-2026-ecosystem",
+    "title": "Claude 2026 Ecosystem",
+    "keywords": "claude 2026 ecosystem guide core claude 2026 year review md#9 the open source ecosystem",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/core/claude-2026-year-in-review.md#9-the-open-source-ecosystem",
+    "source": "guide"
+  },
+  {
     "id": "guide-claude-2026-failed-claims",
     "title": "Claude 2026 Failed Claims",
     "keywords": "claude 2026 failed claims guide core claude 2026 year review md#claims that did not survive verification",

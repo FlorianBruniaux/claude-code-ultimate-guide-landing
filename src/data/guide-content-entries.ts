@@ -1980,7 +1980,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-claude-2026-year-in-review-the-year-in-five-points",
     "title": "The year in five points",
-    "keywords": "the year in five points claude in 2026 year in review 1. thirteen model launches. opus 4.6 and sonnet 4.6 (february), opus 4.7 and 4.8 (spring), fable 5, sonnet 5 and opus 5 (summer), then the 5.5 line an",
+    "keywords": "the year in five points claude in 2026 year in review 1. thirteen model announcements. opus 4.6 and sonnet 4.6 (february), opus 4.7 and 4.8 (spring), fable 5, sonnet 5 and opus 5 (summer), then the 5.5 li",
     "category": "Core Guides",
     "url": "/guide/claude-2026-year-in-review/#the-year-in-five-points",
     "source": "guide"
@@ -1996,7 +1996,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-claude-2026-year-in-review-2-claude-code-versions-and-features",
     "title": "2. Claude Code: versions and features",
-    "keywords": "2 claude code versions and features claude in 2026 year in review release cadence month releases tracked in this guide --- --- january 29 february 28 march 20 april 25 may 28 june 28 july 22 august 28 september 27 oc release cadence milestones the april quality regression",
+    "keywords": "2 claude code versions and features claude in 2026 year in review release cadence month versions published to npm --- --- january 29 february 29 march 24 april 29 may 27 june 30 july 23 august 29 september 27 october release cadence milestones the april quality regression",
     "category": "Core Guides",
     "url": "/guide/claude-2026-year-in-review/#2-claude-code-versions-and-features",
     "source": "guide"
@@ -2020,7 +2020,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-claude-2026-year-in-review-5-security-and-policy",
     "title": "5. Security and policy",
-    "keywords": "5 security and policy claude in 2026 year in review incidents and campaigns date event source --- --- --- mar 31 claude code 2.1.88 (not in this guide's release tracking) was published to npm with a 60 incidents and campaigns two habits these incidents argue for policy and data",
+    "keywords": "5 security and policy claude in 2026 year in review incidents and campaigns date event source --- --- --- mar 31 claude code 2.1.88 (not in this guide's release tracking) was published to npm on march 3 incidents and campaigns claude code security advisories two habits these incidents argue for policy and data",
     "category": "Core Guides",
     "url": "/guide/claude-2026-year-in-review/#5-security-and-policy",
     "source": "guide"
@@ -2039,6 +2039,22 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
     "keywords": "7 signals for early 2027 claude in 2026 year in review - in a november 2026 essay, anthropic's ceo wrote that the company recently paused the general release of new frontier models, pushing back some launc",
     "category": "Core Guides",
     "url": "/guide/claude-2026-year-in-review/#7-signals-for-early-2027",
+    "source": "guide"
+  },
+  {
+    "id": "gc-claude-2026-year-in-review-8-api-and-sdks",
+    "title": "8. API and SDKs",
+    "keywords": "8 api and sdks claude in 2026 year in review date change source --- --- --- apr 7 the messages api on amazon bedrock in research preview, at , with the same request shape as the first-party api a",
+    "category": "Core Guides",
+    "url": "/guide/claude-2026-year-in-review/#8-api-and-sdks",
+    "source": "guide"
+  },
+  {
+    "id": "gc-claude-2026-year-in-review-9-the-open-source-ecosystem",
+    "title": "9. The open-source ecosystem",
+    "keywords": "9 the open source ecosystem claude in 2026 year in review community projects around claude code grew faster than any release note. stars were read through the github api on december 10 and are rounded. stars came first in the community shipped later by anthropic community tools carry their own advisories",
+    "category": "Core Guides",
+    "url": "/guide/claude-2026-year-in-review/#9-the-open-source-ecosystem",
     "source": "guide"
   },
   {
@@ -4508,7 +4524,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-local-vs-cloud-inference-one-machine-for-a-small-team",
     "title": "One machine for a small team",
-    "keywords": "one machine for a small team local vs cloud llm hardware and inference economics the section above sizes gpu clusters. many teams ask a smaller question first: can one desktop serve four or five people? measured results say it depe",
+    "keywords": "one machine for a small team local vs cloud llm hardware and inference economics the section above sizes gpu clusters. many teams ask a smaller question first: can one desktop serve four or five people? measured results say it depe a 512 gb mac studio capacity is not task throughput separate the agent host from inference",
     "category": "Core Guides",
     "url": "/guide/local-vs-cloud-inference/#one-machine-for-a-small-team",
     "source": "guide"
@@ -10662,7 +10678,7 @@ export const GUIDE_CONTENT_PAGES: Record<string, GuideContentPage> = {
   },
   "/guide/claude-2026-year-in-review/": {
     "title": "Claude in 2026: Year in Review",
-    "description": "Dated, source-checked review of what Anthropic shipped around Claude and Claude Code in 2026: model releases and retirements, Claude Code versions and features, plans and limits, platform and MCP changes, security incidents, research, and the signals for early 2027"
+    "description": "Dated, source-checked review of what Anthropic shipped around Claude and Claude Code in 2026: model releases and retirements, Claude Code versions and features, plans and limits, platform and MCP changes, security incidents and advisories, API and SDK changes, the open-source ecosystem, research, and the signals for early 2027"
   },
   "/guide/claude-code-guide-mcp/": {
     "title": "Claude Code Guide MCP Server: Install & Tools",
