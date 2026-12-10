@@ -102,18 +102,19 @@ test('AI coding cost controls stay exposed across landing discovery surfaces', (
   assert.match(contentEntries, /"url": "\/guide\/ai-unit-economics\/#3-the-real-cost-reduction-levers"/)
 })
 
-test('Announcement banner keeps at most four links, rotates its id, and announces the page', () => {
+test('Announcement banner keeps at most four links, rotates its id, and features the year in review', () => {
   const banner = readFileSync(resolve(PROJECT_ROOT, 'src/components/global/AnnouncementBanner.astro'), 'utf8')
-  const linkCount = (banner.match(/class=\"ann-link\"/g) ?? []).length
+  const linkCount = (banner.match(/class=\"ann-(link|feature)\"/g) ?? []).length
 
   assert.equal(linkCount, 4)
-  assert.match(banner, /const BANNER_ID = 'banner-december-2026-12'/)
+  assert.match(banner, /const BANNER_ID = 'banner-december-2026-13'/)
   assert.match(banner, /<span class="ann-badge">DEC 2026<\/span>/)
   assert.match(banner, /<span class="ann-badge ann-badge--new">New<\/span>/)
+  // The featured link stays visible on narrow screens; the others hide below 640px.
+  assert.match(banner, /<a href="\/claude-2026\/" class="ann-feature">/)
   assert.match(banner, /href="\/guide\/workflows\/code-review\/#claude-ship-ship-and-steward" class="ann-link">Claude Ship<\/a>/)
   assert.match(banner, /href="\/guide\/security-hardening\/#december-2026-review" class="ann-link">Security review<\/a>/)
-  assert.match(banner, /href="\/releases\/" class="ann-link">CLI releases<\/a>/)
-  assert.match(banner, /href="\/changelog\/" class="ann-link">Changelog &rarr;<\/a>/)
+  assert.match(banner, /href="\/changelog\/" class="ann-link">Changelog<\/a>/)
 })
 
 test('Translation status stays exposed across landing discovery surfaces', () => {

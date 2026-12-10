@@ -1,0 +1,133 @@
+---
+/**
+ * Homepage feature band for the Claude in 2026 year in review.
+ * Sits between the hero and Start here. Counts come from the page data,
+ * so the band and /claude-2026/ cannot disagree.
+ */
+import {
+  MODEL_LAUNCHES,
+  TRACKED_RELEASES,
+  RETIRED_MODEL_COUNT,
+  INCIDENTS,
+} from '../../data/claude-2026'
+
+const stats = [
+  { value: MODEL_LAUNCHES.length, label: 'model launches' },
+  { value: TRACKED_RELEASES, label: 'Claude Code releases tracked' },
+  { value: RETIRED_MODEL_COUNT, label: 'models retired' },
+  { value: INCIDENTS.length, label: 'security events' },
+]
+---
+
+<section class="band band-accent section-wallpaper yir-band" aria-labelledby="yir-title">
+  <div class="container yir-inner">
+    <div class="yir-copy">
+      <p class="yir-kicker"><span class="yir-new">New</span> Year in review</p>
+      <h2 class="yir-title" id="yir-title">Claude in 2026</h2>
+      <p class="yir-lede">Models, Claude Code milestones, incidents and what to check in your setup. Every row links to its primary source.</p>
+      <a href="/claude-2026/" class="btn btn-primary yir-cta">Read the year in review <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <dl class="yir-stats">
+      {stats.map((s) => (
+        <div>
+          <dt>{s.label}</dt>
+          <dd>{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .yir-band {
+    position: relative;
+    isolation: isolate;
+    padding-block: var(--space-xl, 2.5rem);
+  }
+
+  .yir-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--space-xl, 2.5rem);
+    align-items: center;
+  }
+
+  .yir-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .yir-new {
+    padding: 0.15rem 0.5rem;
+    background: var(--text-primary);
+    color: #fff7e9;
+    border-radius: 3px;
+  }
+
+  .yir-title {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 3.75rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .yir-lede {
+    max-width: 38rem;
+    margin: 0 0 var(--space-lg, 1.5rem);
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+  }
+
+  .yir-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+  }
+
+  .yir-stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: var(--space-md, 1rem) 0;
+    border-top: 2px solid var(--text-primary);
+  }
+
+  .yir-stats div:nth-child(odd) {
+    padding-right: var(--space-md, 1rem);
+  }
+
+  .yir-stats div:nth-child(even) {
+    padding-left: var(--space-md, 1rem);
+  }
+
+  .yir-stats dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4.5vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-primary);
+  }
+
+  .yir-stats dt {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 900px) {
+    .yir-inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg, 1.5rem);
+    }
+  }
+</style>

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro'
 import HeroBanner from '../components/landing/HeroBanner.astro'
 import StartHere from '../components/landing/StartHere.astro'
+import YearInReviewBand from '../components/landing/YearInReviewBand.astro'
 import Essentials from '../components/landing/Essentials.astro'
 import McpProof from '../components/landing/McpProof.astro'
 import LatestContent from '../components/landing/LatestContent.astro'
@@ -92,6 +93,7 @@ const jsonLd = [
 <Layout title={title} description={description} jsonLd={jsonLd} preloadImages={['/claude-logo-orange.svg']}>
   <div class="home-rail">
     <HeroBanner />
+    <YearInReviewBand />
     <StartHere />
     <Essentials stats={stats} />
     <McpProof />

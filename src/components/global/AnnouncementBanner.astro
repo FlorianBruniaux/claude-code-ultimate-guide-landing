@@ -10,7 +10,7 @@
 
 // Increment this ID whenever the banner content changes.
 // Keep the strip to 4 links so it stays readable on smaller screens.
-const BANNER_ID = 'banner-december-2026-12'
+const BANNER_ID = 'banner-december-2026-13'
 ---
 
 <div id="announcement-banner" class="ann-banner" data-banner-id={BANNER_ID} aria-label="Announcement">
@@ -18,20 +18,18 @@ const BANNER_ID = 'banner-december-2026-12'
     <div class="ann-content">
       <span class="ann-badge">DEC 2026</span>
       <span class="ann-badge ann-badge--new">New</span>
-      <span class="ann-text">
-        <span class="visually-hidden">Latest guide updates. </span>
-        <span style="color:var(--text-secondary)">Latest:</span>
+      <a href="/claude-2026/" class="ann-feature">
+        <span>Claude in 2026<span class="ann-feature-sub">: the year in review</span></span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+      <span class="ann-text ann-secondary-group">
+        <span class="visually-hidden">Other guide updates. </span>
+        <span style="color:var(--text-secondary)">Also:</span>
         <a href="/guide/workflows/code-review/#claude-ship-ship-and-steward" class="ann-link">Claude Ship</a>
-        <span class="ann-secondary">
-          <span class="ann-sep" aria-hidden="true">·</span>
-          <a href="/guide/security-hardening/#december-2026-review" class="ann-link">Security review</a>
-        </span>
-        <span class="ann-secondary">
-          <span class="ann-sep" aria-hidden="true">·</span>
-          <a href="/releases/" class="ann-link">CLI releases</a>
-        </span>
         <span class="ann-sep" aria-hidden="true">·</span>
-        <a href="/changelog/" class="ann-link">Changelog &rarr;</a>
+        <a href="/guide/security-hardening/#december-2026-review" class="ann-link">Security review</a>
+        <span class="ann-sep" aria-hidden="true">·</span>
+        <a href="/changelog/" class="ann-link">Changelog</a>
       </span>
     </div>
     <button
@@ -106,6 +104,45 @@ const BANNER_ID = 'banner-december-2026-12'
   text-transform: uppercase;
 }
 
+/* Featured link: the strip's one call to action, same fill as the menu "New" badge.
+   Three classes outrank the global a:not([class*=btn]) colour rule (0,2,1). */
+.ann-banner .ann-content .ann-feature,
+.ann-banner .ann-content .ann-feature:visited {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  background: var(--action);
+  color: #171512;
+  border: 1px solid #171512;
+  border-radius: var(--radius-control, 4px);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 #171512;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.ann-banner .ann-content .ann-feature:hover {
+  color: #171512;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #171512;
+}
+
+.ann-banner .ann-content .ann-feature:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ann-banner .ann-content .ann-feature,
+  .ann-banner .ann-content .ann-feature:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
 .ann-text {
   color: var(--text-secondary);
   white-space: nowrap;
@@ -132,10 +169,6 @@ const BANNER_ID = 'banner-december-2026-12'
   color: var(--border);
   flex-shrink: 0;
   user-select: none;
-}
-
-.ann-secondary {
-  display: contents;
 }
 
 .ann-close {
@@ -173,7 +206,8 @@ const BANNER_ID = 'banner-december-2026-12'
     padding: 0.5rem 1rem;
   }
 
-  .ann-secondary {
+  .ann-secondary-group,
+  .ann-feature-sub {
     display: none;
   }
 

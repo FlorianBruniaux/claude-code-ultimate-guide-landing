@@ -4,6 +4,11 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ## [Unreleased]
 
+### Claude in 2026 promotion
+
+- Add a year-in-review band under the homepage hero. Its four counts come from the page data, so the band and `/claude-2026/` cannot disagree.
+- Feature the year in review as the announcement banner's call to action. The link stays visible on narrow screens; Claude Ship, the security review and the changelog follow under "Also", and the banner id rotates so dismissed visitors see it again.
+
 ### Guide search synchronization
 
 - Refresh generated section search keywords from the current guide through Claude Code 2.1.340. Preserve discovery of the inference privacy and canary-monitoring subsection.
