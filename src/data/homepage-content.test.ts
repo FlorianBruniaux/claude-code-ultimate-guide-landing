@@ -3,7 +3,7 @@ import test from 'node:test'
 
 import {
   FEATURED_PROJECTS,
-  GUIDE_DOWNLOADS,
+  GUIDE_EDITIONS,
   HOMEPAGE_ESSENTIALS,
   HOMEPAGE_GO_FURTHER,
   HOMEPAGE_METRICS,
@@ -24,19 +24,15 @@ test('homepage resource metrics stay aligned with their canonical datasets', () 
   })
 })
 
-test('only published guide editions expose download links', () => {
-  assert.equal(GUIDE_DOWNLOADS.length, 4)
-  assertUnique(GUIDE_DOWNLOADS.map((download) => download.id), 'download ids')
-  assert.deepEqual(
-    new Set(GUIDE_DOWNLOADS.map((download) => download.language)),
-    new Set(['EN', 'FR']),
-  )
-  assert.deepEqual(
-    new Set(GUIDE_DOWNLOADS.map((download) => download.format)),
-    new Set(['PDF', 'EPUB']),
-  )
-  for (const download of GUIDE_DOWNLOADS) {
-    assert.match(download.href, /^https:\/\/github\.com\//)
+test('full-guide editions are emailed through stable IDs, never direct links', () => {
+  assert.equal(GUIDE_EDITIONS.length, 2)
+  assert.deepEqual(GUIDE_EDITIONS.map((edition) => edition.language), ['EN', 'FR'])
+  for (const edition of GUIDE_EDITIONS) {
+    const lang = edition.language.toLowerCase()
+    assert.equal(edition.stableId, `ultimate-guide.${lang}`)
+    assert.equal(edition.epubPath, `/ebooks/epub/${lang}/ultimate-guide.epub`)
+    assert.deepEqual([...edition.formats], ['PDF', 'EPUB'])
+    assert.doesNotMatch(JSON.stringify(edition), /github\.com|\.pdf/)
   }
 })
 

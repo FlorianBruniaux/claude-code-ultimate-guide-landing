@@ -2,11 +2,11 @@
 import Layout from '../../layouts/Layout.astro'
 import ChapterLabel from '../../components/global/ChapterLabel.astro'
 import PublicationEdition from '../../components/global/PublicationEdition.astro'
-import { GUIDE_DOWNLOADS } from '../../data/homepage-content'
+import { GUIDE_EDITIONS } from '../../data/homepage-content'
+import { emailPattern } from '../../scripts/email-validation.mjs'
 
 const title = 'Download Claude Code Ultimate Guide | PDF & EPUB'
-const description = 'Download the complete Claude Code Ultimate Guide in English or French, as PDF or EPUB.'
-const languages = [...new Set(GUIDE_DOWNLOADS.map((download) => download.language))]
+const description = 'Get the complete Claude Code Ultimate Guide in English or French, as PDF or EPUB, by email.'
 ---
 
 <Layout title={title} description={description}>
@@ -15,7 +15,7 @@ const languages = [...new Set(GUIDE_DOWNLOADS.map((download) => download.languag
       <a class="back-link" href="/">← Home</a>
       <p class="eyebrow">Offline guide</p>
       <h1>Download the complete guide</h1>
-      <p class="tagline">English and French editions, ready for offline reading in PDF or EPUB.</p>
+      <p class="tagline">English and French editions, ready for offline reading in PDF or EPUB. Enter your email and the download link arrives in your inbox.</p>
       <PublicationEdition formats="PDF and EPUB editions" />
     </div>
   </header>
@@ -23,22 +23,44 @@ const languages = [...new Set(GUIDE_DOWNLOADS.map((download) => download.languag
   <main class="band band-base section-wallpaper download-band">
     <div class="container download-layout">
       <ChapterLabel number="01" label="Editions" />
-      {languages.map((language) => (
-        <section class="language-card brand-card" aria-labelledby={`language-${language.toLowerCase()}`}>
-          <div>
-            <span class="language-code">{language}</span>
-            <h2 id={`language-${language.toLowerCase()}`}>{language === 'FR' ? 'Édition française' : 'English edition'}</h2>
-            <p>{language === 'FR' ? 'Guide complet, à lire et à annoter hors ligne.' : 'Full guide, ready for offline reading and annotation.'}</p>
-          </div>
-          <div class="download-actions">
-            {GUIDE_DOWNLOADS.filter((download) => download.language === language).map((download) => (
-              <a class={`btn ${download.format === 'PDF' ? 'btn-primary' : 'btn-secondary'}`} href={download.href} target="_blank" rel="noopener">
-                {language === 'FR' ? 'Télécharger' : 'Download'} {download.format}
-              </a>
-            ))}
-          </div>
-        </section>
-      ))}
+      {GUIDE_EDITIONS.map((edition) => {
+        const fr = edition.language === 'FR'
+        const id = edition.language.toLowerCase()
+        return (
+          <section class="language-card brand-card" aria-labelledby={`language-${id}`} lang={id}>
+            <div>
+              <span class="language-code">{edition.language}</span>
+              <h2 id={`language-${id}`}>{fr ? 'Édition française' : 'English edition'}</h2>
+              <p>{fr ? 'Guide complet, à lire et à annoter hors ligne.' : 'Full guide, ready for offline reading and annotation.'}</p>
+            </div>
+            <form class="guide-form" data-stable-id={edition.stableId} data-epub-path={edition.epubPath} data-lang={id}>
+              <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="form-row">
+                <input type="text" name="firstname" placeholder={fr ? 'Nom complet' : 'Full name'} aria-label={fr ? 'Nom complet' : 'Full name'} required class="form-input" autocomplete="name" />
+                <input type="email" maxlength="254" pattern={emailPattern} name="email" placeholder={fr ? 'Adresse e-mail' : 'Email address'} aria-label={fr ? 'Adresse e-mail' : 'Email address'} required class="form-input" autocomplete="email" />
+              </div>
+              <input type="url" name="linkedin" placeholder={fr ? 'Profil LinkedIn (facultatif)' : 'LinkedIn profile (optional)'} aria-label={fr ? 'Profil LinkedIn (facultatif)' : 'LinkedIn profile (optional)'} class="form-input form-input-full" autocomplete="off" />
+              <fieldset class="format-selector">
+                <legend class="format-label">Format</legend>
+                {edition.formats.map((format, index) => (
+                  <label class="radio-pill">
+                    <input type="radio" name={`format-${id}`} value={format.toLowerCase()} checked={index === 0} /> {format}
+                  </label>
+                ))}
+              </fieldset>
+              <button type="submit" class="btn btn-primary submit-btn">
+                <span class="submit-text">{fr ? 'Recevoir le lien par e-mail' : 'Send to my inbox'}</span>
+                <span class="submit-spinner hidden" aria-hidden="true">···</span>
+              </button>
+              <p class="form-note">{fr ? 'Gratuit. Vous recevez un seul e-mail avec votre lien de téléchargement.' : 'Free. You get one email with your download link.'}</p>
+            </form>
+            <div class="form-success hidden" role="alert">{fr ? 'Lien envoyé. Regardez votre boîte de réception.' : 'Check your inbox. Download link sent.'}</div>
+            <div class="form-error hidden" role="alert">
+              {fr ? 'Une erreur est survenue. ' : 'Something went wrong. '}<a href="mailto:florian@bruniaux.com">{fr ? 'Écrivez-moi' : 'Contact me'}</a>{fr ? ' pour recevoir le guide.' : ' to get the guide.'}
+            </div>
+          </section>
+        )
+      })}
     </div>
   </main>
   <section class="band band-paper section-wallpaper download-band" aria-labelledby="after-download-title">
@@ -64,15 +86,6 @@ const languages = [...new Set(GUIDE_DOWNLOADS.map((download) => download.languag
       </div>
     </div>
   </section>
-  <section class="band band-ink section-wallpaper release-band">
-    <div class="container download-layout">
-      <aside class="release-note">
-        <strong>Need a specific version?</strong>
-        <span>Browse every published artifact and release note on GitHub.</span>
-        <a class="btn btn-quiet" href="https://github.com/FlorianBruniaux/claude-code-ultimate-guide/releases" target="_blank" rel="noopener">View all releases →</a>
-      </aside>
-    </div>
-  </section>
 </Layout>
 
 <style>
@@ -81,11 +94,27 @@ const languages = [...new Set(GUIDE_DOWNLOADS.map((download) => download.languag
   .eyebrow { margin: 1rem 0 0.4rem; color: var(--accent); font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
   .download-band { padding: clamp(3rem, 6vw, 4.5rem) 0; }
   .download-layout { display: grid; gap: 1rem; }
-  .language-card { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: clamp(1.4rem, 4vw, 2rem); }
+  .language-card { display: grid; gap: 1.25rem; padding: clamp(1.4rem, 4vw, 2rem); }
   .language-code { color: var(--accent); font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; }
   .language-card h2 { margin: 0.25rem 0 0; font-size: 1.35rem; }
   .language-card p { margin: 0.3rem 0 0; color: var(--text-secondary); }
-  .download-actions { display: flex; gap: 0.65rem; flex: 0 0 auto; }
+  .guide-form { display: grid; gap: 0.75rem; }
+  .honeypot { position: absolute; width: 0; height: 0; opacity: 0; pointer-events: none; }
+  .form-row { display: flex; gap: 0.5rem; }
+  .form-input { flex: 1; min-width: 0; min-height: 44px; padding: 0.45rem 0.7rem; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--bg-secondary); color: var(--text-primary); font-size: 0.9rem; }
+  .form-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-color: var(--accent); }
+  .format-selector { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; border: 0; }
+  .format-label { float: left; margin-right: 0.25rem; padding: 0; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
+  .radio-pill { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; padding: 0.35rem 0.45rem; color: var(--text-secondary); font-size: 0.85rem; cursor: pointer; }
+  .radio-pill input { accent-color: var(--accent); cursor: pointer; }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .form-note { margin: 0; color: var(--text-muted); font-size: 0.75rem; }
+  .form-success, .form-error { padding: 0.6rem 0.75rem; border-radius: var(--radius-control); font-size: 0.9rem; font-weight: 500; }
+  .form-success { background: color-mix(in srgb, #22c55e 12%, transparent); color: #15803d; }
+  .form-error { background: color-mix(in srgb, #ef4444 12%, transparent); color: #dc2626; }
+  .form-error a { color: inherit; text-decoration: underline; }
+  .hidden { display: none; }
+  .submit-spinner { font-family: monospace; letter-spacing: 0.2em; }
   .download-layout > h2 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.25rem); }
   .next-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .next-path { padding: clamp(1.4rem, 4vw, 2rem); }
@@ -93,14 +122,101 @@ const languages = [...new Set(GUIDE_DOWNLOADS.map((download) => download.languag
   .next-path p { color: var(--text-secondary); }
   .next-path .btn { margin-top: 0.5rem; }
   .path-english { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
-  .release-band { padding: clamp(2rem, 5vw, 3rem) 0; }
-  .release-note { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding: 0; color: var(--text-secondary); font-size: 0.95rem; }
-  .release-note strong { color: var(--text-primary); }
   @media (max-width: 680px) {
     .next-paths { grid-template-columns: 1fr; }
-    .language-card { align-items: flex-start; flex-direction: column; }
-    .download-actions { width: 100%; }
-    .download-actions .btn { flex: 1; }
-    .release-note { grid-template-columns: 1fr; gap: 0.25rem; }
+    .form-row { flex-direction: column; }
   }
 </style>
+
+<script>
+  import { reportEmailError } from '../../scripts/email-validation.mjs'
+
+  const API_URL = import.meta.env.PUBLIC_API_URL ?? 'https://www.florian.bruniaux.com/api/subscribe/'
+  const SITE_URL = import.meta.env.PUBLIC_SITE_URL ?? 'https://cc.bruniaux.com'
+  const urlParams = new URLSearchParams(window.location.search)
+  const utmSource = urlParams.get('utm_source') || document.referrer || 'direct'
+  const utmCampaign = urlParams.get('utm_campaign') || null
+  const analyticsWindow = window as Window & {
+    gtag?: (command: 'event', eventName: string, payload: Record<string, string>) => void
+  }
+
+  document.querySelectorAll<HTMLFormElement>('.guide-form').forEach((form) => {
+    try {
+      const saved: Record<string, string | null> = {
+        firstname: localStorage.getItem('cc-contact-name'),
+        email: localStorage.getItem('cc-contact-email'),
+        linkedin: localStorage.getItem('cc-contact-linkedin'),
+      }
+      for (const [name, value] of Object.entries(saved)) {
+        const input = form.querySelector<HTMLInputElement>(`[name="${name}"]`)
+        if (input && value) input.value = value
+      }
+    } catch {}
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      if ((form.querySelector('[name="website"]') as HTMLInputElement)?.value) return
+
+      const lang = form.dataset.lang ?? 'en'
+      const stableId = form.dataset.stableId!
+      const email = (form.querySelector('[name="email"]') as HTMLInputElement).value
+      const firstName = (form.querySelector('[name="firstname"]') as HTMLInputElement).value
+      const linkedin = (form.querySelector('[name="linkedin"]') as HTMLInputElement).value.trim() || undefined
+      const format = (form.querySelector(`[name="format-${lang}"]:checked`) as HTMLInputElement)?.value || 'pdf'
+      const isEpub = format === 'epub'
+      try {
+        localStorage.setItem('cc-contact-name', firstName)
+        localStorage.setItem('cc-contact-email', email)
+        if (linkedin) localStorage.setItem('cc-contact-linkedin', linkedin)
+      } catch {}
+
+      const card = form.parentElement
+      const submitBtn = form.querySelector<HTMLButtonElement>('.submit-btn')
+      const submitText = form.querySelector('.submit-text')
+      const submitSpinner = form.querySelector('.submit-spinner')
+      if (submitBtn) submitBtn.disabled = true
+      submitText?.classList.add('hidden')
+      submitSpinner?.classList.remove('hidden')
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email,
+            firstName,
+            filename: stableId,
+            website: '',
+            source: utmSource,
+            ...(utmCampaign && { utmCampaign }),
+            ...(linkedin && { linkedin }),
+            ...(isEpub && { epubUrl: `${SITE_URL}${form.dataset.epubPath}` }),
+          }),
+        })
+        if (!res.ok) {
+          const data: unknown = await res.json().catch(() => null)
+          const fr = lang === 'fr'
+          if (reportEmailError(form, res.status, data, {
+            invalid: fr ? 'Saisissez une adresse e-mail valide.' : 'Enter a valid email address.',
+            disposable: fr ? 'Utilisez une adresse durable. Les alias de confidentialité sont acceptés.' : 'Use a long-term email address. Privacy aliases are welcome.',
+          }, email)) return
+          throw new Error(`API ${res.status}`)
+        }
+        form.classList.add('hidden')
+        card?.querySelector('.form-success')?.classList.remove('hidden')
+        try { localStorage.setItem('cc-subscriber', '1') } catch {}
+        try {
+          analyticsWindow.gtag?.('event', 'ebook_subscribe', { guide: stableId, format })
+        } catch {}
+      } catch (error) {
+        form.classList.add('hidden')
+        card?.querySelector('.form-error')?.classList.remove('hidden')
+        console.warn('Subscribe API error:', error)
+      } finally {
+        if (submitBtn) submitBtn.disabled = false
+        submitText?.classList.remove('hidden')
+        submitSpinner?.classList.add('hidden')
+      }
+    })
+  })
+</script>

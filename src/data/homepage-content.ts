@@ -11,30 +11,21 @@ export const HOMEPAGE_METRICS = {
   diagramCount: DIAGRAM_THEMES.reduce((total, theme) => total + theme.diagrams.length, 0),
 } as const
 
-export const GUIDE_DOWNLOADS = [
+// Full-guide editions are emailed: the form posts the stable ID to the portfolio's
+// /api/subscribe, which sends a signed /api/guides link (PDF) or the EPUB below.
+// Keep the stable IDs in sync with GUIDE_MANIFEST in the portfolio's api/guides.mjs.
+export const GUIDE_EDITIONS = [
   {
-    id: 'guide-en-pdf',
     language: 'EN',
-    format: 'PDF',
-    href: 'https://github.com/FlorianBruniaux/claude-code-ultimate-guide/releases/latest/download/guide-export.pdf',
+    stableId: 'ultimate-guide.en',
+    epubPath: '/ebooks/epub/en/ultimate-guide.epub',
+    formats: ['PDF', 'EPUB'],
   },
   {
-    id: 'guide-en-epub',
-    language: 'EN',
-    format: 'EPUB',
-    href: 'https://github.com/FlorianBruniaux/claude-code-ultimate-guide/releases/latest/download/guide-export.epub',
-  },
-  {
-    id: 'guide-fr-pdf',
     language: 'FR',
-    format: 'PDF',
-    href: 'https://github.com/FlorianBruniaux/claude-code-ultimate-guide/releases/latest/download/guide-export-fr.pdf',
-  },
-  {
-    id: 'guide-fr-epub',
-    language: 'FR',
-    format: 'EPUB',
-    href: 'https://github.com/FlorianBruniaux/claude-code-ultimate-guide/releases/latest/download/guide-export-fr.epub',
+    stableId: 'ultimate-guide.fr',
+    epubPath: '/ebooks/epub/fr/ultimate-guide.epub',
+    formats: ['PDF', 'EPUB'],
   },
 ] as const
 
