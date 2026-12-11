@@ -25,7 +25,7 @@ test('downloads emails both full-guide editions before offering self-study and t
   assert.ok(next.querySelector('a[href="/learning/"]'), 'self-study opens the existing learning paths')
   const training = [...next.querySelectorAll('a')].filter(link => link.getAttribute('href')?.startsWith('https://www.florian.bruniaux.com/'))
   assert.equal(training.length, 2, 'one team training destination per language')
-  assert.deepEqual(training.map(link => new URL(link.getAttribute('href')!).pathname), ['/fr/prestations/formation/', '/services/training/'])
+  assert.deepEqual(training.map(link => new URL(link.getAttribute('href')!).pathname), ['/services/training/', '/fr/prestations/formation/'])
   for (const link of training) {
     const url = new URL(link.getAttribute('href')!)
     assert.deepEqual(Object.fromEntries(url.searchParams), { utm_source: 'cc-guide', utm_medium: 'cta', utm_campaign: 'consulting', utm_content: 'downloads' })
