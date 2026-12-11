@@ -9,6 +9,7 @@ All notable changes to the Claude Code Guide Landing Site.
 - `/downloads/` now emails the full guide instead of linking GitHub release assets: each edition has a form (name, email, optional LinkedIn, PDF or EPUB) that posts the stable ID `ultimate-guide.en` or `ultimate-guide.fr` to the portfolio's `/api/subscribe`, like the gated whitepapers. The GitHub releases band is removed from the page.
 - Serve the restyled full-guide EPUBs at `/ebooks/epub/{en,fr}/ultimate-guide.epub`.
 - `GUIDE_DOWNLOADS` becomes `GUIDE_EDITIONS`; `src/data/homepage-content.test.ts` checks the stable IDs and fails on any direct GitHub or PDF link.
+- `tests/built/downloads-routing.test.ts` now checks the built page: one form per edition with its stable ID and EPUB path, a required email field, the PDF or EPUB choice, and no release asset link.
 - The publication edition line reads guide 3.47.0, updated December 11, 2026, from the guide's refreshed `machine-readable/publications.json`.
 
 ### Restyled whitepapers
