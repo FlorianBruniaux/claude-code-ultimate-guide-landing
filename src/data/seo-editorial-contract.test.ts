@@ -24,8 +24,8 @@ test('keeps the audited landing snippets within search-result limits', () => {
       description: 'Definitions for Claude Code commands, agents, hooks, MCP, context, permissions, workflows, and related terminology.',
     },
     contextEngineering: {
-      title: 'Context Engineering Tools for Claude Code',
-      description: 'Compare context tools and govern Claude Code skills with usage evidence, review gates, safe retirement, and explicit ownership.',
+      title: 'Context Engineering Tools: Compare & Choose',
+      description: 'Choose context tools for Claude Code: compare compression, memory, gateways and observability, then follow the implementation reference.',
     },
   })
 

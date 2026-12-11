@@ -29,14 +29,14 @@ import {
   NPM_REGISTRY,
 } from '../../data/claude-2026'
 
-const title = 'Claude in 2026: year in review | Claude Code Guide'
-const headline = 'Claude in 2026'
-const description = `What changed for Claude Code users in 2026: ${MODEL_LAUNCHES.length} model announcements, ${RELEASES_2026} Claude Code releases on npm, new surfaces, plan changes, security events and research, each dated and sourced.`
+const title = 'Claude in 2026: Setup Decisions & Checklist'
+const headline = 'Claude in 2026: what to check'
+const description = 'Review what 2026 Claude and Claude Code changes mean for your setup: models, permissions, plans and security. Use the checklist and dated source reference.'
 
 const jsonLd = [
   {
     '@type': 'Article',
-    headline: 'Claude in 2026: year in review',
+    headline,
     description,
     url: 'https://cc.bruniaux.com/claude-2026/',
     author: { '@type': 'Person', '@id': 'https://www.florian.bruniaux.com/#person', name: 'Florian BRUNIAUX', url: 'https://github.com/FlorianBruniaux', jobTitle: 'Fractional Chief AI Officer' },
@@ -87,7 +87,7 @@ const rtk = ECOSYSTEM.find((p) => p.name === 'RTK')
     <div class="container">
       <p class="y26-kicker">Year in review, read on {READ_ON}</p>
       <h1>{headline}</h1>
-      <p class="tagline">What Anthropic shipped around Claude and Claude Code this year, and what it changes in your setup. Every row is dated and links to its source.</p>
+      <p class="tagline">Use this decision overview to check model fallback, permissions, plans and security in your setup. The dated reference keeps the source tables, verification method and rejected claims.</p>
       <dl class="y26-stats">
         <div><dt>model announcements</dt><dd>{MODEL_LAUNCHES.length}</dd></div>
         <div><dt>Claude Code releases on npm</dt><dd>{RELEASES_2026}</dd></div>
@@ -96,7 +96,7 @@ const rtk = ECOSYSTEM.find((p) => p.name === 'RTK')
       </dl>
       <div class="y26-actions">
         <a href="#checklist" class="btn btn-primary">What to check in your setup</a>
-        <a href={GUIDE_PAGE} class="btn btn-secondary">Read the sourced guide page</a>
+        <a href={GUIDE_PAGE} class="btn btn-secondary">Read the dated changes and source reference</a>
       </div>
     </div>
   </header>
@@ -111,7 +111,7 @@ const rtk = ECOSYSTEM.find((p) => p.name === 'RTK')
     <div class="container">
       <ChapterLabel number="01" label="Models" />
       <h2 class="section-title">{MODEL_LAUNCHES.length} model announcements, month by month</h2>
-      <p class="section-subtitle">The default Opus price fell from $5/$25 to $4/$20 per MTok with Opus 5.5. Prices are input / output per MTok on the Anthropic API.</p>
+      <p class="section-subtitle">The default Opus price fell from $5/$25 to $4/$20 per MTok with Opus 5.5. Prices are input / output per MTok on the Anthropic API, from the {READ_ON} snapshot. <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Check current API prices in the pricing documentation</a>.</p>
 
       <ul class="y26-legend" aria-label="Model families">
         {families.map((f) => <li><span class={`y26-swatch fam-${f.id}`} aria-hidden="true"></span>{f.label}</li>)}
@@ -394,7 +394,7 @@ const rtk = ECOSYSTEM.find((p) => p.name === 'RTK')
         <p>The starting point was an AI-generated research report. Each claim kept here was re-read at an Anthropic page, an Anthropic changelog entry, the Claude Code changelog, or the named press or researcher page on {READ_ON}. Claims that a source contradicted or did not confirm, such as "Fable has no zero data retention", are listed on the guide page.</p>
       </div>
       <div class="y26-closing-actions">
-        <a href={GUIDE_PAGE} class="btn btn-primary">Read the sourced guide page</a>
+        <a href={GUIDE_PAGE} class="btn btn-primary">Read the dated changes and source reference</a>
         <a href={`${GUIDE_PAGE}#claims-that-did-not-survive-verification`} class="btn btn-quiet">Claims that failed verification</a>
       </div>
     </div>
