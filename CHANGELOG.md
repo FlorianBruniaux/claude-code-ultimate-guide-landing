@@ -4,6 +4,11 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ## [Unreleased]
 
+### Restyled recap cards and cheatsheets
+
+- Point the 116 recap-card download links (`CARD_HASHES_FR`, `CARD_HASHES_EN`) and the six emailed series ZIPs to the December 11, 2026 renders in the personal-brand layout, hosted on the portfolio.
+- Replace the cheatsheet PDFs in `public/cheatsheet/` (EN 4 pages, FR 5 pages) and the card copies in `public/cheatsheets/pdf/` with the same renders.
+
 ### Full-guide downloads by email
 
 - `/downloads/` now emails the full guide instead of linking GitHub release assets: each edition has a form (name, email, optional LinkedIn, PDF or EPUB) that posts the stable ID `ultimate-guide.en` or `ultimate-guide.fr` to the portfolio's `/api/subscribe`, like the gated whitepapers. The GitHub releases band is removed from the page.
