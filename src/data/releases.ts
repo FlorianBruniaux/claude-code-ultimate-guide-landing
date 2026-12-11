@@ -18,8 +18,36 @@ export interface BreakingChange {
 
 export const releases: Release[] = [
   {
-    version: 'v2.1.340',
+    version: 'v2.1.345',
     date: LATEST_CLAUDE_CODE_RELEASE_DATE,
+    highlights: [
+      "⭐ Press p in /workflows to resume a workflow that failed or that you stopped (finished agents don't run again), and Shift-click selects text in fullscreen mode",
+      "/login offers Workforce Identity (Vertex AI) and Microsoft Entra ID (Foundry) sign-in to Enterprise Admin Console organizations; new managed settings permissions.webFetchAllowRulesSkipAsk and sandbox.allowManagedExcludedCommandsOnly",
+      "Hooks receive model and context_window.context_window_size, /release-notes becomes /changelog, and messages that safeguards flag as cryptanalysis switch Fable 5.2 to Fable 5.1 and Opus 5.5 to Opus 5",
+      "Fixed npm install on Node.js 18 and 20 installing 2.1.197, conversations stuck on \"Prompt is too long\" when MCP tools are too large for one request, and background hooks failing silently",
+    ],
+    breaking: [
+      "Auto mode ignores approvals from hooks of skills, commands and agents, and checks sandboxed Bash commands like any other: sandbox.autoAllowBashIfSandboxed no longer approves them. After Claude asks you a question, the other actions planned in the same reply no longer run. Managed sandbox settings holding an invalid value are no longer ignored and can restrict commands or stop startup (since 2.1.283). claude login and claude logout point to claude auth login and claude auth logout. Self-hosted runners get several breaking changes, including what Claude Code passes to git and who can edit --base-dir.",
+    ],
+    latest: true,
+    initiallyVisible: true,
+  },
+  {
+    version: 'v2.1.341',
+    date: "Dec 9, 2026",
+    highlights: [
+      "customHeadersHelper setting runs a command that adds HTTP headers to model requests, for gateways that need a short-lived token",
+      "/compact, auto-compact and /rewind write the summary directly, without a draft first; finished agents stay ready in the agents view for up to 4 hours",
+      "Fixed sessions starting in auto mode when \"defaultMode\": \"default\" is set at the top level, memory growing by a gigabyte or more on repeated large-file edits, and Vertex requests refused since 2.1.340",
+    ],
+    breaking: [
+      "Sandboxed commands no longer read saved SSH, cloud and similar logins by default: allow one with sandbox.filesystem.allowRead, or all with sandbox.credentials.preset set to \"none\". Demo mode (IS_DEMO) and background sessions ask for folder trust. claude -p stops before continuing another account's or API key's session (rolling out; --allow-account-switch lets it continue). Dialog key hints are lower case, such as enter to confirm. MDM and managed-settings.json rules are no longer ignored when server settings hold nothing valid. On Windows, Bash refuses most commands whose backslashes a PreToolUse hook doubled.",
+    ],
+    initiallyVisible: true,
+  },
+  {
+    version: 'v2.1.340',
+    date: "Dec 8, 2026",
     highlights: [
       "lockedEffortLevel managed setting lets admins lock the effort level, and /login offers Google sign-in to Vertex AI organizations managed in the Enterprise Admin Console",
       "Computer use on macOS 15 or later works in the background (\"How Claude uses the apps you allow\" in /config switches back)",
@@ -28,7 +56,6 @@ export const releases: Release[] = [
     breaking: [
       "Accept edits mode asks before every mv; headless, background and scheduled runs in that mode need an allow rule such as Bash(mv *). Project and plugin skills, commands and agents whose frontmatter is over 64 KB no longer load. Auto mode blocks flagged MCP browser and simulator actions even when a rule allows them. Windows Bash commands treat backslashes as Git Bash does. A Team or Enterprise session usually stops when its login expires. Self-hosted runner sessions use the cloud provider and sign-in command in managed-settings.json.",
     ],
-    latest: true,
     initiallyVisible: true,
   },
   {
@@ -71,7 +98,6 @@ export const releases: Release[] = [
     breaking: [
       "Status line used_percentage and remaining_percentage count against the auto-compact window, like /context (use total_input_tokens / context_window_size for the full window). Managed hooks, managed MCP servers and credential helpers no longer get an ANTHROPIC_BASE_URL set by an Enterprise Admin Console organization.",
     ],
-    initiallyVisible: true,
   },
   {
     version: 'v2.1.335',
@@ -85,7 +111,6 @@ export const releases: Release[] = [
     breaking: [
       "In Enterprise Admin Console organizations, local MCP servers stop when \"Allow local MCP servers\" is off unless an admin's allowlist names them. ssh.bitbucket.org is treated as Bitbucket Cloud: update self-hosted runners whose --git-ssh-rewrite lists only those hosts before users' CLIs update. Computer use approvals end after 2 hours without use and always 24 hours after approval.",
     ],
-    initiallyVisible: true,
   },
   {
     version: 'v2.1.334',
