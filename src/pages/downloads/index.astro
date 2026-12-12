@@ -2,27 +2,56 @@
 import Layout from '../../layouts/Layout.astro'
 import ChapterLabel from '../../components/global/ChapterLabel.astro'
 import PublicationEdition from '../../components/global/PublicationEdition.astro'
-import { GUIDE_EDITIONS } from '../../data/homepage-content'
+import { DOWNLOAD_COLLECTIONS, GUIDE_EDITIONS } from '../../data/homepage-content'
 import { emailPattern } from '../../scripts/email-validation.mjs'
 
-const title = 'Download Claude Code Ultimate Guide | PDF & EPUB'
-const description = 'Get the complete Claude Code Ultimate Guide in English or French, as PDF or EPUB, by email.'
+const title = 'Claude Code Downloads | Full Guide, Ebooks & Recap Cards'
+const description = 'Download the complete Claude Code guide, topic-specific ebooks, and printable recap cards. Find PDF and EPUB editions in English and French.'
 ---
 
 <Layout title={title} description={description}>
   <header class="page-hero">
     <div class="container download-hero">
       <a class="back-link" href="/">← Home</a>
-      <p class="eyebrow">Offline guide</p>
-      <h1>Download the complete guide</h1>
-      <p class="tagline">English and French editions, ready for offline reading in PDF or EPUB. Enter your email and the download link arrives in your inbox.</p>
-      <PublicationEdition formats="PDF and EPUB editions" />
+      <h1>Downloads</h1>
+      <p class="tagline">The complete guide, deep-dive ebooks, and printable recap cards.</p>
     </div>
   </header>
 
-  <main class="band band-base section-wallpaper download-band">
+  <section class="band band-base collection-band" aria-label="Download collections">
+    <div class="container download-collections">
+      <article class="brand-card download-collection">
+        <h2>Full Guide</h2>
+        <p>Read the complete guide offline.</p>
+        <p class="collection-format">PDF &amp; EPUB · FR &amp; EN</p>
+        <div class="collection-actions">
+          <a class="btn btn-secondary" href="#guide-editions">Choose an edition <span aria-hidden="true">↓</span></a>
+        </div>
+      </article>
+      {DOWNLOAD_COLLECTIONS.map((collection) => (
+        <article class="brand-card download-collection">
+          <div class="collection-intro">
+            <div>
+              <h2>{collection.title}</h2>
+              <p>{collection.description}</p>
+              <p class="collection-format">{collection.format} · {collection.access}</p>
+            </div>
+            <img src={collection.thumbnail} width="128" height="181" alt="" decoding="async">
+          </div>
+          <div class="collection-actions">
+            <a class="btn btn-secondary" href={collection.href}>{collection.linkLabel} <span aria-hidden="true">→</span></a>
+            <a class="btn btn-quiet collection-sample" href={collection.sampleHref}>{collection.sampleLabel} <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="band band-paper section-wallpaper download-band" aria-labelledby="guide-editions">
     <div class="container download-layout">
       <ChapterLabel number="01" label="Editions" />
+      <h2 id="guide-editions" tabindex="-1">Full Guide editions</h2>
+      <p>Choose PDF or EPUB and receive the download link by email.</p>
+      <PublicationEdition formats="PDF and EPUB editions" />
       <div class="editions">
       {GUIDE_EDITIONS.map((edition) => {
         const fr = edition.language === 'FR'
@@ -64,8 +93,8 @@ const description = 'Get the complete Claude Code Ultimate Guide in English or F
       })}
       </div>
     </div>
-  </main>
-  <section class="band band-paper section-wallpaper download-band" aria-labelledby="after-download-title">
+  </section>
+  <section class="band band-base download-band" aria-labelledby="after-download-title">
     <div class="container download-layout">
       <h2 id="after-download-title">After the download</h2>
       <div class="next-paths">
@@ -93,7 +122,47 @@ const description = 'Get the complete Claude Code Ultimate Guide in English or F
 <style>
   .download-hero, .download-layout { max-width: 900px; margin-left: max(0px, calc((100% - var(--max-width)) / 2)); margin-right: auto; }
   .back-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
-  .eyebrow { margin: 1rem 0 0.4rem; color: var(--accent); font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+  .page-hero { padding-block: clamp(1.5rem, 3vw, 2.75rem); }
+  .download-hero h1 { margin-top: 0.25rem; }
+  .download-hero .tagline { margin-bottom: 0; }
+  .collection-band { padding-block: clamp(1rem, 2.5vw, 2rem); }
+  .download-collections {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+  .download-collection {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(0.875rem, 2vw, 1.25rem);
+  }
+  .download-collection h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.15rem); }
+  .download-collection p { margin: 0.25rem 0 0; color: var(--text-secondary); font-size: 0.9rem; }
+  .download-collection .collection-format {
+    margin-top: 0.4rem;
+    color: var(--accent);
+    font: 0.75rem / 1.4 var(--font-mono);
+  }
+  .collection-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.75rem;
+    width: 100%;
+  }
+  .collection-intro img { width: clamp(2.75rem, 6vw, 4.75rem); height: auto; border: 1px solid var(--border); border-radius: 3px; }
+  .collection-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem 0.75rem;
+    margin-top: auto;
+    padding-top: 0.65rem;
+  }
+  .collection-actions a { text-align: left; }
+  .collection-sample { padding-inline: 0; }
+  #guide-editions { scroll-margin-top: 5rem; }
   .download-band { padding: clamp(3rem, 6vw, 4.5rem) 0; }
   .download-layout { display: grid; gap: 1rem; }
   .editions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
@@ -125,6 +194,11 @@ const description = 'Get the complete Claude Code Ultimate Guide in English or F
   .next-path p { color: var(--text-secondary); }
   .next-path .btn { margin-top: 0.5rem; }
   .path-english { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
+  @media (max-width: 760px) {
+    .page-hero { padding-block: 0.75rem 1rem; }
+    .download-hero .tagline { font-size: 1rem; line-height: 1.45; }
+    .download-collections { grid-template-columns: 1fr; gap: 0.625rem; }
+  }
   @media (max-width: 680px) {
     .editions, .next-paths { grid-template-columns: 1fr; }
   }

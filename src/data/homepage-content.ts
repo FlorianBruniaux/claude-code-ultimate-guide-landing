@@ -1,6 +1,6 @@
 import { DIAGRAM_THEMES } from './diagrams-data.ts'
 import { PERSONAL_PROJECTS, PERSONAL_PROJECT_ROUTES } from './personal-projects.generated.ts'
-import { RECAP_SERIES } from './recap-cards-data.ts'
+import { DIRECT_ACCESS_IDS, RECAP_SERIES } from './recap-cards-data.ts'
 import { WHITEPAPERS } from './whitepapers-data.ts'
 
 export { PERSONAL_PROJECT_ROUTES }
@@ -10,6 +10,31 @@ export const HOMEPAGE_METRICS = {
   recapCardCount: RECAP_SERIES.reduce((total, series) => total + series.cardCount, 0),
   diagramCount: DIAGRAM_THEMES.reduce((total, theme) => total + theme.diagrams.length, 0),
 } as const
+
+export const DOWNLOAD_COLLECTIONS = [
+  {
+    title: `${HOMEPAGE_METRICS.whitepaperCount} Ebooks`,
+    format: 'PDF & EPUB',
+    access: 'FR & EN',
+    description: 'Configuration, security, and team adoption.',
+    href: '/whitepapers/#table',
+    linkLabel: 'Browse ebooks',
+    sampleHref: '/whitepapers/#free',
+    sampleLabel: 'Get the introduction without email',
+    thumbnail: '/images/downloads/intro-ebook.webp',
+  },
+  {
+    title: `${HOMEPAGE_METRICS.recapCardCount} Recap Cards`,
+    format: 'Printable A4 PDF',
+    access: `${DIRECT_ACCESS_IDS.size} cards without email`,
+    description: 'Commands, workflows, and design.',
+    href: '/cheatsheets/#catalogue',
+    linkLabel: 'Browse recap cards',
+    sampleHref: '/cheatsheets/t01-commandes-essentielles/',
+    sampleLabel: 'See the Essential Commands card',
+    thumbnail: '/images/downloads/essential-commands.webp',
+  },
+] as const
 
 // Full-guide editions are emailed: the form posts the stable ID to the portfolio's
 // /api/subscribe, which sends a signed /api/guides link (PDF) or the EPUB below.
