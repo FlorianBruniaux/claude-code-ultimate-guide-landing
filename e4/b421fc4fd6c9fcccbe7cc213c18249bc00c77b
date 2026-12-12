@@ -1,0 +1,21 @@
+CHANGELOG.md
+  s_3ea4f9f6ec2299::t_1b42d0acdfe520 17
+src/data/recap-cards-data.ts
+  s_3ea4f9f6ec2299::t_675cc3b17f3389 43,116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e4b421fc4fd6c9fcccbe7cc213c18249bc00c77b",
+  "prompts": {},
+  "sessions": {
+    "s_3ea4f9f6ec2299": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26be7-a5cc-7381-b72d-53706fcb3ecf",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
