@@ -1,0 +1,25 @@
+src/components/landing/HeroBanner.astro
+  s_3ea4f9f6ec2299::t_d0f52abdd3edac 4,28-45,59,187-254,304,306,339-340,352-353,362-370
+src/data/homepage-content.ts
+  s_3ea4f9f6ec2299::t_9c6e0c94e2e4ee 3,14-38
+src/pages/cheatsheets/index.astro
+  s_3ea4f9f6ec2299::t_9167b241b85508 774
+src/pages/downloads/index.astro
+  s_3ea4f9f6ec2299::t_4886e1fc9a70e6 5,8-9,16-17,21-49,52-54,96-97,125-165,197-201
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b9d5f2055b58d83086386c168493683ebe295910",
+  "prompts": {},
+  "sessions": {
+    "s_3ea4f9f6ec2299": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26be7-a5cc-7381-b72d-53706fcb3ecf",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
