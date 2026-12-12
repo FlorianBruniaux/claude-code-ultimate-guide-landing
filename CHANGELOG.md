@@ -4,6 +4,10 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ## [Unreleased]
 
+### Restyled EPUB editions
+
+- Replace the 28 EPUB files in `public/ebooks/epub/{en,fr}/` (26 whitepapers and the two full guides) with the December 11, 2026 renders in the personal-brand stylesheet, with Barlow Condensed and IBM Plex embedded.
+
 ### Restyled recap cards and cheatsheets
 
 - Point the 116 recap-card download links (`CARD_HASHES_FR`, `CARD_HASHES_EN`) and the six emailed series ZIPs to the December 11, 2026 renders in the personal-brand layout, hosted on the portfolio.
