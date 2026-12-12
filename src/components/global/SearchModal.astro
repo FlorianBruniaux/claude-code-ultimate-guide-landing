@@ -6,10 +6,10 @@
 import {
   getSectionLinks,
   guideNavigationLink,
-  latestGuideReferenceHrefs,
   navigationSections,
-  newGuideWorkflowHrefs,
+  resourceUpdateLinks,
 } from '../../data/header-navigation'
+import { guideQuickReferences } from '../../data/guide-navigation.mjs'
 import { sitemapSectionHref } from '../../data/sitemap-sections'
 import type { HeaderNavigationLink } from '../../data/header-navigation'
 
@@ -18,7 +18,7 @@ interface MapCard {
   label: string
   description: string
   links: HeaderNavigationLink[]
-  total: number
+  total?: number
   href: string
 }
 
@@ -34,25 +34,22 @@ const sectionCard = (id: string): MapCard => {
   return { id, label: section.label, description: section.description, links: links.slice(0, MAP_LINKS), total, href: section.overview?.href ?? sitemapSectionHref(id) }
 }
 
-// The Guide card shows the newest guide pages the menu highlights.
-const highlightHrefs = new Set([...newGuideWorkflowHrefs, ...latestGuideReferenceHrefs])
-const guideLinks = navigationSections.flatMap(getSectionLinks).filter((link) => highlightHrefs.has(link.href))
+const guideLinks = guideQuickReferences.map(({ title, href, desc }) => ({
+  label: title,
+  href,
+  description: desc,
+}))
 
 const mapCards: MapCard[] = [
-  ...['start', 'build', 'scale', 'security', 'resources'].map(sectionCard),
   {
     id: 'guide',
     label: guideNavigationLink.label,
     description: guideNavigationLink.description,
-    links: guideLinks.slice(0, MAP_LINKS),
-    total: guideLinks.length,
+    links: guideLinks,
     href: guideNavigationLink.href,
   },
+  ...['start', 'build', 'scale', 'security', 'resources'].map(sectionCard),
 ]
-const whatsNew = navigationSections
-  .find((section) => section.id === 'resources')
-  ?.groups.find((group) => group.label === "What's new")
-  ?.links ?? []
 ---
 
 <!-- Search Modal -->
@@ -116,7 +113,7 @@ const whatsNew = navigationSections
           <section class:list={['search-map-card', { 'is-security': item.id === 'security' }]}>
             <div class="search-map-head">
               <h3>{item.label}</h3>
-              <span class="search-map-count">{item.total} pages</span>
+              {item.total !== undefined && <span class="search-map-count">{item.total} pages</span>}
             </div>
             <p class="search-map-desc">{item.description}</p>
             <div class="search-map-links">
@@ -128,13 +125,13 @@ const whatsNew = navigationSections
               ))}
             </div>
             <a class="search-map-all" href={item.href}>
-              {item.id === 'security' ? 'Open the security hub →' : item.id === 'guide' ? 'Browse the complete guide →' : `All ${item.total} pages in ${item.label} →`}
+              {item.id === 'security' ? 'Open the security hub →' : item.id === 'guide' ? 'Browse the complete guide →' : item.id === 'resources' ? 'Open the resource library →' : `All ${item.total} pages in ${item.label} →`}
             </a>
           </section>
         ))}
         <section class="search-map-strip" aria-label="What's new">
           <span class="search-map-strip-label">What's new</span>
-          {whatsNew.map((link) => <a class="search-map-strip-link" href={link.href}>{link.label}</a>)}
+          {resourceUpdateLinks.map((link) => <a class="search-map-strip-link" href={link.href}>{link.label}</a>)}
           <span class="search-map-strip-spacer"></span>
           <a class="search-map-strip-link is-strong" href="/sitemap/">Browse all pages →</a>
         </section>

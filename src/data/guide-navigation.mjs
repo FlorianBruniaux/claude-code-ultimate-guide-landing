@@ -2,9 +2,21 @@ import { getContextualLink } from './seo-editorial-contract.mjs'
 
 const codeReviewWorkflow = getContextualLink('/guide/workflows/code-review/')
 
+export const coreWorkflow = {
+  title: 'Core Workflow',
+  href: '/guide/ultimate-guide/02-core-workflow/',
+  desc: 'Run a session, use Plan Mode, manage context, and rewind changes.',
+  time: 'Reference',
+}
+
+const slashCommands = { title: 'Slash Commands', href: '/guide/ultimate-guide/06-commands/', desc: 'Look up built-in and custom commands.', time: 'Reference' }
+const settingsReference = { title: 'Settings Reference', href: '/guide/settings-reference/', desc: 'Look up settings, their scopes, and configuration options.', time: '15 min' }
+const knownIssues = { title: 'Known Issues', href: '/guide/known-issues/', desc: 'Check documented bugs and operational limits.', time: '15 min' }
+
+export const guideQuickReferences = [slashCommands, settingsReference, knownIssues, coreWorkflow]
+
 export const guideHighlights = [
   { title: 'AI Design Patterns', href: '/guide/ai-design-patterns/', desc: 'Observer, Mediator, Memento, Circuit Breaker and Saga mapped to Claude Code hooks, subagents, checkpoints and limits, with where each analogy breaks.' },
-  { title: 'Mistral Large 4', href: '/guide/mistral-large-4/', desc: 'October 6 launch evidence: pricing, benchmark conditions, regional processing, and planned weights.' },
   { title: 'Agentic Pentesting: DarkMoon and Strix', href: '/guide/agentic-pentesting/', desc: 'Compare execution scope, privacy controls, and exploit evidence, with a reproducible evaluation protocol.' },
   {
     title: 'Translations and Language Status',
@@ -56,8 +68,8 @@ export const guideHighlights = [
 export const guidePaths = [
   {
     title: 'Learn Claude Code',
-    href: '/guide/ultimate-guide/01-quick-start/',
-    desc: 'Install the CLI, complete a first task, then progress through memory, agents, skills, hooks, and MCP.',
+    href: '/learning/',
+    desc: 'Choose a learning path by role or experience, or follow the seven-module hands-on course.',
   },
   {
     title: 'Engineer reliable agents',
@@ -66,13 +78,13 @@ export const guidePaths = [
   },
   {
     title: 'Secure and govern',
-    href: '/guide/security-hardening/',
+    href: '/security/',
     desc: 'Control permissions, sandboxes, MCP supply-chain risk, production gates, data handling, and organizational policy.',
   },
   {
     title: 'Scale a team',
-    href: '/guide/subscription-strategy/',
-    desc: 'Connect adoption, team instructions, knowledge infrastructure, metrics, gateways, and unit economics.',
+    href: '/guide/adoption-approaches/',
+    desc: 'Plan rollout, calibrate trust, and establish shared team practices.',
   },
 ]
 
@@ -83,15 +95,17 @@ export const guideSections = [
     desc: 'Claude Code fundamentals and complete references.',
     links: [
       { title: 'Ultimate Guide', href: '/guide/ultimate-guide/', desc: 'The complete chapter-by-chapter reference.', time: '~3 hours' },
+      coreWorkflow,
+      slashCommands,
       { title: 'Translations', href: '/guide/translations/', desc: 'Verified status for English, French, Chinese, Ukrainian, and Latin American Spanish.', time: '8 min' },
       { title: 'Cheatsheet', href: '/cheatsheet/', desc: 'Essential commands and configuration on one page.', time: '5 min' },
       { title: 'Architecture', href: '/guide/architecture/', desc: 'Master loop, tool execution, context, and internal boundaries.', time: '25 min' },
       { title: 'Tools Reference', href: '/guide/tools-reference/', desc: 'Built-in tools, permissions, timeouts, and behaviors.', time: '20 min' },
       { title: 'Hooks & Events Reference', href: '/guide/hooks-events-reference/', desc: 'Hook events, matchers, schemas, decisions, and timeouts.', time: '15 min' },
-      { title: 'Settings Reference', href: '/guide/settings-reference/', desc: 'Confirmed settings and environment variables.', time: '15 min' },
+      settingsReference,
       { title: 'Methodologies', href: '/guide/methodologies/', desc: 'Development methodologies and combination patterns.', time: '20 min' },
       { title: 'Visual Reference', href: '/guide/visual-reference/', desc: 'Compact diagrams for core concepts.', time: '5 min' },
-      { title: 'Known Issues', href: '/guide/known-issues/', desc: 'Critical bugs and verified operational limits.', time: '15 min' },
+      knownIssues,
       { title: 'Glossary', href: '/guide/glossary/', desc: 'Claude Code and agent-engineering terminology.', time: '5 min' },
       { title: 'Community Patterns', href: '/guide/community-patterns/', desc: 'Community-coined workflows and engineering patterns.', time: '10 min' },
       { title: 'Skill Design Patterns', href: '/guide/skill-design-patterns/', desc: 'Architectural patterns for robust, efficient skills.', time: '20 min' },
@@ -233,7 +247,7 @@ template: splash
 hero:
   tagline: Learn Claude Code, engineer reliable agents, and operate them safely.
   actions:
-    - text: Start with Quick Start
+    - text: Quick Start
       link: /guide/ultimate-guide/01-quick-start/
       icon: right-arrow
       variant: primary
@@ -250,6 +264,12 @@ This portal indexes **${guideLineCount.toLocaleString('en-US')} lines of referen
 
 <CardGrid>
 ${renderCards(guidePaths)}
+</CardGrid>
+
+## Quick reference
+
+<CardGrid>
+${renderCards(guideQuickReferences)}
 </CardGrid>
 
 ## New and noteworthy

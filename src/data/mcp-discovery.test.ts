@@ -41,7 +41,8 @@ test('navigation and the HTML sitemap expose the MCP product separately from the
     .find((section) => section.id === 'build')
     ?.groups.flatMap((group) => group.links)
 
-  assert.ok(buildLinks?.some((link) => link.href === '/mcp/' && link.label === 'Claude Code Guide MCP Server'))
+  assert.ok(buildLinks?.some((link) => link.href === '/mcp/' && link.label === 'Guide MCP Server'))
+  assert.ok(buildLinks?.some((link) => link.href === '/guide/ultimate-guide/08-mcp/' && link.label === 'Configure MCP servers'))
   assert.ok(buildLinks?.some((link) => link.href === '/mcp-or-cli/' && link.label === 'MCP or CLI?'))
   const { getMenuSitemapSections } = await import('./sitemap-sections.ts')
   const sitemapPaths = getMenuSitemapSections().flatMap((section) => [...section.essentials, ...section.links].map((link) => link.href))

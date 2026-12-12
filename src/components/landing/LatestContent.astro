@@ -1,10 +1,9 @@
 ---
 import HeroBlogPosts from './HeroBlogPosts.astro'
 import HeroQuickGuides from './HeroQuickGuides.astro'
-import { getLatestGuideReferenceLinks } from '../../data/header-navigation'
+import { getHomepageGuideAdditionLinks } from '../../data/header-navigation'
 
-// The same "Latest guide references" the Resources menu panel shows.
-const guideAdditions = getLatestGuideReferenceLinks().slice(0, 3)
+const guideAdditions = getHomepageGuideAdditionLinks()
 import ChapterLabel from '../global/ChapterLabel.astro'
 ---
 
