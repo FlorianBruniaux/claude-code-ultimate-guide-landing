@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-// Every href the menu exposed before the Essentials / Go further redesign
-// (November 2026). The new menu must keep each of them reachable.
+// Established destinations that still belong in the site-wide menu.
 const PREVIOUS_MENU_HREFS = [
-  '/guide/', '/guide/mistral-large-4/', '/guide/translations/', '/guide/agent-harness-landscape/',
+  '/guide/', '/guide/translations/', '/guide/agent-harness-landscape/',
   '/guide/practitioner-insights/', '/guide/workflows/monitor-event-delegation/',
   '/guide/workflows/agentic-software-factories/', '/guide/workflows/team-ai-instructions/',
   '/guide/ultimate-guide/01-quick-start/', '/learning/', '/quiz/', '/roles/',
@@ -28,6 +27,7 @@ test('routes each page to the section that owns it in the bar', async () => {
     ['/guide/', 'guide'],
     ['/guide/known-issues/', 'guide'],
     ['/guide/ultimate-guide/01-quick-start/', 'start'],
+    ['/guide/ultimate-guide/02-core-workflow/', 'start'],
     ['/roles/', 'start'],
     ['/learning/', 'start'],
     ['/mcp/', 'build'],
@@ -35,6 +35,8 @@ test('routes each page to the section that owns it in the bar', async () => {
     ['/context/', 'build'],
     ['/guide/workflows/', 'build'],
     ['/guide/workflows/monitor-event-delegation/', 'build'],
+    ['/guide/ultimate-guide/08-mcp/', 'build'],
+    ['/guide/workflows/team-ai-instructions/', 'scale'],
     ['/guide/agent-harness/', 'scale'],
     ['/team-metrics/', 'scale'],
     ['/security/', 'security'],
@@ -61,11 +63,18 @@ test('the bar reads Guide, Start, Build, Scale, Security, Resources', async () =
   assert.equal(guideNavigationLink.href, '/guide/')
 })
 
-test('every panel opens on four Essentials', async () => {
+test('every panel opens with the approved Essentials in order', async () => {
   const { navigationSections } = await import('./header-navigation.ts')
-  for (const section of navigationSections) {
-    assert.equal(section.essentials.length, 4, section.id)
-  }
+  assert.deepEqual(Object.fromEntries(navigationSections.map(({ id, essentials }) => [
+    id,
+    essentials.map(({ href }) => href),
+  ])), {
+    start: ['/guide/ultimate-guide/01-quick-start/', '/guide/ultimate-guide/02-core-workflow/', '/learning/', '/quiz/'],
+    build: ['/claude-md-best-practices/', '/guide/ultimate-guide/05-skills/', '/guide/ultimate-guide/04-agents/', '/guide/ultimate-guide/07-hooks/'],
+    scale: ['/guide/adoption-approaches/', '/guide/agent-harness/', '/guide/agent-evaluation/', '/finops/'],
+    security: ['/security/hardening/', '/security/sandbox/', '/guide/data-privacy/', '/security/cves/'],
+    resources: ['/cheatsheet/', '/examples/', '/downloads/', '/releases/'],
+  })
 })
 
 test('every link of the previous menu stays reachable, and no destination is listed twice', async () => {
@@ -73,15 +82,17 @@ test('every link of the previous menu stays reachable, and no destination is lis
   const hrefs = [guideNavigationLink.href, ...navigationSections.flatMap((section) => getSectionLinks(section).map((link) => link.href))]
 
   for (const href of PREVIOUS_MENU_HREFS) assert.ok(hrefs.includes(href), `${href} is still in the menu`)
+  assert.ok(!hrefs.includes('/guide/mistral-large-4/'), 'provider coverage is contextual')
   assert.equal(new Set(hrefs).size, hrefs.length, 'a destination appears once')
 })
 
-test('Updates live in Resources as a What\'s new column', async () => {
-  const { navigationSections } = await import('./header-navigation.ts')
+test('Resources leads with product releases and preserves guide updates', async () => {
+  const { navigationSections, resourceUpdateLinks } = await import('./header-navigation.ts')
   const resources = navigationSections.find((section) => section.id === 'resources')
-  const whatsNew = resources?.groups.find((group) => group.label === "What's new")
-  assert.deepEqual(whatsNew?.links.map((link) => link.href), ['/claude-2026/', '/changelog/', '/releases/', '/rss.xml'])
-  assert.equal(whatsNew?.links[0].badge, 'New', 'the year in review carries the New marker')
+  const updates = resources?.groups.find((group) => group.label === 'Updates')
+  assert.deepEqual(resourceUpdateLinks.map((link) => link.href), ['/releases/', '/changelog/', '/claude-2026/', '/rss.xml'])
+  assert.deepEqual(updates?.links, resourceUpdateLinks.slice(1))
+  assert.equal(updates?.links.find((link) => link.href === '/claude-2026/')?.badge, 'New')
 })
 
 test('canonical labels: Cheat Sheet, Recap Cards, Ebooks', async () => {
@@ -89,8 +100,8 @@ test('canonical labels: Cheat Sheet, Recap Cards, Ebooks', async () => {
   const labels = new Map(navigationSections.flatMap(getSectionLinks).map((link) => [link.href, link.label]))
   assert.equal(labels.get('/cheatsheet/'), 'Cheat Sheet')
   assert.equal(labels.get('/cheatsheets/'), 'Recap Cards')
-  assert.equal(labels.get('/whitepapers/'), 'Ebooks')
-  assert.equal(labels.get('/mcp/'), 'Claude Code Guide MCP Server')
+  assert.equal(labels.get('/whitepapers/'), 'Topic Ebooks')
+  assert.equal(labels.get('/mcp/'), 'Guide MCP Server')
   assert.equal(labels.get('/guide/agent-harness/'), 'Agent Harness Engineering')
   assert.equal(labels.get('/compare/'), 'AI Coding Tools Comparison')
 })
@@ -99,9 +110,6 @@ test('Security has its own panel with the hub as overview', async () => {
   const { navigationSections } = await import('./header-navigation.ts')
   const security = navigationSections.find((section) => section.id === 'security')
   assert.equal(security?.overview?.href, '/security/')
-  assert.deepEqual(security?.essentials.map((link) => link.href), [
-    '/security/threats/', '/security/cves/', '/security/hardening/', '/security/sandbox/',
-  ])
 })
 
 test('Go further fills four columns without stacking a long group', async () => {
@@ -109,9 +117,9 @@ test('Go further fills four columns without stacking a long group', async () => 
   const spans = Object.fromEntries(navigationSections.map((section) => [section.id, getFurtherSpans(section.groups)]))
   assert.deepEqual(spans, {
     start: [4],
-    build: [1, 2, 1],
-    scale: [1, 3],
-    security: [2],
+    build: [1, 1, 1, 1],
+    scale: [1, 2, 1],
+    security: [1, 1],
     resources: [1, 1, 1, 1],
   })
   for (const section of navigationSections) {

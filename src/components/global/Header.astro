@@ -88,7 +88,8 @@ const panels = navigationSections.map((section) => {
 
           {panels.map(({ section, pageCount, projects, groups }) => {
             const isActiveSection = activeNavigation === section.id
-            const allLabel = `All ${pageCount} pages in ${section.label}`
+            const projectStripId = section.id === 'resources' && projects.length ? 'nav-resources-projects' : undefined
+            const allLabel = section.id === 'resources' ? 'Resources in site map' : `All ${pageCount} pages in ${section.label}`
             return (
               <details
                 class:list={['intent-menu', section.id === 'security' && 'intent-menu-security']}
@@ -121,6 +122,11 @@ const panels = navigationSections.map((section) => {
                         <a class="intent-panel-overview" href={section.overview.href}>
                           {section.overview.label} →
                         </a>
+                      )}
+                      {projectStripId && (
+                        <button type="button" class="intent-panel-project-jump" data-nav-project-jump aria-controls={projectStripId}>
+                          Author projects ↓
+                        </button>
                       )}
                       <a class="intent-panel-all" href={sitemapSectionHref(section.id)}>{allLabel} →</a>
                     </span>
@@ -185,7 +191,7 @@ const panels = navigationSections.map((section) => {
                   </div>
 
                   {section.projects && (
-                    <div class="intent-panel-projects">
+                    <div class="intent-panel-projects" id={projectStripId}>
                       <EcosystemProjectStrip menu={section.projects} projects={projects} />
                     </div>
                   )}
@@ -673,11 +679,13 @@ const panels = navigationSections.map((section) => {
   .intent-panel-links {
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     gap: 0.25rem 1rem;
     margin-top: 0.35rem;
   }
 
   .intent-panel-overview,
+  .intent-panel-project-jump,
   .intent-panel-all {
     color: var(--accent);
     font-size: 0.8rem;
@@ -686,8 +694,22 @@ const panels = navigationSections.map((section) => {
     white-space: nowrap;
   }
 
+  .intent-panel-project-jump {
+    border: 0;
+    background: transparent;
+    padding: 0;
+  }
+
+  @media (pointer: coarse) {
+    .intent-panel-project-jump {
+      min-height: 44px;
+    }
+  }
+
   .intent-panel-overview:hover,
   .intent-panel-overview:focus-visible,
+  .intent-panel-project-jump:hover,
+  .intent-panel-project-jump:focus-visible,
   .intent-panel-all:hover,
   .intent-panel-all:focus-visible {
     text-decoration: underline;
@@ -713,6 +735,11 @@ const panels = navigationSections.map((section) => {
   .intent-further,
   .intent-links {
     display: grid;
+  }
+
+  .intent-essentials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 0.35rem;
   }
 
   .intent-further {

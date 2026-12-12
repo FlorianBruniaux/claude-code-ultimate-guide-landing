@@ -67,9 +67,9 @@ export function initHeaderNavigation(root: NavigationRoot = document) {
 
   for (const panel of panels) {
     panel.addEventListener('keydown', (event) => {
-      const links = Array.from(panel.querySelectorAll<HTMLAnchorElement>('a[href]'))
+      const links = Array.from(panel.querySelectorAll<HTMLElement>('a[href], [data-nav-project-jump]'))
       if (!links.length) return
-      const currentIndex = links.indexOf(documentRef.activeElement as HTMLAnchorElement)
+      const currentIndex = links.indexOf(documentRef.activeElement as HTMLElement)
 
       if (event.key === 'ArrowDown') {
         event.preventDefault()
@@ -83,11 +83,15 @@ export function initHeaderNavigation(root: NavigationRoot = document) {
       } else if (event.key === 'End') {
         event.preventDefault()
         links[links.length - 1].focus()
-      } else if (event.key === 'Tab' && !documentRef.body.hasAttribute('data-global-menu-expanded')) {
-        closeDesktopNavigation()
       }
     })
   }
+
+  const projectJump = header.querySelector<HTMLButtonElement>('[data-nav-project-jump]')
+  projectJump?.addEventListener('click', () => {
+    const projectStrip = documentRef.getElementById(projectJump.getAttribute('aria-controls') ?? '')
+    projectStrip?.querySelector<HTMLAnchorElement>('[data-ecosystem-project-id]')?.focus()
+  })
 
   const mobileToggle = header.querySelector<HTMLButtonElement>('#mobile-menu-toggle')
   const mobileMenu = header.querySelector<HTMLElement>('#primary-navigation')
@@ -101,6 +105,14 @@ export function initHeaderNavigation(root: NavigationRoot = document) {
 
   function mobileMenuIsOpen() {
     return mobileToggle?.getAttribute('aria-expanded') === 'true'
+  }
+
+  for (const section of sections) {
+    section.addEventListener('focusout', (event) => {
+      if (!mobileMenuIsOpen() && section.open && !section.contains(event.relatedTarget as Node | null)) {
+        closeDesktopNavigation()
+      }
+    })
   }
 
   function closeMobileNavigation(restoreFocus = false) {

@@ -25,6 +25,16 @@ function createHeaderFixture() {
               <a href="/team-metrics/">Team metrics</a>
             </section>
           </details>
+          <details data-nav-section="resources">
+            <summary data-nav-trigger="resources" aria-expanded="false" aria-controls="nav-panel-resources">Resources</summary>
+            <section id="nav-panel-resources" data-nav-panel="resources">
+              <a href="/resources/">Resource library</a>
+              <button type="button" data-nav-project-jump aria-controls="nav-resources-projects">Author projects</button>
+              <div id="nav-resources-projects">
+                <a href="/projects/" data-ecosystem-project-id="example-project">Example project</a>
+              </div>
+            </section>
+          </details>
         </nav>
       </div>
       <button id="mobile-menu-toggle" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
@@ -100,6 +110,29 @@ test('the mobile trigger presents the navigation tree as a modal drawer only whi
   assert.equal(menu.classList.contains('hidden'), true)
   assert.equal(menu.getAttribute('aria-hidden'), 'true')
   assert.equal(window.document.body.hasAttribute('data-global-menu-expanded'), false)
+})
+
+test('the author projects control focuses the first project without dismissing navigation', async () => {
+  const { initHeaderNavigation } = await import('./header-navigation.ts')
+  const window = createHeaderFixture()
+  initHeaderNavigation(window.document as unknown as Document)
+  const toggle = window.document.querySelector<HTMLButtonElement>('#mobile-menu-toggle')!
+  const trigger = window.document.querySelector<HTMLElement>('[data-nav-trigger="resources"]')!
+  const jump = window.document.querySelector<HTMLButtonElement>('[data-nav-project-jump]')!
+  const project = window.document.querySelector<HTMLAnchorElement>('[data-ecosystem-project-id]')!
+
+  trigger.click()
+  jump.focus()
+  jump.click()
+  assert.equal(window.document.activeElement, project)
+  assert.equal(trigger.getAttribute('aria-expanded'), 'true')
+
+  toggle.click()
+  trigger.click()
+  jump.focus()
+  jump.click()
+  assert.equal(window.document.activeElement, project)
+  assert.equal(toggle.getAttribute('aria-expanded'), 'true')
 })
 
 test('mobile drawer dismiss controls and navigation links close it', async () => {

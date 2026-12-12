@@ -53,6 +53,21 @@ test('keeps curated guide URLs unique', async () => {
   assert.equal(new Set(hrefs).size, hrefs.length)
 })
 
+test('features quick references and keeps provider dossiers in the ecosystem', async () => {
+  const { guideHighlights, guidePaths, guideQuickReferences, guideSections } = await import('./guide-navigation.mjs')
+  const { getHomepageGuideAdditionLinks } = await import('./header-navigation.ts')
+  const mistral = '/guide/mistral-large-4/'
+  assert.ok(guideSections.find(({ title }) => title === 'Ecosystem & Tools')?.links.some(({ href }) => href === mistral))
+  assert.ok([...guideHighlights, ...getHomepageGuideAdditionLinks()].every(({ href }) => href !== mistral))
+  assert.deepEqual(guideQuickReferences.map(({ href }) => href), [
+    '/guide/ultimate-guide/06-commands/',
+    '/guide/settings-reference/',
+    '/guide/known-issues/',
+    '/guide/ultimate-guide/02-core-workflow/',
+  ])
+  assert.equal(guidePaths.find(({ title }) => title === 'Scale a team')?.href, '/guide/adoption-approaches/')
+})
+
 test('renders the guide hub as a highlighted portal instead of a stale hard-coded table', () => {
   const prepare = readFileSync(resolve(ROOT, 'scripts/prepare-guide-content.mjs'), 'utf8')
 
