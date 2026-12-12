@@ -7,6 +7,7 @@ All notable changes to the Claude Code Guide Landing Site.
 ### Restyled EPUB editions
 
 - Replace the 28 EPUB files in `public/ebooks/epub/{en,fr}/` (26 whitepapers and the two full guides) with the December 11, 2026 renders in the personal-brand stylesheet, with Barlow Condensed and IBM Plex embedded.
+- Replace them again with the December 12, 2026 renders: cover of the matching PDF instead of the generic logo, layout readable in light and dark reading modes, the recap sheet that was missing from 11 French whitepapers, and a repaired MCP chapter in both full guides.
 
 ### Restyled recap cards and cheatsheets
 
