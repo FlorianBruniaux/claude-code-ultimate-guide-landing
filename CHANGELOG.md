@@ -14,6 +14,7 @@ All notable changes to the Claude Code Guide Landing Site.
 
 - Point the 116 recap-card download links (`CARD_HASHES_FR`, `CARD_HASHES_EN`) and the six emailed series ZIPs to the December 11, 2026 renders in the personal-brand layout, hosted on the portfolio.
 - Replace the cheatsheet PDFs in `public/cheatsheet/` (EN 4 pages, FR 5 pages) and the card copies in `public/cheatsheets/pdf/` with the same renders.
+- Point the French recap card T08 and the French technical series ZIP to the December 12, 2026 files, which restore a missing accent.
 
 ### Full-guide downloads by email
 

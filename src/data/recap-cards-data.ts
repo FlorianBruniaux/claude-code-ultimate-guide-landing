@@ -40,7 +40,7 @@ export const RECAP_SERIES: RecapCardSeries[] = [
     color: '#d97706',
     cardCount: 22,
     released: true,
-    hashedZipFr: 'recap-cards-technique.fr.v3.47.0.9e7bbf41de09.zip',
+    hashedZipFr: 'recap-cards-technique.fr.v3.47.0.34c3d7dbbc21.zip',
     hashedZipEn: 'recap-cards-technique.en.v3.47.0.920a63ff4f85.zip',
   },
   {
@@ -113,7 +113,7 @@ export const CARD_HASHES_FR: Record<string, string> = {
   't05-hierarchie-configuration': 't05-hierarchie-configuration.fr.v3.44.1.969fe28ab42f.pdf',
   't06-settings-json': 't06-settings-json.fr.v3.44.1.f1b38d0f0c79.pdf',
   't07-claudemd-best-practices': 't07-claudemd-best-practices.fr.v3.44.1.f372a7d0c4ba.pdf',
-  't08-auto-memories': 't08-auto-memories.fr.v3.44.1.7d1ea7bd5eba.pdf',
+  't08-auto-memories': 't08-auto-memories.fr.v3.44.1.f1f7d0eec313.pdf',
   't09-workspace-hygiene': 't09-workspace-hygiene.fr.v3.44.1.2edf5af7d833.pdf',
   't10-config-multi-machine': 't10-config-multi-machine.fr.v3.44.1.032eff6d2945.pdf',
   't11-search-tools-decision': 't11-search-tools-decision.fr.v3.44.1.2f8783ea1208.pdf',
