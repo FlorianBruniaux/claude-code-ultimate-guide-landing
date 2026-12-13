@@ -24,7 +24,9 @@ const gaId = 'G-WH1C8CM79E'
   window.gtag('config', gaId);
 </script>
 <script>
+  import { initGuideOfferClicks } from '../../scripts/audience-events.ts'
   import { initEcosystemAnalytics } from '../../scripts/ecosystem-analytics.ts'
 
+  initGuideOfferClicks()
   initEcosystemAnalytics()
 </script>

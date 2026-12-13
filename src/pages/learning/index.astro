@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro'
 import Onboarding from '../../components/landing/Onboarding.astro'
 import Methodologies from '../../components/landing/Methodologies.astro'
 import ChapterLabel from '../../components/global/ChapterLabel.astro'
+import ConsultingCta from '../../components/global/ConsultingCta.astro'
 
 const title = "Learning to Code with AI: Beginner's Guide | Free"
 const description = 'Free beginner guide: use Claude Code responsibly while learning to code. UVAL Protocol, 30-day plan, and Claude Code configuration for learning mode.'
@@ -718,4 +719,10 @@ If I skip these, remind me to think first.
     });
   </script>
 
+  <ConsultingCta
+    placement="learning"
+    primaryOffer="training"
+    heading="Training for your team"
+    body="Practise Claude Code and Codex on your team’s workflows, with exercises and feedback suited to your goals."
+  />
 </Layout>

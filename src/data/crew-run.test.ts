@@ -25,7 +25,7 @@ test('the key frame catches the whip crack, before anyone runs', () => {
 
 test('the homepage ends with the scene, after the consulting call to action', () => {
   const page = readFileSync(root('src/pages/index.astro'), 'utf8')
-  assert.match(page, /<ConsultingCta placement="homepage" \/>\s*<CrewRunForIt \/>/)
+  assert.match(page, /<ConsultingCta\b[^>]*\bplacement="homepage"[^>]*\/>\s*<CrewRunForIt \/>/)
 })
 
 test('the scene waits for a click, reuses the guide sprites and keeps its controls', () => {

@@ -14,6 +14,7 @@ import {
   suggestQueries,
 } from './search-model.ts'
 import type { SearchEntry, SearchFilter, SearchPageHit, SearchPayload, SearchView } from './search-model.ts'
+import { trackAudienceEvent } from './audience-events.ts'
 
 export { searchEntries } from './search-model.ts'
 export type { SearchEntry, SearchPayload } from './search-model.ts'
@@ -77,6 +78,9 @@ export function initSearch(
   const clear = doc.getElementById('search-clear')
 
   let debounceTimer: ReturnType<typeof setTimeout>
+  let measurementTimer: ReturnType<typeof setTimeout>
+  let lastMeasuredQuery = ''
+  let completedSearch: { query: string; hasResults: boolean } | undefined
   let payload: SearchPayload | null = null
   let pending: Promise<SearchPayload | null> | null = null
   let loadFailed = false
@@ -382,6 +386,22 @@ export function initSearch(
   }
 
   // ── Search & render ───────────────────────────────────────────────────────
+  function measureSearch(): void {
+    const search = completedSearch
+    if (!search || searchModal.hidden || search.query !== searchInput.value.trim().toLowerCase()
+      || search.query === lastMeasuredQuery) return
+    trackAudienceEvent(doc.defaultView, 'internal_search', {
+      search_outcome: search.hasResults ? 'results' : 'no_results',
+      search_reformulated: lastMeasuredQuery ? 'yes' : 'no',
+    })
+    lastMeasuredQuery = search.query
+  }
+
+  function measureResultClick(): void {
+    measureSearch()
+    trackAudienceEvent(doc.defaultView, 'internal_search_result_click')
+  }
+
   function render(): void {
     const query = searchInput.value.trim()
     if (!query) {
@@ -403,6 +423,11 @@ export function initSearch(
     }
 
     const current = buildSearchView(payload, query, filter)
+    if (filter === 'all' && !searchModal.hidden) {
+      completedSearch = { query: query.toLowerCase(), hasResults: current.totalPages > 0 }
+      clearTimeout(measurementTimer)
+      measurementTimer = setTimeout(measureSearch, 600)
+    }
     if (current.totalPages === 0) {
       const parts: Array<string | Node> = [`No results for “${query}”. `, sitemapLink()]
       const suggestions = suggestQueries(payload.entries, query)
@@ -449,6 +474,9 @@ export function initSearch(
   }
 
   function closeModal(): void {
+    clearTimeout(measurementTimer)
+    lastMeasuredQuery = ''
+    completedSearch = undefined
     searchModal.setAttribute('hidden', '')
     searchModal.setAttribute('aria-hidden', 'true')
     doc.body.style.overflow = ''
@@ -463,11 +491,15 @@ export function initSearch(
   }
 
   function openInNewTab(url: string | undefined): void {
-    if (url) doc.defaultView?.open(url, '_blank', 'noopener,noreferrer')
+    if (url) {
+      measureResultClick()
+      doc.defaultView?.open(url, '_blank', 'noopener,noreferrer')
+    }
   }
 
   function navigate(url: string | undefined): void {
     if (!url) return
+    measureResultClick()
     closeModal()
     const win = doc.defaultView
     if (!win) return
@@ -478,6 +510,8 @@ export function initSearch(
   // ── Input & keyboard ──────────────────────────────────────────────────────
   searchInput.addEventListener('input', () => {
     clearTimeout(debounceTimer)
+    clearTimeout(measurementTimer)
+    completedSearch = undefined
     filter = 'all'
     if (clear) clear.hidden = !searchInput.value
     debounceTimer = setTimeout(render, 50)
@@ -526,7 +560,10 @@ export function initSearch(
 
   // A preview or map link may point at the current page: close either way.
   preview?.addEventListener('click', (e) => {
-    if ((e.target as Element | null)?.closest?.('a')) closeModal()
+    if ((e.target as Element | null)?.closest?.('a')) {
+      measureResultClick()
+      closeModal()
+    }
   })
   map?.addEventListener('click', (e) => {
     if ((e.target as Element | null)?.closest?.('a')) closeModal()

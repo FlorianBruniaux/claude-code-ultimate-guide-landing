@@ -1,4 +1,6 @@
 ---
+import { portfolioOfferHref } from '../../data/portfolio-offers'
+
 /**
  * Reusable "work with me" CTA, placed on a deliberately short list of
  * high-traffic / high-intent pages (not sitewide, see Footer.astro for the
@@ -9,15 +11,23 @@ interface Props {
   heading?: string
   body?: string
   placement: string
+  primaryOffer?: 'contact' | 'services' | 'training'
 }
 
 const {
   heading = "Need this in production, not just in a guide?",
   body = "I do AI engineering consulting: agent architecture, Claude Code adoption for teams, and getting agentic workflows from demo to production.",
   placement,
+  primaryOffer = 'contact',
 } = Astro.props
 
-const contactUrl = `https://www.florian.bruniaux.com/contact/?utm_source=cc-guide&utm_medium=cta&utm_campaign=consulting&utm_content=${placement}`
+const contactUrl = portfolioOfferHref('contact', placement)
+const trainingUrl = portfolioOfferHref('training', placement, 'training-formats')
+const primary = {
+  contact: { href: contactUrl, label: "Let's talk" },
+  services: { href: portfolioOfferHref('services', placement), label: 'Explore consulting services' },
+  training: { href: trainingUrl, label: 'See training formats and pricing' },
+}[primaryOffer]
 ---
 
 <div class:list={["consulting-cta", placement === 'homepage' && "band band-accent section-wallpaper consulting-cta--band"]}>
@@ -28,10 +38,14 @@ const contactUrl = `https://www.florian.bruniaux.com/contact/?utm_source=cc-guid
         <p>{body}</p>
       </div>
       <div class="consulting-cta-actions">
-        <a href={contactUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">Let's talk &rarr;</a>
-        <a href="https://github.com/FlorianBruniaux" target="_blank" rel="noopener noreferrer" class="consulting-cta-github">See the code on GitHub</a>
+        <a href={primary.href} target="_blank" rel="noopener noreferrer" class="btn btn-primary">{primary.label} &rarr;</a>
+        {primaryOffer === 'contact' ? (
+          <a href="https://github.com/FlorianBruniaux" target="_blank" rel="noopener noreferrer" class="consulting-cta-github">See the code on GitHub</a>
+        ) : (
+          <a href={contactUrl} target="_blank" rel="noopener noreferrer" class="consulting-cta-github">Contact Florian</a>
+        )}
         {placement === 'homepage' && <>
-          <a href="https://www.florian.bruniaux.com/services/training/?utm_source=cc-guide&amp;utm_medium=cta&amp;utm_campaign=harness-training#cohort" class="consulting-cta-github">Get Claude Code and Codex training dates</a>
+          <a href={trainingUrl} class="consulting-cta-github">View Claude Code and Codex training</a>
           <a href="https://www.florian.bruniaux.com/newsletter/?utm_source=cc-guide&amp;utm_medium=cta&amp;utm_campaign=newsletter#newsletter" class="consulting-cta-github">Subscribe to Florian’s newsletter</a>
         </>}
       </div>

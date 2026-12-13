@@ -60,6 +60,29 @@ test('opening the modal fetches the index once and the first query returns resul
   assert.equal(calls.count, 1)
 })
 
+test('measurement reports settled search outcomes and result clicks without query text', async () => {
+  const { window, document } = fixture()
+  const calls: unknown[][] = []
+  Object.assign(window, { gtag: (...args: unknown[]) => calls.push(args) })
+  initSearch(async () => ENTRIES, document)
+  document.getElementById('search-trigger')?.click()
+  const input = document.getElementById('search-input') as HTMLInputElement
+  function search(query: string) {
+    input.value = query
+    input.dispatchEvent(new document.defaultView!.Event('input'))
+  }
+  search('private@example.invalid')
+  await tick(710)
+  search('release')
+  await tick(80)
+  input.dispatchEvent(new document.defaultView!.KeyboardEvent('keydown', { key: 'Enter' }))
+  assert.deepEqual(calls, [
+    ['event', 'internal_search', { search_outcome: 'no_results', search_reformulated: 'no' }],
+    ['event', 'internal_search', { search_outcome: 'results', search_reformulated: 'yes' }],
+    ['event', 'internal_search_result_click', {}],
+  ])
+})
+
 test('the keyboard shortcut opens the modal and fetches the index', async () => {
   const { document } = fixture()
   const { calls, load } = countingLoader()
