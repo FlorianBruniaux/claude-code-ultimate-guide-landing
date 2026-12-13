@@ -1,6 +1,7 @@
 ---
 import SoonBadge from '../ecosystem/SoonBadge.astro'
 import { getFooterEcosystemProjects } from '../../data/footer-ecosystem'
+import { portfolioOfferHref } from '../../data/portfolio-offers'
 
 interface Props {
   compact?: boolean
@@ -161,6 +162,10 @@ const ecosystemProjects = getFooterEcosystemProjects()
       <p class="text-xs text-text-muted">
         <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-accent-hover transition-colors">CC BY-SA 4.0</a> &bull;
         AI engineering consulting by <a href="https://www.florian.bruniaux.com/?utm_source=cc-guide&utm_medium=footer&utm_campaign=consulting" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-accent-hover transition-colors">Florian BRUNIAUX</a>
+        &bull;
+        <a href={portfolioOfferHref('services', 'guide-footer')} class="text-accent hover:text-accent-hover transition-colors">Consulting services</a>
+        &bull;
+        <a href={portfolioOfferHref('training', 'guide-footer')} class="text-accent hover:text-accent-hover transition-colors">Training</a>
         &bull;
         <a href="https://github.com/FlorianBruniaux" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-accent-hover transition-colors">GitHub</a>
       </p>
