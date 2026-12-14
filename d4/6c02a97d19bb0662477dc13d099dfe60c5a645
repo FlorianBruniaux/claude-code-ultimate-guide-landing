@@ -1,0 +1,23 @@
+src/data/portfolio-offers.ts
+  s_7cad44452e64b2::t_6fc537929c159d 18-19
+src/pages/downloads/index.astro
+  s_7cad44452e64b2::t_2b8c1e9d4b01da 6,114,116
+tests/built/downloads-routing.test.ts
+  s_7cad44452e64b2::t_ceaa0f6ce1a8b8 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d46c02a97d19bb0662477dc13d099dfe60c5a645",
+  "prompts": {},
+  "sessions": {
+    "s_7cad44452e64b2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26bf9-c501-7771-89e7-9c1b0ee052ff",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
