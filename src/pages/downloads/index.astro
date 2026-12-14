@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro'
 import ChapterLabel from '../../components/global/ChapterLabel.astro'
 import PublicationEdition from '../../components/global/PublicationEdition.astro'
 import { DOWNLOAD_COLLECTIONS, GUIDE_EDITIONS } from '../../data/homepage-content'
+import { portfolioOfferHref } from '../../data/portfolio-offers'
 import { emailPattern } from '../../scripts/email-validation.mjs'
 
 const title = 'Claude Code Downloads | Full Guide, Ebooks & Recap Cards'
@@ -110,9 +111,9 @@ const description = 'Download the complete Claude Code guide, topic-specific ebo
           <div>
             <h3>Train a team</h3>
             <p>Work on Claude Code and Codex practices with a training programme for your team.</p>
-            <a class="btn btn-secondary" href="https://www.florian.bruniaux.com/services/training/?utm_source=cc-guide&amp;utm_medium=cta&amp;utm_campaign=consulting&amp;utm_content=downloads">See the training programme →</a>
+            <a class="btn btn-secondary" href={portfolioOfferHref('training', 'downloads', 'training-in-house')}>See training for your team →</a>
           </div>
-          <p class="path-english" lang="fr">Vous formez une équipe ? <a href="https://www.florian.bruniaux.com/fr/prestations/formation/?utm_source=cc-guide&amp;utm_medium=cta&amp;utm_campaign=consulting&amp;utm_content=downloads">Découvrir la formation Claude Code et Codex</a>.</p>
+          <p class="path-english" lang="fr">Vous formez une équipe ? <a href={portfolioOfferHref('training', 'downloads', 'training-in-house', 'fr')}>Voir la formation Claude Code et Codex en équipe</a>.</p>
         </article>
       </div>
     </div>

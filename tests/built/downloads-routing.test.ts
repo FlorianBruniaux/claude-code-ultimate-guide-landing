@@ -28,6 +28,7 @@ test('downloads emails both full-guide editions before offering self-study and t
   assert.deepEqual(training.map(link => new URL(link.getAttribute('href')!).pathname), ['/services/training/', '/fr/prestations/formation/'])
   for (const link of training) {
     const url = new URL(link.getAttribute('href')!)
+    assert.equal(url.hash, '#training-in-house', 'the reader lands on the team training offer')
     assert.deepEqual(Object.fromEntries(url.searchParams), { utm_source: 'cc-guide', utm_medium: 'cta', utm_campaign: 'consulting', utm_content: 'downloads' })
   }
   assert.equal(next.querySelectorAll('.btn-primary').length, 0, 'optional paths do not compete with the download forms')

@@ -15,8 +15,8 @@ export function portfolioOfferAt(pathname: string) {
   return Object.entries(offerPaths).find(([, paths]) => paths.includes(path))?.[0]
 }
 
-export function portfolioOfferHref(offer: PortfolioOffer, placement: string, hash = '') {
-  const url = new URL(offerPaths[offer][0], portfolioOrigin)
+export function portfolioOfferHref(offer: PortfolioOffer, placement: string, hash = '', locale: 'en' | 'fr' = 'en') {
+  const url = new URL(offerPaths[offer][locale === 'fr' ? 1 : 0], portfolioOrigin)
   url.search = new URLSearchParams({
     utm_source: 'cc-guide', utm_medium: 'cta', utm_campaign: 'consulting', utm_content: placement,
   }).toString()
