@@ -1,5 +1,6 @@
 ---
 import { emailPattern } from '../../scripts/email-validation.mjs'
+import DiscoveryChannel from '../../components/DiscoveryChannel.astro'
 import ChapterLabel from '../../components/global/ChapterLabel.astro'
 import Layout from '../../layouts/Layout.astro'
 import PublicationEdition from '../../components/global/PublicationEdition.astro'
@@ -259,6 +260,7 @@ const profiles = [
                         <input type="email" maxlength="254" pattern={emailPattern} name="email" placeholder="Email address" required class="form-input" autocomplete="email" />
                       </div>
                       <input type="url" name="linkedin" placeholder="LinkedIn profile (optional)" class="form-input form-input-full" autocomplete="off" />
+                      <DiscoveryChannel />
                       <div class="format-selector">
                         <span class="format-label">Format:</span>
                         <label class="radio-pill">
@@ -998,6 +1000,7 @@ const profiles = [
             filename,
             website: '',
             source: utmSource,
+            declaredChannel: form.querySelector<HTMLSelectElement>('[name="declaredChannel"]')?.value || undefined,
             ...(utmCampaign && { utmCampaign }),
             ...(linkedin && { linkedin }),
             ...(isEpub && { epubUrl: `${SITE_URL}${epubUrl}` }),

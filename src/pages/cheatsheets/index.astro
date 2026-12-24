@@ -1,5 +1,6 @@
 ---
 import { emailPattern } from '../../scripts/email-validation.mjs'
+import DiscoveryChannel from '../../components/DiscoveryChannel.astro'
 import ChapterLabel from '../../components/global/ChapterLabel.astro'
 import Layout from '../../layouts/Layout.astro'
 import PublicationEdition from '../../components/global/PublicationEdition.astro'
@@ -175,6 +176,7 @@ const cardUrls = cardUrlsFr
           <input type="text" name="firstname" id="gate-firstname" placeholder="Full name (optional)" autocomplete="name" maxlength="100">
           <input type="email" maxlength="254" pattern={emailPattern} name="email" id="gate-email" placeholder="you@example.com" required autocomplete="email">
           <input type="url" name="linkedin" id="gate-linkedin" placeholder="LinkedIn profile (optional)" autocomplete="url" maxlength="200">
+          <DiscoveryChannel />
           <div class="gate-lang-selector">
             <span class="gate-lang-label">PDF:</span>
             <input type="radio" name="gate-lang" value="en" id="gate-lang-en" checked class="gate-lang-radio">
@@ -443,6 +445,7 @@ if (gateForm) {
             filename: zipFile,
             website: honeypot,
             source: utmSource,
+            declaredChannel: gateForm.elements.namedItem('declaredChannel')?.value || undefined,
             utmCampaign: utmCampaign || undefined,
             linkedin: linkedin || undefined,
           }),

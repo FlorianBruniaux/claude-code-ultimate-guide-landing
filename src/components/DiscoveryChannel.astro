@@ -1,0 +1,20 @@
+---
+const { fr = false } = Astro.props
+---
+<label class="discovery">
+  {fr ? 'Comment avez-vous découvert cette ressource ? (facultatif)' : 'How did you discover this resource? (optional)'}
+  <select name="declaredChannel" autocomplete="off">
+    <option value="">{fr ? 'Ne pas préciser' : 'Prefer not to say'}</option>
+    {['Google', 'GitHub', 'LinkedIn', 'ChatGPT', 'Claude', 'Perplexity', 'YouTube', 'Reddit', 'X', 'Newsletter'].map(label =>
+      <option value={label.toLowerCase()}>{label}</option>
+    )}
+    <option value="recommendation">{fr ? 'Recommandation' : 'Word of mouth'}</option>
+    <option value="event">{fr ? 'Conférence ou formation' : 'Conference or training'}</option>
+  </select>
+  <small>{fr ? 'Réponse associée à votre demande pour mesurer la diffusion des ressources.' : 'Saved with your request to measure how readers find these resources.'}</small>
+</label>
+<style>
+  .discovery { flex: 1 1 100%; display: grid; width: 100%; min-width: 0; gap: .3rem; text-align: left; font-size: .875rem; }
+  .discovery select { min-width: 0; width: 100%; min-height: 44px; padding: .5rem; border: 1px solid var(--border); border-radius: var(--radius-control); color: var(--text-primary); background: var(--bg-primary); font-size: 1rem; }
+  .discovery select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+</style>

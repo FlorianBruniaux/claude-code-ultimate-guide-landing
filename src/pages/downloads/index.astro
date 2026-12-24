@@ -5,6 +5,7 @@ import PublicationEdition from '../../components/global/PublicationEdition.astro
 import { DOWNLOAD_COLLECTIONS, GUIDE_EDITIONS } from '../../data/homepage-content'
 import { portfolioOfferHref } from '../../data/portfolio-offers'
 import { emailPattern } from '../../scripts/email-validation.mjs'
+import DiscoveryChannel from '../../components/DiscoveryChannel.astro'
 
 const title = 'Download Claude Code Ultimate Guide | PDF & EPUB'
 const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in English or French, by email. Browse topic-specific ebooks and printable recap cards.'
@@ -71,6 +72,7 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
                 <input type="email" maxlength="254" pattern={emailPattern} name="email" placeholder={fr ? 'Adresse e-mail' : 'Email address'} aria-label={fr ? 'Adresse e-mail' : 'Email address'} required class="form-input" autocomplete="email" />
               </div>
               <input type="url" name="linkedin" placeholder={fr ? 'Profil LinkedIn (facultatif)' : 'LinkedIn profile (optional)'} aria-label={fr ? 'Profil LinkedIn (facultatif)' : 'LinkedIn profile (optional)'} class="form-input form-input-full" autocomplete="off" />
+              <DiscoveryChannel fr={fr} />
               <fieldset class="format-selector">
                 <legend class="format-label">Format</legend>
                 {edition.formats.map((format, index) => (
@@ -271,6 +273,7 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
             filename: stableId,
             website: '',
             source: utmSource,
+            declaredChannel: form.querySelector<HTMLSelectElement>('[name="declaredChannel"]')?.value || undefined,
             ...(utmCampaign && { utmCampaign }),
             ...(linkedin && { linkedin }),
             ...(isEpub && { epubUrl: `${SITE_URL}${form.dataset.epubPath}` }),

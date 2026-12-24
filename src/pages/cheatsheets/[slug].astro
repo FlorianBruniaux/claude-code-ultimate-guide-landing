@@ -1,5 +1,6 @@
 ---
 import { emailPattern } from '../../scripts/email-validation.mjs'
+import DiscoveryChannel from '../../components/DiscoveryChannel.astro'
 import Layout from '../../layouts/Layout.astro'
 import PublicationEdition from '../../components/global/PublicationEdition.astro'
 import { getCollection, render } from 'astro:content'
@@ -164,6 +165,7 @@ const jsonLd = [
               <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
               <input type="email" maxlength="254" pattern={emailPattern} name="email" id="content-gate-email" placeholder="you@example.com" required autocomplete="email">
               <input type="url" name="linkedin" id="content-gate-linkedin" placeholder="LinkedIn profile (optional)" autocomplete="url" maxlength="200">
+              <DiscoveryChannel />
               <div class="gate-lang-selector">
                 <span class="gate-lang-label">PDF:</span>
                 <input type="radio" name="gate-lang" value="en" id="gate-lang-en" checked class="gate-lang-radio">
@@ -312,7 +314,8 @@ const jsonLd = [
             email,
             filename: zipFile,
             website: honeypot,
-            source: 'cheatsheets-slug',
+            source: new URLSearchParams(location.search).get('utm_source')?.match(/^(?:google|github|linkedin|chatgpt(?:\.com)?|claude|perplexity|youtube|reddit|x|newsletter)$/i)?.[0] || 'cheatsheets-slug',
+            declaredChannel: gateForm.elements.namedItem('declaredChannel')?.value || undefined,
             linkedin: linkedin || undefined,
           }),
         })
