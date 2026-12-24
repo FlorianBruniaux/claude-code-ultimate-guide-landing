@@ -1,13 +1,7 @@
 name: Link Check
 
 on:
-  schedule:
-    # Run on the 1st of each month at 08:00 UTC
-    - cron: "0 8 1 * *"
-  # Also run after each deploy
-  workflow_run:
-    workflows: ["Deploy Astro site to GitHub Pages"]
-    types: [completed]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -17,10 +11,7 @@ permissions:
 jobs:
   link-check:
     runs-on: ubuntu-latest
-    # Only run post-deploy check if the deploy succeeded
-    if: >
-      github.event_name != 'workflow_run' ||
-      github.event.workflow_run.conclusion == 'success'
+    if: github.ref == 'refs/heads/main'
 
     steps:
       - uses: actions/checkout@v4

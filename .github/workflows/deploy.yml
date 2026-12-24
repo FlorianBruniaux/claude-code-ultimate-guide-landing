@@ -20,6 +20,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The existing daily build also supplies the archive clock. A broken build
+  # must not prevent collection of GitHub's rolling traffic window.
+  archive-traffic:
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main' && vars.GUIDE_TRAFFIC_ARCHIVE_ENABLED == 'true'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/archive-github-traffic.yml
+    secrets:
+      GUIDE_TRAFFIC_READ_TOKEN: ${{ secrets.GUIDE_TRAFFIC_READ_TOKEN }}
+
+  check-links:
+    needs: deploy
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/link-check.yml
+
   build:
     runs-on: ubuntu-latest
     steps:

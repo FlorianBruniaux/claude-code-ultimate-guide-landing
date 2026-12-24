@@ -1,5 +1,7 @@
 # GitHub traffic evidence and profile changes
 
+The daily Pages schedule now calls the archive independently of the build, on main only. The repository variable still gates scheduled collection. Run the archive manually on main to retry a missing observation. An existing UTC snapshot stays unchanged. After each successful Pages deployment the link checker runs separately from collection. Both jobs also support manual dispatch.
+
 The first successful observation was collected on 2026-10-05 at 13:16 UTC for `FlorianBruniaux/claude-code-ultimate-guide`. The raw API responses are preserved in `data/github-traffic/2026-10-05.json`. The repository had 6,107 stars, 802 forks and 74 subscribers at collection time. GitHub returned 15,112 views (6,902 unique visitors) and 2,741 clones (943 unique cloners), with daily buckets from September 21 through October 4.
 
 The top returned referrers included Google (5,393 views), Bing (370), github.com (326), search.brave.com (137), and DuckDuckGo (136). Referrers are GitHub's top-10 list for its rolling window; they are not a complete attribution model, Google impressions, or website sessions.

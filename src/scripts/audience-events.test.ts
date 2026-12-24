@@ -19,6 +19,9 @@ test('guide offer clicks emit only the bounded placement and keep native navigat
     [portfolio + campaign.replace('consulting', 'newsletter'), 'click', 0],
     [portfolioOfferHref('training', 'homepage', 'training-formats'), 'click', 0],
     [portfolioOfferHref('services', 'homepage'), 'click', 0],
+    [portfolioOfferHref('tooling', 'harness-landscape'), 'click', 0],
+    [portfolioOfferHref('contact', 'quiz-expert'), 'click', 0],
+    ['https://www.florian.bruniaux.com/services/training/context-harness-engineering/' + campaign.replace('agent-harness', 'quiz-practice'), 'click', 0],
     ['https://www.florian.bruniaux.com/blog/' + campaign, 'click', 0],
   ] as const) {
     const link = window.document.createElement('a')
@@ -33,5 +36,8 @@ test('guide offer clicks emit only the bounded placement and keep native navigat
     ['event', 'guide_offer_click', { guide_placement: 'agent-harness', offer_id: 'tooling' }],
     ['event', 'guide_offer_click', { guide_placement: 'homepage', offer_id: 'training' }],
     ['event', 'guide_offer_click', { guide_placement: 'homepage', offer_id: 'services' }],
+    ['event', 'guide_offer_click', { guide_placement: 'harness-landscape', offer_id: 'tooling' }],
+    ['event', 'guide_offer_click', { guide_placement: 'quiz-expert', offer_id: 'contact' }],
+    ['event', 'guide_offer_click', { guide_placement: 'quiz-practice', offer_id: 'training' }],
   ])
 })

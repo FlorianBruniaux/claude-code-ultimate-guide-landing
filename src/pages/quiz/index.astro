@@ -6,8 +6,8 @@ import { getSiteStats } from '../../utils/site-stats'
 
 const stats = await getSiteStats()
 
-const title = 'Claude Code Quiz: Test Your Knowledge of Claude Code'
-const description = 'Take the Claude Code quiz: 473 questions across 17 categories, from installation to advanced agents. Free, instant results, shareable score.'
+const title = 'Claude Code Quiz | 473 Multiple-Choice Questions'
+const description = 'Practice Claude Code across 17 topics. Choose a role and difficulty, see explanations after each answer and share your score. Free, no sign-up.'
 
 const jsonLd = [
   {
@@ -918,11 +918,10 @@ const jsonLd = [
         ];
       }
       const linksHtml = links.map(l => `<a href="${l.href}" ${l.external ? 'target="_blank" rel="noopener noreferrer" ' : ''}class="quiz-cta-link brand-card brand-interactive-card"><strong>${l.label}</strong><span style="color:var(--text-secondary);font-size:0.85rem;">${l.desc}</span></a>`).join('');
-      // Consulting mention only at Expert/Master tier: this audience just proved
-      // deep Claude Code knowledge, the most plausible decision-maker segment.
+      // Keep workshop and consulting placements separate in the results.
       const consultingHtml = percentage >= 80
         ? `<a href="https://www.florian.bruniaux.com/contact/?utm_source=cc-guide&utm_medium=cta&utm_campaign=consulting&utm_content=quiz-expert" target="_blank" rel="noopener noreferrer" class="quiz-cta-link brand-card brand-interactive-card"><strong>Need this at team scale?</strong><span style="color:var(--text-secondary);font-size:0.85rem;">AI engineering consulting, let's talk &rarr;</span></a>`
-        : '';
+        : `<a href="https://www.florian.bruniaux.com/services/training/context-harness-engineering/?utm_source=cc-guide&utm_medium=cta&utm_campaign=consulting&utm_content=quiz-practice" target="_blank" rel="noopener noreferrer" class="quiz-cta-link brand-card brand-interactive-card"><strong>Practice with your team</strong><span>Explore the context and harness engineering workshop &rarr;</span></a>`;
       cta.innerHTML = `<h3 class="quiz-minor-heading">${heading}</h3><div class="quiz-cta-links">${linksHtml}${consultingHtml}</div>`;
     }
 
