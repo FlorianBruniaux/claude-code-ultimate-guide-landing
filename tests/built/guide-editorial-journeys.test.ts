@@ -11,6 +11,23 @@ function documentAt(route: string) {
   return { window, document: window.document }
 }
 
+test('Harness comparison reaches the shortlist, trial and attributed pilot', { skip: !hasDist }, () => {
+  const { window, document } = documentAt('/guide/agent-harness-landscape/')
+  try {
+    for (const id of ['core-coding-harnesses', 'how-to-pick-a-harness', 'how-to-test-drive-the-shortlist']) {
+      assert.ok(document.getElementById(id), id)
+      assert.ok(document.querySelector(`a[href$="#${id}"]`), id)
+    }
+    const pilot = document.querySelector('a[href*="utm_content=harness-landscape"]')
+    assert.ok(pilot)
+    const url = new URL(pilot.getAttribute('href')!)
+    assert.equal(url.origin + url.pathname, 'https://www.florian.bruniaux.com/services/agent-tooling/')
+    assert.deepEqual(Object.fromEntries(url.searchParams), {
+      utm_source: 'cc-guide', utm_medium: 'cta', utm_campaign: 'consulting', utm_content: 'harness-landscape',
+    })
+  } finally { window.close() }
+})
+
 test('FDE readers can reach the Claude exercise from the career map and Practitioner Insights', { skip: !hasDist }, () => {
   const profile = '/roles/forward-deployed-engineer/'
   const insights = '/guide/practitioner-insights/'
