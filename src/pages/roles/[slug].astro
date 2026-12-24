@@ -1,5 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro'
+import ForwardDeployedPath from '../../components/roles/ForwardDeployedPath.astro'
+import { FDE_MODIFIED_DATE } from '../../data/roles-dates.mjs'
 import { ROLES, ROLES_META, STATUS_CONFIG, DECISION_MATRIX } from '../../data/ai-roles'
 
 export function getStaticPaths() {
@@ -22,20 +24,25 @@ const pageUrl = `https://cc.bruniaux.com/roles/${slugify(role.title)}/`
 const top5Skills = role.skills.slice(0, 5).join(', ')
 const compensationAnswer = 'Compare live postings with the same country, location or remote policy, level, employer type, and compensation components. A single disclosed range is not a market benchmark.'
 
-const title = `${role.title}: Skills & Career Path 2026 | Claude Code Guide`
-const metaDesc = `${role.title} profile: ${role.mission.slice(0, 130)}. Evidence classification, required skills, and entry paths.`
+const isFde = role.id === 'forward-deployed-engineer'
+const modifiedDate = isFde ? FDE_MODIFIED_DATE : ROLES_META.modifiedDate
+const headline = isFde ? 'Forward-Deployed Engineer Career Path' : `${role.title}: Skills & Career Path 2026`
+const title = `${headline} | Claude Code Guide`
+const metaDesc = isFde
+  ? 'Explore three paths to becoming a Forward-Deployed Engineer (FDE). Practice deploying Claude for a support team, from the first ticket to handoff.'
+  : `${role.title} profile: ${role.mission.slice(0, 130)}. Evidence classification, required skills, and entry paths.`
 
 const jsonLd = [
   {
     "@type": "Article",
-    "headline": `${role.title}: Skills & Career Path 2026`,
-    "description": role.mission,
+    "headline": headline,
+    "description": isFde ? metaDesc : role.mission,
     "url": pageUrl,
     "mainEntityOfPage": pageUrl,
     "author": { "@type": "Person", "@id": "https://www.florian.bruniaux.com/#person", "name": "Florian BRUNIAUX", "url": "https://github.com/FlorianBruniaux", "jobTitle": "Fractional Chief AI Officer" },
     "publisher": { "@type": "Organization", "@id": "https://cc.bruniaux.com/#organization", "name": "Claude Code Ultimate Guide", "url": "https://cc.bruniaux.com" },
     "datePublished": "2026-03-09",
-    "dateModified": ROLES_META.modifiedDate,
+    "dateModified": modifiedDate,
     "inLanguage": "en",
   },
   {
@@ -84,7 +91,7 @@ const careerRoutes = DECISION_MATRIX.filter((row) => row.roleId === role.id)
 const relatedRoles = ROLES.filter((r) => r.evidence === role.evidence && r.id !== role.id).slice(0, 3)
 ---
 
-<Layout title={title} description={metaDesc} ogType="article" jsonLd={jsonLd} publishedDate="2026-03-09" modifiedDate={ROLES_META.modifiedDate}>
+<Layout title={title} description={metaDesc} ogType="article" jsonLd={jsonLd} publishedDate="2026-03-09" modifiedDate={modifiedDate}>
 
   <header class="page-hero page-hero--compact">
     <div class="container role-hero">
@@ -105,6 +112,7 @@ const relatedRoles = ROLES.filter((r) => r.evidence === role.evidence && r.id !=
         </div>
 
         <p class="tagline">{role.mission}</p>
+        {isFde && <a class="btn btn-quiet" href="#career-path">Choose a career path and try a Claude deployment</a>}
       </div>
 
       <dl class="role-facts" aria-label="Role summary">
@@ -139,11 +147,11 @@ const relatedRoles = ROLES.filter((r) => r.evidence === role.evidence && r.id !=
           <p class="role-card-kicker">Evidence</p>
           <h2>Evidence classification</h2>
           <p><strong>{role.evidence}.</strong> This label describes the evidence reviewed in August 2026. It does not guarantee that every employer uses the same title or ownership boundary.</p>
-          <p><a href={`${ROLES_META.sourceUrl}#${role.guideAnchor}`}>Read the sourced profile and evidence boundary →</a></p>
+          <p><a href={`${ROLES_META.sourceUrl}#${role.guideAnchor}`}>{isFde ? 'Read the FDE profile on GitHub →' : 'Read the sourced profile and evidence boundary →'}</a></p>
         </article>
       </div>
 
-      {careerRoutes.length > 0 && (
+      {!isFde && careerRoutes.length > 0 && (
         <div class="role-routes">
           {careerRoutes.map((row) => (
             <div class="role-route">
@@ -158,9 +166,11 @@ const relatedRoles = ROLES.filter((r) => r.evidence === role.evidence && r.id !=
     </div>
   </section>
 
+  {isFde && <ForwardDeployedPath />}
+
   <section class="band band-ink section-wallpaper role-section role-faq">
     <div class="container">
-      <ChapterLabel number="02" label="FAQ" />
+      <ChapterLabel number={isFde ? '03' : '02'} label="FAQ" />
       <h2 class="role-section-title">Frequently asked questions</h2>
       <div class="faq-grid">
         <div class="faq-item brand-card">
@@ -183,7 +193,7 @@ const relatedRoles = ROLES.filter((r) => r.evidence === role.evidence && r.id !=
     <div class="container">
       {relatedRoles.length > 0 && (
         <>
-          <ChapterLabel number="03" label="Related roles" />
+          <ChapterLabel number={isFde ? '04' : '03'} label="Related roles" />
           <div class="related-roles">
             {relatedRoles.map((r) => (
               <a class="brand-card brand-interactive-card related-role" href={`/roles/${slugify(r.title)}/`}>

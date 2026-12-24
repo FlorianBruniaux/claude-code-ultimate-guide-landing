@@ -4,6 +4,10 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ## [Unreleased]
 
+### Forward-Deployed Engineer
+
+- Added three entry paths and a fictional Claude deployment for support teams to the [FDE profile](https://cc.bruniaux.com/roles/forward-deployed-engineer/). The career map now opens the exercise section. The profile links to Practitioner Insights, evaluation and production safety.
+
 ### Restyled EPUB editions
 
 - Replace the 28 EPUB files in `public/ebooks/epub/{en,fr}/` (26 whitepapers and the two full guides) with the December 11, 2026 renders in the personal-brand stylesheet, with Barlow Condensed and IBM Plex embedded.

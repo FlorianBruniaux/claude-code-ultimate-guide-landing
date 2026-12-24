@@ -299,6 +299,14 @@ const pageEntries: SearchEntry[] = [
     source: 'landing',
   },
   {
+    id: 'page-forward-deployed-engineer',
+    title: 'Forward-Deployed Engineer Career Path',
+    keywords: 'fde forward deployed engineer claude deployment career path customer integration support pilot handoff',
+    category: 'Pages',
+    url: '/roles/forward-deployed-engineer/#career-path',
+    source: 'landing',
+  },
+  {
     id: 'page-context-configurator',
     title: 'Context Engineering Configurator: CLAUDE.md Generator',
     keywords: 'context engineering configurator claude.md generator starter kit team size setup tech stack maturity level 3 steps personalized',

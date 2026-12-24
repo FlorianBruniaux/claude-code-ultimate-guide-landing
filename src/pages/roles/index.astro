@@ -191,7 +191,7 @@ const evidenceFilters = [
               <p class="career-card-label">Starting from</p>
               <h3>{row.background}</h3>
               <span class="career-arrow" aria-hidden="true">↓</span>
-              <a class="career-role" href={targetRole ? `/roles/${slugify(targetRole.title)}/` : '#roles'}>{row.role}</a>
+              <a class="career-role" href={targetRole ? `/roles/${slugify(targetRole.title)}/${row.fragment ?? ''}` : '#roles'}>{row.role}</a>
               <p class="career-evidence"><strong>Evidence to build</strong>{row.timeline}</p>
             </article>
           )
