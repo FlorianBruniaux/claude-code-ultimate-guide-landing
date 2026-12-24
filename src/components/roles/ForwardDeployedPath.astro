@@ -1,0 +1,71 @@
+---
+import ChapterLabel from '../global/ChapterLabel.astro'
+---
+
+<section class="band band-paper section-wallpaper fde" id="career-path" aria-labelledby="fde-heading">
+  <div class="container">
+    <ChapterLabel number="02" label="Career path" />
+    <h2 id="fde-heading">How to become a Forward-Deployed Engineer</h2>
+    <p class="intro">Pick a customer workflow you can follow from the first interview to the day the team runs it without you. What should you add to your portfolio?</p>
+    <div class="paths">
+      <article class="brand-card">
+        <h3>From solutions engineering</h3>
+        <p>Take a demo through its first integration. Show what the customer can still do when an upstream service stops responding.</p>
+      </article>
+      <article class="brand-card">
+        <h3>From product engineering</h3>
+        <p>Watch an operator complete a task. Document one decision that changed after you saw where they left the product to finish the job.</p>
+      </article>
+      <article class="brand-card">
+        <h3>From applied AI</h3>
+        <p>Ask a domain expert to review a failed prediction. Turn their correction into a test and show how it changed the rollout decision.</p>
+      </article>
+    </div>
+
+    <div class="exercise" id="claude-deployment">
+      <div>
+        <h2>A Claude deployment for a support team</h2>
+        <p>In this fictional pilot, a customer asks, “Will my parcel arrive on Friday?” The carrier has only confirmed that a label was created.</p>
+        <blockquote>“The shipping label is ready. The carrier hasn’t given us a delivery date yet.”</blockquote>
+        <p>That draft is safe to review. A promise of Friday delivery would fail the test, even if the answer sounded more helpful.</p>
+        <details>
+          <summary>Try two more shipping records</summary>
+          <p><strong>Friday estimate.</strong> The carrier estimates Friday. A draft can quote the estimate but must leave room for a delay.</p>
+          <p><strong>Conflicting dates.</strong> The order page still says Friday, but the carrier reports a delay. A reviewer needs to resolve the conflict before quoting a date.</p>
+        </details>
+      </div>
+      <ol>
+        <li><strong>Define the decision.</strong> Sit with support staff and agree on when they may quote a date. Record how often they need to check a second system.</li>
+        <li><strong>Connect Claude.</strong> Have the application pass the latest carrier scan and the customer’s question to Claude. Show the draft beside the source. Only a support agent can send it.</li>
+        <li><strong>Evaluate the pilot.</strong> Use the three records to <a href="/guide/agent-evaluation/">test the drafts</a> with the team. Compare manual lookups with the original workflow. Pause expansion if a draft invents a date.</li>
+        <li><strong>Hand over the controls.</strong> Ask the support lead to disable drafts, handle a ticket manually and rerun the failed case. Write down the <a href="/guide/production-safety/">rollback procedure</a> and who to call.</li>
+      </ol>
+    </div>
+    <p class="field-note">For a real example of how working habits shape adoption, read <a href="/guide/practitioner-insights/#devx--adoption">Léa Buendé’s account of engineers using a chatbot like a search box</a>.</p>
+  </div>
+</section>
+
+<style>
+  .fde { padding: var(--space-3xl) 0; }
+  .fde, .exercise { scroll-margin-top: 7rem; }
+  .fde h2 { margin: 0 0 0.75rem; font-size: 1.65rem; line-height: 1.2; }
+  .intro { max-width: 70ch; }
+  .paths, .exercise { display: grid; gap: 1rem; margin-top: 1.5rem; }
+  .paths { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .paths article { padding: 1.25rem; }
+  .paths h3 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+  .fde p, .exercise li { color: var(--text-secondary); line-height: 1.65; }
+  .paths p, .exercise ol { margin: 0; }
+  .exercise { grid-template-columns: 2fr 3fr; gap: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .exercise blockquote { margin: 1rem 0; padding: 0.6rem 1rem; border-left: 3px solid var(--action); color: var(--text-primary); font-size: 1.1rem; }
+  .exercise ol { padding-left: 1.5rem; list-style: decimal; }
+  .exercise li + li { margin-top: 1rem; }
+  .exercise li::marker, .exercise li strong { color: var(--text-primary); font-weight: 700; }
+  .exercise summary { padding: 0.75rem 0; cursor: pointer; font-weight: 700; color: var(--accent); }
+  .exercise details p + p { margin-top: 0.75rem; }
+  .field-note { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .fde a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 960px) {
+    .paths, .exercise { grid-template-columns: 1fr; gap: 1rem; }
+  }
+</style>

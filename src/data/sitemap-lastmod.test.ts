@@ -3,9 +3,17 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 
 import { resolveLastmod, withLastmod } from './sitemap-lastmod.mjs'
+import { SECTION_DATES } from './roles-dates.mjs'
 
 const pageDates = { 'https://cc.bruniaux.com/faq/': '2026-10-31' }
 const guideDates = new Map([['/guide/architecture/', '2026-10-28']])
+
+test('the Claude exercise updates only the FDE profile in the roles sitemap', () => {
+  const date = (slug: string) => resolveLastmod('https://cc.bruniaux.com/roles/' + slug, pageDates, guideDates, SECTION_DATES)
+  assert.equal(date('forward-deployed-engineer/'), '2026-12-24')
+  assert.equal(date('ai-engineer/'), '2026-08-31')
+  assert.equal(date(''), '2026-08-31')
+})
 
 test('uses the declared landing page date first, then the guide source date', () => {
   assert.equal(resolveLastmod('https://cc.bruniaux.com/faq/', pageDates, guideDates), '2026-10-31')

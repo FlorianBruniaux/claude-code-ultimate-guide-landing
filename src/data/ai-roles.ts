@@ -27,6 +27,7 @@ export interface DecisionRow {
   role: string
   timeline: string
   roleId: string
+  fragment?: `#${string}`
 }
 
 export const ROLES: RoleEntry[] = [
@@ -228,7 +229,7 @@ export const ROLES: RoleEntry[] = [
     id: 'forward-deployed-engineer',
     title: 'Forward-Deployed Engineer',
     evidence: 'Role family',
-    mission: 'Own deployment of an AI system inside a customer environment, from discovery through adoption and handoff.',
+    mission: 'A Forward-Deployed Engineer (FDE) works with a customer’s team to integrate an AI system, test it on real tasks and hand over day-to-day operations.',
     skills: ['Technical discovery', 'Production integration', 'Evaluation and rollout', 'Customer collaboration'],
     entryPaths: ['Solutions engineer', 'Product engineer', 'Applied AI engineer'],
     guideAnchor: '21-forward-deployed-engineer-fde',
@@ -286,7 +287,7 @@ export const ROLES_META = {
 export const DECISION_MATRIX: DecisionRow[] = [
   { background: 'Software or product engineer', role: 'AI Engineer or Applied AI Engineer', timeline: 'Build production AI evidence', roleId: 'ai-engineer' },
   { background: 'Front-end specialist', role: 'Product or Software Engineer with front-end depth', timeline: 'Add backend, eval, and AI integration evidence', roleId: 'applied-ai-engineer' },
-  { background: 'Customer-facing product engineer', role: 'Forward-Deployed Engineer', timeline: 'Add discovery and rollout ownership', roleId: 'forward-deployed-engineer' },
+  { background: 'Customer-facing product engineer', role: 'Forward-Deployed Engineer', timeline: 'Show how a failed test changed your rollout decision', roleId: 'forward-deployed-engineer', fragment: '#career-path' },
   { background: 'Backend or infrastructure engineer', role: 'AI Platform or MLOps Engineer', timeline: 'Add model operations and observability', roleId: 'platform-engineer' },
   { background: 'Senior systems engineer', role: 'AI Architect or Harness capability', timeline: 'Accumulate system-level ownership', roleId: 'ai-architect' },
   { background: 'Engineer focused on model behavior', role: 'LLM, Safety, or Evaluation Engineer', timeline: 'Add ML and evaluation foundations', roleId: 'llm-engineer' },

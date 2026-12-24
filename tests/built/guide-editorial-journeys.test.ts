@@ -11,6 +11,36 @@ function documentAt(route: string) {
   return { window, document: window.document }
 }
 
+test('FDE readers can reach the Claude exercise from the career map and Practitioner Insights', { skip: !hasDist }, () => {
+  const profile = '/roles/forward-deployed-engineer/'
+  const insights = '/guide/practitioner-insights/'
+  const { window, document } = documentAt(profile)
+  try {
+    assert.match(document.title, /Forward-Deployed Engineer Career Path/)
+    const description = document.querySelector('meta[name="description"]')!.getAttribute('content')!
+    assert.match(description, /Claude/)
+    assert.doesNotMatch(description, /\.\./)
+    assert.equal(document.querySelectorAll('#career-path article').length, 3)
+    assert.equal(document.querySelectorAll('#claude-deployment ol > li').length, 4)
+    assert.equal(document.querySelectorAll('#claude-deployment details p').length, 2)
+    assert.ok(document.querySelector(`#career-path a[href="${insights}#devx--adoption"]`))
+    for (const link of document.querySelectorAll('#career-path a[href]')) {
+      const { pathname, hash } = new URL(link.getAttribute('href')!, 'https://cc.bruniaux.com')
+      const target = page(pathname)
+      assert.ok(target, pathname)
+      if (hash) assert.ok(target.includes(`id="${hash.slice(1)}"`), hash)
+    }
+  } finally { window.happyDOM.abort() }
+  const chapter = documentAt(insights)
+  try {
+    const links = [...chapter.document.querySelectorAll('main p a[href]')]
+    assert.ok(links.some(link => new URL(link.getAttribute('href')!, 'https://cc.bruniaux.com').href ===
+      'https://cc.bruniaux.com' + profile && link.textContent.includes('Forward-Deployed Engineer')))
+  } finally { chapter.window.happyDOM.abort() }
+  assert.ok(page('/roles/')!.includes(`href="${profile}#career-path"`))
+  assert.ok(!page('/roles/ai-engineer/')!.includes('id="claude-deployment"'))
+})
+
 test('context-tools programme CTA opens the advanced English course with its attribution', { skip: !hasDist }, () => {
   const { window, document } = documentAt('/context-engineering/')
   try {
