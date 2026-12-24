@@ -1008,6 +1008,7 @@ export const CATALOG: CatalogEntry[] = [
 export interface AlsoSeen {
   name: string
   url: string
+  unavailableAsOf?: string
   mechanism: string
   stars: number
   lastPush: string
@@ -1035,7 +1036,7 @@ export const ALSO_SEEN: AlsoSeen[] = [
   { name: "Digital-Threads/token-pilot", url: "https://github.com/Digital-Threads/token-pilot", mechanism: "index", stars: 5, lastPush: "2026-09-30" },
   { name: "Calluking/ContextSniper", url: "https://github.com/Calluking/ContextSniper", mechanism: "index", stars: 3, lastPush: "2026-06-18" },
   { name: "DexopT/MCE", url: "https://github.com/DexopT/MCE", mechanism: "mcp", stars: 19, lastPush: "2026-05-24" },
-  { name: "Dukeabaddon/Gate-MCP", url: "https://github.com/Dukeabaddon/Gate-MCP", mechanism: "mcp", stars: 3, lastPush: "2026-07-25" },
+  { name: "Dukeabaddon/Gate-MCP", url: "https://github.com/Dukeabaddon/Gate-MCP", unavailableAsOf: "2026-12-24", mechanism: "mcp", stars: 3, lastPush: "2026-07-25" },
   { name: "AttemorySystem/attemory", url: "https://github.com/AttemorySystem/attemory", mechanism: "memory", stars: 57, lastPush: "2026-08-13" },
   { name: "sliday/tamp", url: "https://github.com/sliday/tamp", mechanism: "proxy", stars: 92, lastPush: "2026-09-04" },
   { name: "agiwhitelist/tokdiet", url: "https://github.com/agiwhitelist/tokdiet", mechanism: "proxy", stars: 34, lastPush: "2026-06-18" },
