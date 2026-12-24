@@ -11,6 +11,12 @@ test('downloads emails both full-guide editions before offering self-study and t
   const window = new Window()
   window.document.write(html)
   const document = window.document
+  assert.match(document.title, /Claude Code.*PDF.*EPUB/, 'the search title identifies the guide and its offline formats')
+  const hero = document.querySelector('.download-hero')
+  assert.match(hero?.querySelector('h1')?.textContent ?? '', /Claude Code/, 'the main heading identifies the guide')
+  const introduction = hero?.querySelector('.tagline')?.textContent ?? ''
+  assert.match(introduction, /PDF.*EPUB/, 'the introduction states the available formats')
+  assert.match(introduction, /by email/, 'the introduction discloses email delivery before the forms')
   const downloads = [...document.querySelectorAll('form.guide-form')]
   assert.deepEqual(downloads.map(form => form.getAttribute('data-stable-id')), ['ultimate-guide.en', 'ultimate-guide.fr'], 'each language edition is emailed through its stable ID')
   assert.deepEqual(downloads.map(form => form.getAttribute('data-epub-path')), ['/ebooks/epub/en/ultimate-guide.epub', '/ebooks/epub/fr/ultimate-guide.epub'])
