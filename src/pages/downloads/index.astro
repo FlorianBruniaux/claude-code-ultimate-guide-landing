@@ -83,7 +83,7 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
                 <span class="submit-text">{fr ? 'Recevoir le lien par e-mail' : 'Send to my inbox'}</span>
                 <span class="submit-spinner hidden" aria-hidden="true">···</span>
               </button>
-              <p class="form-note">{fr ? 'Gratuit. Vous recevez un seul e-mail avec votre lien de téléchargement.' : 'Free. You get one email with your download link.'}</p>
+              <p class="form-note"><span class="retry-status" role="status"></span> {fr ? 'Gratuit. Vous recevez un seul e-mail avec votre lien de téléchargement.' : 'Free. You get one email with your download link.'}</p>
             </form>
             <div class="form-success hidden" role="alert">{fr ? 'Lien envoyé. Regardez votre boîte de réception.' : 'Check your inbox. Download link sent.'}</div>
             <div class="form-error hidden" role="alert">
@@ -181,6 +181,7 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
   .radio-pill { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; padding: 0.35rem 0.45rem; color: var(--text-secondary); font-size: 0.85rem; cursor: pointer; }
   .radio-pill input { accent-color: var(--accent); cursor: pointer; }
   .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .retry-status:not(:empty) { display: block; font-size: 0.9rem; color: var(--text-primary); }
   .form-note { margin: 0; color: var(--text-muted); font-size: 0.75rem; }
   .form-success, .form-error { padding: 0.6rem 0.75rem; border-radius: var(--radius-control); font-size: 0.9rem; font-weight: 500; }
   .form-success { background: color-mix(in srgb, #22c55e 12%, transparent); color: #15803d; }
@@ -206,6 +207,7 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
 </style>
 
 <script>
+  import { beginRetryWait } from '../../scripts/retry-after.mjs'
   import { reportEmailError } from '../../scripts/email-validation.mjs'
 
   const API_URL = import.meta.env.PUBLIC_API_URL ?? 'https://www.florian.bruniaux.com/api/subscribe/'
@@ -232,6 +234,11 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault()
+      const submitBtn = form.querySelector<HTMLButtonElement>('.submit-btn')!
+      if (submitBtn.disabled) return
+      const status = form.querySelector<HTMLElement>('.retry-status')!
+      status.textContent = ''
+
       if ((form.querySelector('[name="website"]') as HTMLInputElement)?.value) return
 
       const lang = form.dataset.lang ?? 'en'
@@ -248,10 +255,9 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
       } catch {}
 
       const card = form.parentElement
-      const submitBtn = form.querySelector<HTMLButtonElement>('.submit-btn')
       const submitText = form.querySelector('.submit-text')
       const submitSpinner = form.querySelector('.submit-spinner')
-      if (submitBtn) submitBtn.disabled = true
+      submitBtn.disabled = true
       submitText?.classList.add('hidden')
       submitSpinner?.classList.remove('hidden')
 
@@ -270,6 +276,11 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
             ...(isEpub && { epubUrl: `${SITE_URL}${form.dataset.epubPath}` }),
           }),
         })
+        if (res.status === 429) {
+          status.lang = lang
+          beginRetryWait(res, submitBtn, status, lang === 'fr')
+          return
+        }
         if (!res.ok) {
           const data: unknown = await res.json().catch(() => null)
           const fr = lang === 'fr'
@@ -290,7 +301,7 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
         card?.querySelector('.form-error')?.classList.remove('hidden')
         console.warn('Subscribe API error:', error)
       } finally {
-        if (submitBtn) submitBtn.disabled = false
+        if (submitBtn.dataset.retryWait !== 'true') submitBtn.disabled = false
         submitText?.classList.remove('hidden')
         submitSpinner?.classList.add('hidden')
       }
