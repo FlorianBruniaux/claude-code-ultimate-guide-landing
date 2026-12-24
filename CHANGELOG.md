@@ -6,6 +6,8 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ### External links
 
+- Corrected the FAQ and its structured answer to distinguish security findings from maintainability evidence. Removed an unsupported error multiplier from the review advice.
+
 - Linked the hardening catalog to the Semgrep MCP documentation. The checker requests HTML for reader links and leaves rate limits unverified without retrying immediately. Unverified targets still fail the check.
 
 ### Guide request tracking
