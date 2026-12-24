@@ -1,8 +1,11 @@
 name: Link Check
 
 on:
-  workflow_call:
   workflow_dispatch:
+
+concurrency:
+  group: guide-live-link-check
+  cancel-in-progress: false
 
 permissions:
   contents: read

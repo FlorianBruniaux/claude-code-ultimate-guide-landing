@@ -11,6 +11,19 @@ function documentAt(route: string) {
   return { window, document: window.document }
 }
 
+test('Expired external sources remain identifiable without sending readers to dead links', { skip: !hasDist }, () => {
+  const savings = page('/token-savings/')
+  const threats = page('/security/threats/')
+  const mistral = page('/guide/mistral-large-4/')
+  assert.ok(savings && threats && mistral)
+  assert.match(savings, /Dukeabaddon\/Gate-MCP/)
+  assert.doesNotMatch(savings, /href="https:\/\/github.com\/Dukeabaddon\/Gate-MCP"/)
+  assert.match(threats, /https:\/\/www.dryrun.security\/the-agentic-coding-security-report/)
+  assert.doesNotMatch(threats, /new-dryrun-security-research-anthropic/)
+  assert.match(mistral, /AFP via Boursorama/)
+  assert.doesNotMatch(mistral, /8a567c99bdf9f5df67c9a0a57c54a417/)
+})
+
 test('Harness comparison reaches the shortlist, trial and attributed pilot', { skip: !hasDist }, () => {
   const { window, document } = documentAt('/guide/agent-harness-landscape/')
   try {

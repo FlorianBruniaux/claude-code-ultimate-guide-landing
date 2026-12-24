@@ -33,10 +33,16 @@ jobs:
   check-links:
     needs: deploy
     if: github.ref == 'refs/heads/main'
+    # Keep the external crawl outside the Pages concurrency group. This job
+    # only starts the fixed workflow on main and does not check out any code.
+    runs-on: ubuntu-latest
     permissions:
-      contents: read
-      issues: write
-    uses: ./.github/workflows/link-check.yml
+      actions: write
+    steps:
+      - name: Start the independent link check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run link-check.yml --repo "$GITHUB_REPOSITORY" --ref main
 
   build:
     runs-on: ubuntu-latest

@@ -931,7 +931,7 @@ export const SECURITY_DATA = {
         {"name":"ReversingLabs - OpenClaw and agentic AI risk: 3 application security lessons","url":"https://www.reversinglabs.com/blog/openclaw-agentic-ai-risk","date":"2026-03-10"},
         {"name":"GitHub Security Lab - Taskflow Agent open-source vulnerability scanner","url":"https://github.blog/security/how-to-scan-for-vulnerabilities-with-github-security-labs-open-source-ai-powered-framework/","date":"2026-03-06"},
         {"name":"OpenAI - Codex Security research preview","url":"https://openai.com/index/codex-security-now-in-research-preview/","date":"2026-03-05"},
-        {"name":"DryRun Security - AI coding agents introduce vulnerabilities in 87% of PRs","url":"https://markets.businessinsider.com/news/stocks/new-dryrun-security-research-anthropic-s-claude-generates-the-most-unresolved-security-flaws-in-ai-built-applications-1035918593","date":"2026-03-11"},
+        {"name":"DryRun Security - AI coding agents introduce vulnerabilities in 87% of PRs","url":"https://www.dryrun.security/the-agentic-coding-security-report","date":"2026-03-11"},
         {"name":"The Hacker News - GhostClaw npm Package Deploys RAT","url":"https://thehackernews.com/2026/03/malicious-npm-package-posing-as.html","date":"2026-03-09"},
         {"name":"Huntress / itbrew - Fake OpenClaw Installer Stealth Packer + GhostSocks","url":"https://www.itbrew.com/stories/2026/03/03/new-vulnerability-in-open-source-repositories-uses-fake-openclaw-install-to-attack","date":"2026-03-03"},
         {"name":"Jozu Agent Guard - Zero-Trust AI Runtime","url":"https://www.helpnetsecurity.com/2026/03/17/jozu-agent-guard-targets-ai-agents-that-evade-controls/","date":"2026-03-17"},

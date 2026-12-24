@@ -207,7 +207,9 @@ const fmtStars = (n: number | null) => (n === null ? '' : n >= 1000 ? `${(n / 10
     <ul class="also-list">
       {ALSO_SEEN.map((a) => (
         <li>
-          <a href={a.url} target="_blank" rel="noopener noreferrer">{a.name}</a>
+          {a.unavailableAsOf
+            ? <span>{a.name} (public repository unavailable on {a.unavailableAsOf})</span>
+            : <a href={a.url} target="_blank" rel="noopener noreferrer">{a.name}</a>}
           <span class="also-meta">{a.mechanism}, ★ {a.stars}, pushed {a.lastPush}</span>
         </li>
       ))}
