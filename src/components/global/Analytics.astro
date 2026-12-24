@@ -25,8 +25,18 @@ const gaId = 'G-WH1C8CM79E'
 </script>
 <script>
   import { initGuideOfferClicks } from '../../scripts/audience-events.ts'
+  import { initGuideAttribution } from '../../scripts/guide-attribution'
   import { initEcosystemAnalytics } from '../../scripts/ecosystem-analytics.ts'
 
   initGuideOfferClicks()
   initEcosystemAnalytics()
+  initGuideAttribution()
 </script>
+
+<style is:global>
+  .arrival-choice { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .8rem 1rem; font-size: .875rem; line-height: 1.45; color: var(--text-primary); background: var(--bg-primary); }
+  .arrival-choice.arrival-prompt { position: fixed; z-index: 45; inset: auto 1rem 1rem; margin-inline: auto; max-width: 32rem; border: 1px solid var(--border); border-radius: var(--radius-control); }
+  .arrival-choice button { font: inherit; color: inherit; cursor: pointer; min-height: 44px; padding: .4rem .8rem; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--bg-secondary); }
+  .arrival-choice button[hidden] { display: none; }
+  .arrival-choice button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+</style>

@@ -214,9 +214,8 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
 
   const API_URL = import.meta.env.PUBLIC_API_URL ?? 'https://www.florian.bruniaux.com/api/subscribe/'
   const SITE_URL = import.meta.env.PUBLIC_SITE_URL ?? 'https://cc.bruniaux.com'
-  const urlParams = new URLSearchParams(window.location.search)
-  const utmSource = urlParams.get('utm_source') || document.referrer || 'direct'
-  const utmCampaign = urlParams.get('utm_campaign') || null
+  const campaign = new URLSearchParams(window.location.search).get('utm_campaign')
+  const utmCampaign = campaign === 'harness_minimal_fr' || campaign === 'harness_minimal_en' ? campaign : null
   const analyticsWindow = window as Window & {
     gtag?: (command: 'event', eventName: string, payload: Record<string, string>) => void
   }
@@ -272,7 +271,7 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
             firstName,
             filename: stableId,
             website: '',
-            source: utmSource,
+            ...(window.guideAttribution?.('direct') ?? { source: 'direct' }),
             declaredChannel: form.querySelector<HTMLSelectElement>('[name="declaredChannel"]')?.value || undefined,
             ...(utmCampaign && { utmCampaign }),
             ...(linkedin && { linkedin }),

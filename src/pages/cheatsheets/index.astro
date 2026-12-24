@@ -424,8 +424,8 @@ if (gateForm) {
       if (email_) localStorage.setItem('cc-contact-email', email_)
       if (linkedin) localStorage.setItem('cc-contact-linkedin', linkedin)
     } catch {}
-    const utmCampaign = new URLSearchParams(location.search).get('utm_campaign') || ''
-    const utmSource = new URLSearchParams(location.search).get('utm_source') || 'cheatsheets'
+    const campaign = new URLSearchParams(location.search).get('utm_campaign')
+    const utmCampaign = campaign === 'harness_minimal_fr' || campaign === 'harness_minimal_en' ? campaign : null
     const selectedLang = gateForm.querySelector('input[name="gate-lang"]:checked')?.value || 'en'
 
     // Send one request per ZIP that needs to be unlocked
@@ -444,7 +444,7 @@ if (gateForm) {
             firstName: firstname || undefined,
             filename: zipFile,
             website: honeypot,
-            source: utmSource,
+            ...(window.guideAttribution?.('cheatsheets') ?? { source: 'cheatsheets' }),
             declaredChannel: gateForm.elements.namedItem('declaredChannel')?.value || undefined,
             utmCampaign: utmCampaign || undefined,
             linkedin: linkedin || undefined,

@@ -933,9 +933,8 @@ const profiles = [
   const PDF_BASE = import.meta.env.PUBLIC_PDF_BASE ?? 'https://www.florian.bruniaux.com/guides'
 
   // Capture UTM params from URL once (shared across all forms)
-  const urlParams = new URLSearchParams(window.location.search)
-  const utmSource = urlParams.get('utm_source') || document.referrer || 'direct'
-  const utmCampaign = urlParams.get('utm_campaign') || null
+  const campaign = new URLSearchParams(window.location.search).get('utm_campaign')
+  const utmCampaign = campaign === 'harness_minimal_fr' || campaign === 'harness_minimal_en' ? campaign : null
   const analyticsWindow = window as Window & {
     gtag?: (command: 'event', eventName: string, payload: Record<string, string>) => void
   }
@@ -999,7 +998,7 @@ const profiles = [
             firstName,
             filename,
             website: '',
-            source: utmSource,
+            ...(window.guideAttribution?.('direct') ?? { source: 'direct' }),
             declaredChannel: form.querySelector<HTMLSelectElement>('[name="declaredChannel"]')?.value || undefined,
             ...(utmCampaign && { utmCampaign }),
             ...(linkedin && { linkedin }),

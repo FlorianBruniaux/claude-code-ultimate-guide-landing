@@ -314,7 +314,7 @@ const jsonLd = [
             email,
             filename: zipFile,
             website: honeypot,
-            source: new URLSearchParams(location.search).get('utm_source')?.match(/^(?:google|github|linkedin|chatgpt(?:\.com)?|claude|perplexity|youtube|reddit|x|newsletter)$/i)?.[0] || 'cheatsheets-slug',
+            ...(window.guideAttribution?.('cheatsheets-slug') ?? { source: 'cheatsheets-slug' }),
             declaredChannel: gateForm.elements.namedItem('declaredChannel')?.value || undefined,
             linkedin: linkedin || undefined,
           }),
