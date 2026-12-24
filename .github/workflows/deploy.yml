@@ -15,10 +15,6 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
 jobs:
   # The existing daily build also supplies the archive clock. A broken build
   # must not prevent collection of GitHub's rolling traffic window.
@@ -33,18 +29,17 @@ jobs:
   check-links:
     needs: deploy
     if: github.ref == 'refs/heads/main'
-    # Keep the external crawl outside the Pages concurrency group. This job
-    # only starts the fixed workflow on main and does not check out any code.
-    runs-on: ubuntu-latest
+    # GitHub rejects dispatch by github-actions[bot]. Reuse the job directly
+    # and keep the crawl in its own queue, outside both Pages locks.
     permissions:
-      actions: write
-    steps:
-      - name: Start the independent link check
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run link-check.yml --repo "$GITHUB_REPOSITORY" --ref main
+      contents: read
+      issues: write
+    uses: ./.github/workflows/link-check.yml
 
   build:
+    concurrency:
+      group: pages-build
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -172,6 +167,9 @@ jobs:
 
   deploy:
     needs: build
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
