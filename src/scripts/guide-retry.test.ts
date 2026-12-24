@@ -4,6 +4,7 @@ import { stripTypeScriptTypes } from 'node:module'
 import test from 'node:test'
 import { runInNewContext } from 'node:vm'
 import { Window } from 'happy-dom'
+import { guideRequest } from './guide-request.mjs'
 import { beginRetryWait } from './retry-after.mjs'
 import { reportEmailError } from './email-validation.mjs'
 
@@ -37,20 +38,23 @@ for (const [page, lang, retry, seconds] of [
     const button = form.querySelector('button')!
     const status = form.querySelector('.retry-status')!
     const requests: string[] = []
+    const events: string[] = []
+    Object.assign(window, { gtag: (_: string, name: string) => events.push(name) })
     const fetch = async (_url: string, init: RequestInit) => {
       requests.push(String(init.body))
       return requests.length === 1
         ? new Response('Rate limited', { status: 429, headers: retry ? { 'Retry-After': retry } : {} })
-        : new Response('{}')
+        : Response.json({ success: true })
     }
     t.mock.timers.enable({ apis: ['Date', 'setTimeout', 'setInterval'], now })
     runInNewContext(stripTypeScriptTypes(script), {
-      document, window, localStorage, env: {}, URLSearchParams, fetch, reportEmailError, beginRetryWait,
+      document, window, localStorage, env: {}, URLSearchParams, fetch, reportEmailError, beginRetryWait, guideRequest,
     })
     submit()
     submit()
     await new Promise(resolve => setImmediate(resolve))
     assert.equal(requests.length, 1)
+    assert.deepEqual(events, ['guide_request_attempt', 'guide_request_rate_limited'])
     assert.equal(form.classList.contains('hidden'), false)
     assert.equal(localStorage.getItem('cc-subscriber'), null)
     assert.equal(status.getAttribute('lang'), lang)
@@ -67,7 +71,12 @@ for (const [page, lang, retry, seconds] of [
     assert.equal(requests.length, 1)
     submit()
     await new Promise(resolve => setImmediate(resolve))
+    submit()
     assert.equal(requests.length, 2)
+    assert.deepEqual(events, [
+      'guide_request_attempt', 'guide_request_rate_limited',
+      'guide_request_attempt', 'guide_request_accepted', 'ebook_subscribe',
+    ])
     assert.equal(requests[1], requests[0])
     assert.equal(localStorage.getItem('cc-subscriber'), '1')
   })

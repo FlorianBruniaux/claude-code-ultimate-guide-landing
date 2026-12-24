@@ -897,6 +897,7 @@ const profiles = [
 </style>
 
 <script>
+  import { guideRequest } from '../../scripts/guide-request.mjs'
   import { beginRetryWait } from '../../scripts/retry-after.mjs'
   import { reportEmailError } from '../../scripts/email-validation.mjs'
   // Restore saved contact details into a form (name / email / linkedin)
@@ -944,7 +945,8 @@ const profiles = [
     form.addEventListener('submit', async (e) => {
       e.preventDefault()
       const submitBtn = form.querySelector<HTMLButtonElement>('.submit-btn')!
-      if (submitBtn.disabled) return
+      if (submitBtn.disabled || form.classList.contains('hidden')) return
+      form.parentElement?.querySelector('.form-error')?.classList.add('hidden')
       const status = form.querySelector<HTMLElement>('.retry-status')!
       status.textContent = ''
 
@@ -990,7 +992,7 @@ const profiles = [
       try {
         const API_URL = import.meta.env.PUBLIC_API_URL ?? 'https://www.florian.bruniaux.com/api/subscribe/'
         const SITE_URL = import.meta.env.PUBLIC_SITE_URL ?? 'https://cc.bruniaux.com'
-        const res = await fetch(API_URL, {
+        const { response: res, data, accepted } = await guideRequest(window, 'whitepapers', () => fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -1004,15 +1006,14 @@ const profiles = [
             ...(linkedin && { linkedin }),
             ...(isEpub && { epubUrl: `${SITE_URL}${epubUrl}` }),
           }),
-        })
+        }))
 
         if (res.status === 429) {
           status.lang = lang
           beginRetryWait(res, submitBtn, status, lang === 'fr')
           return
         }
-        if (!res.ok) {
-          const data: unknown = await res.json()
+        if (!accepted) {
           if (reportEmailError(form, res.status, data, {
             invalid: 'Enter a valid email address.',
             disposable: 'Use a long-term email address. Privacy aliases are welcome.',
@@ -1033,11 +1034,9 @@ const profiles = [
             })
           }
         } catch {}
-      } catch (err) {
-        form.classList.add('hidden')
+      } catch {
         const errorMsg = form.parentElement?.querySelector('.form-error')
         errorMsg?.classList.remove('hidden')
-        console.warn('Subscribe API error:', err)
       } finally {
         if (submitBtn.dataset.retryWait !== 'true') submitBtn.disabled = false
         submitText?.classList.remove('hidden')

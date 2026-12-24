@@ -209,6 +209,7 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
 </style>
 
 <script>
+  import { guideRequest } from '../../scripts/guide-request.mjs'
   import { beginRetryWait } from '../../scripts/retry-after.mjs'
   import { reportEmailError } from '../../scripts/email-validation.mjs'
 
@@ -236,7 +237,8 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
     form.addEventListener('submit', async (event) => {
       event.preventDefault()
       const submitBtn = form.querySelector<HTMLButtonElement>('.submit-btn')!
-      if (submitBtn.disabled) return
+      if (submitBtn.disabled || form.classList.contains('hidden')) return
+      form.parentElement?.querySelector('.form-error')?.classList.add('hidden')
       const status = form.querySelector<HTMLElement>('.retry-status')!
       status.textContent = ''
 
@@ -263,7 +265,7 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
       submitSpinner?.classList.remove('hidden')
 
       try {
-        const res = await fetch(API_URL, {
+        const { response: res, data, accepted } = await guideRequest(window, 'downloads', () => fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -277,14 +279,13 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
             ...(linkedin && { linkedin }),
             ...(isEpub && { epubUrl: `${SITE_URL}${form.dataset.epubPath}` }),
           }),
-        })
+        }))
         if (res.status === 429) {
           status.lang = lang
           beginRetryWait(res, submitBtn, status, lang === 'fr')
           return
         }
-        if (!res.ok) {
-          const data: unknown = await res.json().catch(() => null)
+        if (!accepted) {
           const fr = lang === 'fr'
           if (reportEmailError(form, res.status, data, {
             invalid: fr ? 'Saisissez une adresse e-mail valide.' : 'Enter a valid email address.',
@@ -298,10 +299,8 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
         try {
           analyticsWindow.gtag?.('event', 'ebook_subscribe', { guide: stableId, format })
         } catch {}
-      } catch (error) {
-        form.classList.add('hidden')
+      } catch {
         card?.querySelector('.form-error')?.classList.remove('hidden')
-        console.warn('Subscribe API error:', error)
       } finally {
         if (submitBtn.dataset.retryWait !== 'true') submitBtn.disabled = false
         submitText?.classList.remove('hidden')

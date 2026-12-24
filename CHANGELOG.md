@@ -4,6 +4,10 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ## [Unreleased]
 
+### Guide request tracking
+
+- Count requests and classify rate limits, network failures, HTTP errors and invalid responses without including reader input. Keep the form available for retries and count subscriptions only after the API confirms success.
+
 ### Forward-Deployed Engineer
 
 - Added three entry paths and a fictional Claude deployment for support teams to the [FDE profile](https://cc.bruniaux.com/roles/forward-deployed-engineer/). The career map now opens the exercise section. The profile links to Practitioner Insights, evaluation and production safety.
