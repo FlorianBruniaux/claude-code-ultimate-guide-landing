@@ -18,12 +18,20 @@ export interface BreakingChange {
 
 export const releases: Release[] = [
   {
-    version: 'v2.1.357',
+    version: 'v2.1.358',
     date: LATEST_CLAUDE_CODE_RELEASE_DATE,
+    highlights: [
+      "Windows: auto mode checks an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing",
+    ],
+    latest: true,
+    initiallyVisible: true,
+  },
+  {
+    version: 'v2.1.357',
+    date: "Dec 23, 2026",
     highlights: [
       "Bug fixes and reliability improvements; upstream provides no further detail",
     ],
-    latest: true,
     initiallyVisible: true,
   },
   {
@@ -68,7 +76,7 @@ export const releases: Release[] = [
     breaking: [
       "With ANTHROPIC_AUTH_TOKEN and a custom ANTHROPIC_BASE_URL, only ANTHROPIC_API_KEY, apiKeyHelper or a custom header sets x-api-key; set one if your proxy answers 401. disableAllHooks, disableSkillShellExecution and \"skipWebFetchPreflight\": false in user settings win over a project's .claude/settings.json, not over settings.local.json. mcp_tool hooks block their action in some cases when their server's connection is lost (\"onFailure\": \"continue\" lets it go ahead). claude plugin disable --all leaves default-on built-in plugins alone. From January 6, 2027, native installs stay on their version when a release channel moves back before 2.1.353. Self-hosted runner git reads without workspace trust fail on a split index and refuse to search submodules.",
     ],
-    initiallyVisible: true,
+    initiallyVisible: false,
   },
   {
     version: 'v2.1.352',

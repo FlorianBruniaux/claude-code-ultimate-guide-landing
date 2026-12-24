@@ -3,7 +3,7 @@
  *
  * Source of truth: guide/core/claude-2026-year-in-review.md in the guide repo.
  * Every external fact was read at its source on READ_ON. UPDATED_ON adds the
- * Claude Code releases through 2.1.357 (December 23), the Opus 5.6 and
+ * Claude Code releases through 2.1.358 (December 24), the Opus 5.6 and
  * Sonnet 5.6 launch and the changelog entries cited for them; stars, downloads
  * and advisory counts stay as read on READ_ON. Release counts come
  * from the npm registry; version dates in the milestones match npm (UTC) and
@@ -60,15 +60,15 @@ export const RETIRED_MODEL_COUNT = 8
 /**
  * Stable @anthropic-ai/claude-code versions published to npm per UTC month,
  * read from https://registry.npmjs.org/@anthropic-ai/claude-code on UPDATED_ON.
- * Includes 2.1.88, later unpublished. December runs to December 23 (2.1.357).
+ * Includes 2.1.88, later unpublished. December runs to December 24 (2.1.358).
  */
 export const NPM_REGISTRY = 'https://registry.npmjs.org/@anthropic-ai/claude-code'
-export const RELEASE_RANGE = { first: '2.0.77', firstDate: 'January 6', last: '2.1.357', lastDate: 'December 23' }
+export const RELEASE_RANGE = { first: '2.0.77', firstDate: 'January 6', last: '2.1.358', lastDate: 'December 24' }
 export const RELEASE_CADENCE: { month: string; count: number }[] = [
   { month: 'Jan', count: 29 }, { month: 'Feb', count: 29 }, { month: 'Mar', count: 24 },
   { month: 'Apr', count: 29 }, { month: 'May', count: 27 }, { month: 'Jun', count: 30 },
   { month: 'Jul', count: 23 }, { month: 'Aug', count: 29 }, { month: 'Sep', count: 27 },
-  { month: 'Oct', count: 27 }, { month: 'Nov', count: 16 }, { month: 'Dec', count: 20 },
+  { month: 'Oct', count: 27 }, { month: 'Nov', count: 16 }, { month: 'Dec', count: 21 },
 ]
 export const RELEASES_2026 = RELEASE_CADENCE.reduce((total, m) => total + m.count, 0)
 
