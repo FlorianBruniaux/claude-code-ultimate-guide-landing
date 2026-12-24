@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location('links', Path(__file__).with_name('check-links.py'))
 links = importlib.util.module_from_spec(spec)
@@ -10,6 +11,33 @@ spec.loader.exec_module(links)
 
 
 class LinkChecks(unittest.TestCase):
+    def test_check_web_links_requests_html_but_not_for_inventory_or_api_calls(self):
+        response = links.subprocess.CompletedProcess([], 0, '\n{"http_code": 200}', '')
+        with patch.object(links.subprocess, 'run', return_value=response) as curl, \
+             patch.object(links.time, 'sleep'), patch.dict(links._next_request, clear=True):
+            page = 'https://github.com/customer-terms/general-terms'
+            for method in ('GET', 'HEAD'):
+                links.request(page, method=method)
+                self.assertIn('Accept: text/html, application/xhtml+xml;q=0.9, */*;q=0.8',
+                              curl.call_args.args[0])
+            for url in ('https://api.github.com/repos/example/project/git/trees/main',
+                        'https://cc.bruniaux.com/api/questions.json'):
+                links.request(url, body=True)
+                self.assertFalse(any(arg.startswith('Accept: text/html') for arg in curl.call_args.args[0]))
+
+    def test_head_rate_limit_does_not_trigger_an_immediate_second_request(self):
+        limited = {'classification': 'unverified', 'status': 429}
+        with patch.object(links, 'request', return_value=(limited, '')) as request:
+            self.assertEqual(links.check_http('https://example.org/'), limited)
+            request.assert_called_once_with('https://example.org/', method='HEAD')
+
+    def test_head_not_found_still_requires_get(self):
+        head = {'classification': 'broken', 'status': 404}
+        page = {'classification': 'http-ok', 'status': 200}
+        with patch.object(links, 'request', side_effect=[(head, ''), (page, '')]) as request:
+            self.assertEqual(links.check_http('https://example.org/'), page)
+            self.assertEqual(request.call_count, 2)
+
     def test_complete_git_tree_resolves_exact_revision_paths(self):
         url = 'https://github.com/example/project/blob/a5fc031677bea0eb109123273bfe5095a5b6745b/docs/README.md'
         repo, path, raw, ref = links.github_path(url)

@@ -4,6 +4,10 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ## [Unreleased]
 
+### External links
+
+- Linked the hardening catalog to the Semgrep MCP documentation. The checker requests HTML for reader links and leaves rate limits unverified without retrying immediately. Unverified targets still fail the check.
+
 ### Guide request tracking
 
 - Count requests and classify rate limits, network failures, HTTP errors and invalid responses without including reader input. Keep the form available for retries and count subscriptions only after the API confirms success.

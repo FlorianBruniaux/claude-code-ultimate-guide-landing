@@ -157,7 +157,11 @@ def request(url, body=False, method='GET'):
     if method == 'HEAD':
         args += ['--head']
     if not body:
-        args += ['--output', '/dev/null']
+        # Check the representation served to readers. Some pages, including
+        # GitHub's general terms, return 500 for curl's default Accept: */*.
+        # Keep sitemap, dataset and GitHub tree requests unchanged.
+        args += ['--header', 'Accept: text/html, application/xhtml+xml;q=0.9, */*;q=0.8',
+                 '--output', '/dev/null']
     result = subprocess.run(args + [url], capture_output=True, text=True)
     content, _, metadata = result.stdout.rpartition('\n')
     try:
@@ -173,7 +177,8 @@ def request(url, body=False, method='GET'):
 
 def check_http(url):
     record, _ = request(url, method='HEAD')
-    if record['classification'] != 'http-ok':
+    # A rate limit is inconclusive. Do not retry immediately with another verb.
+    if record['classification'] != 'http-ok' and record['status'] != 429:
         record, _ = request(url)  # Never classify a HEAD-only failure as a dead link.
     return record
 
