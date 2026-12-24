@@ -2,13 +2,17 @@
  * Claude in 2026: data for the /claude-2026/ page.
  *
  * Source of truth: guide/core/claude-2026-year-in-review.md in the guide repo.
- * Every external fact was read at its source on READ_ON. Release counts come
+ * Every external fact was read at its source on READ_ON. UPDATED_ON adds the
+ * Claude Code releases through 2.1.357 (December 23), the Opus 5.6 and
+ * Sonnet 5.6 launch and the changelog entries cited for them; stars, downloads
+ * and advisory counts stay as read on READ_ON. Release counts come
  * from the npm registry; version dates in the milestones match npm (UTC) and
  * were checked against the official changelog. Edit the guide page first, then
  * mirror the change here.
  */
 
 export const READ_ON = '2026-12-10'
+export const UPDATED_ON = '2026-12-24'
 export const GUIDE_PAGE = '/guide/claude-2026-year-in-review/'
 
 export interface Sourced {
@@ -39,6 +43,7 @@ export const MODEL_LAUNCHES: ModelLaunch[] = [
   { date: 'Sep 28', month: 9, name: 'Sonnet 5.5', family: 'sonnet', price: '$2 / $10', note: 'Default Sonnet on the Anthropic API in v2.1.284.', source: 'https://www.anthropic.com/news/claude-sonnet-5-5', sourceLabel: 'Anthropic' },
   { date: 'Oct 7', month: 10, name: 'Haiku 5.5', family: 'haiku', price: '$0.10 / $0.50', note: 'Up to 100K prompt tokens; $0.50/$2.50 above. Default Haiku in v2.1.293.', source: 'https://www.anthropic.com/news/claude-haiku-5-5', sourceLabel: 'Anthropic' },
   { date: 'Nov 9', month: 11, name: 'Fable 5.2 + Mythos 5.2', family: 'fable', price: '$8 / $40', note: 'Default Fable model in v2.1.321. Mythos 5.2 for vetted organizations.', source: 'https://www.anthropic.com/claude-fable-and-mythos-5-2', sourceLabel: 'Anthropic' },
+  { date: 'Dec 21', month: 12, name: 'Opus 5.6 + Sonnet 5.6', family: 'opus', price: '$4 / $20', note: 'Sonnet 5.6 at $2/$10. Default Opus and Sonnet in v2.1.354, except on Enterprise. Opus 5.6 requires 30-day retention unless eligible for zero data retention.', source: 'https://www.anthropic.com/news/claude-opus-5-6', sourceLabel: 'Anthropic' },
 ]
 
 export const RETIREMENTS: { date: string; models: string }[] = [
@@ -54,16 +59,16 @@ export const RETIRED_MODEL_COUNT = 8
 
 /**
  * Stable @anthropic-ai/claude-code versions published to npm per UTC month,
- * read from https://registry.npmjs.org/@anthropic-ai/claude-code on READ_ON.
- * Includes 2.1.88, later unpublished. December runs to December 9.
+ * read from https://registry.npmjs.org/@anthropic-ai/claude-code on UPDATED_ON.
+ * Includes 2.1.88, later unpublished. December runs to December 23 (2.1.357).
  */
 export const NPM_REGISTRY = 'https://registry.npmjs.org/@anthropic-ai/claude-code'
-export const RELEASE_RANGE = { first: '2.0.77', firstDate: 'January 6', last: '2.1.341', lastDate: 'December 9' }
+export const RELEASE_RANGE = { first: '2.0.77', firstDate: 'January 6', last: '2.1.357', lastDate: 'December 23' }
 export const RELEASE_CADENCE: { month: string; count: number }[] = [
   { month: 'Jan', count: 29 }, { month: 'Feb', count: 29 }, { month: 'Mar', count: 24 },
   { month: 'Apr', count: 29 }, { month: 'May', count: 27 }, { month: 'Jun', count: 30 },
   { month: 'Jul', count: 23 }, { month: 'Aug', count: 29 }, { month: 'Sep', count: 27 },
-  { month: 'Oct', count: 27 }, { month: 'Nov', count: 16 }, { month: 'Dec', count: 7 },
+  { month: 'Oct', count: 27 }, { month: 'Nov', count: 16 }, { month: 'Dec', count: 20 },
 ]
 export const RELEASES_2026 = RELEASE_CADENCE.reduce((total, m) => total + m.count, 0)
 
@@ -96,6 +101,11 @@ export const MILESTONES: Milestone[] = [
   { date: 'Nov 20', version: '2.1.330', title: '30-day loops', text: 'Scheduled tasks and /loop run for up to 30 days.', source: RELEASES, sourceLabel: 'Release history' },
   { date: 'Nov 24', version: '2.1.332', title: 'Skills from MCP servers', text: 'An MCP server can bring its own skills (beta). Off for Team and Enterprise /login members until an admin turns it on.', source: 'https://claude.com/changelog/mcp-servers-now-deliver-skills', sourceLabel: 'Changelog' },
   { date: 'Dec 9', version: '2.1.341', title: 'Sandbox hides saved logins', text: 'Sandboxed commands stop reading saved SSH, cloud and similar logins by default. Paused for now in Claude Desktop.', source: 'https://code.claude.com/docs/en/changelog', sourceLabel: 'Claude Code changelog' },
+  { date: 'Dec 14', version: '2.1.347', title: '/eval-builder', text: 'Beta: builds a test set from past pull requests whose bugs were fixed later, and reports which ones /code-review would have caught. rm refuses the home folder, the whole disk and top-level system folders.', source: 'https://claude.com/changelog/eval-builder-for-code-review-beta', sourceLabel: 'Changelog' },
+  { date: 'Dec 16', version: '2.1.349', title: 'MCP events', text: 'Opt-in beta on Pro, Max and Ultra (announced Dec 15): Claude Code subscribes to MCP server events, such as a finished build, and acts on them. Up to 64 subagents run at once by default, up from 20.', source: 'https://claude.com/changelog/mcp-event-subscriptions-in-claude-code', sourceLabel: 'Changelog' },
+  { date: 'Dec 17', version: '2.1.352', title: 'Stacked code review', text: '/code-review --stack reviews a branch and the branches under it in one run. Permission rules can target one MCP tool parameter.', source: RELEASES, sourceLabel: 'Release history' },
+  { date: 'Dec 18', version: '2.1.353', title: 'Skills from MCP servers GA', text: 'On by default on Pro, Max and Ultra. Team and Enterprise follow on January 21, 2027 unless an admin keeps them off.', source: 'https://claude.com/changelog/skills-from-mcp-servers-are-generally-available', sourceLabel: 'Changelog' },
+  { date: 'Dec 21', version: '2.1.354', title: 'Opus 5.6 and Sonnet 5.6 by default', text: 'New default Opus and Sonnet on most plans and providers. Connectors send and receive local files, and sandbox.filesystem.ask prompts before listed paths open.', source: RELEASES, sourceLabel: 'Release history' },
 ].sort((a, b) => Date.parse(`${a.date} 2026`) - Date.parse(`${b.date} 2026`))
 
 export const APRIL_REGRESSION = {
@@ -123,6 +133,8 @@ export const SURFACES: Surface[] = [
   { date: 'Oct 22', name: 'Agent Skills to AAIF', text: 'The Agent Skills standard is donated to the Agentic AI Foundation.', source: 'https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation', sourceLabel: 'Anthropic' },
   { date: 'Nov 23', name: 'Claude Ship', text: 'In beta on Team and Enterprise for GitHub: reviews pull requests, fixes them, approves those a team policy allows.', source: 'https://claude.com/resources/articles/introducing-claude-ship', sourceLabel: 'Anthropic' },
   { date: 'Dec 8', name: 'Claude Tag GA', text: 'Claude in Slack channels, generally available on Team and Enterprise (beta since June 23).', source: 'https://claude.com/changelog/claude-tag-in-slack-is-generally-available', sourceLabel: 'Changelog' },
+  { date: 'Dec 15', name: 'Voice in Claude Code', text: 'Voice conversations on web and desktop, in cloud and local sessions. Beta on Pro, Max, Ultra and Team.', source: 'https://claude.com/changelog/voice-conversations-in-claude-code', sourceLabel: 'Changelog' },
+  { date: 'Dec 18', name: 'Agent Proxy beta', text: 'A Linux proxy in your network checks each request from self-hosted Claude Code sessions with Anthropic and adds your credentials to allowed ones. Needs Claude Tag.', source: 'https://claude.com/changelog/proxy-for-self-hosted-claude-code', sourceLabel: 'Changelog' },
 ]
 
 export const API_CHANGES: (Sourced & { date: string; title: string; text: string })[] = [
@@ -136,6 +148,8 @@ export const API_CHANGES: (Sourced & { date: string; title: string; text: string
   { date: 'Oct 22', title: 'Claude Models on Google Cloud', text: 'Generally available.', source: 'https://claude.com/changelog/claude-models-on-google-cloud', sourceLabel: 'Changelog' },
   { date: 'Nov 10', title: 'Ramp limits', text: 'After a sharp traffic jump, a request can return 429 with ramp_limit_exceeded even under the rate limits.', source: 'https://claude.com/changelog/claude-api-adds-ramp-limits', sourceLabel: 'Changelog' },
   { date: 'Dec 1', title: 'Managed Agents on Bedrock', text: 'In beta.', source: 'https://claude.com/changelog/claude-managed-agents-on-amazon-bedrock', sourceLabel: 'Changelog' },
+  { date: 'Dec 16', title: 'Rust SDK', text: 'In public beta. OpenTelemetry export for the Claude Platform leaves beta the same day.', source: 'https://platform.claude.com/docs/en/release-notes/overview', sourceLabel: 'API release notes' },
+  { date: 'Dec 21', title: '5.6 breaks some 5.5 code', text: 'Code that edits a conversation\'s system prompt, tools or earlier messages can break. Sonnet 5.6 always thinks, and schema_enforcement_failed is a new stop reason.', source: 'https://platform.claude.com/docs/en/release-notes/overview', sourceLabel: 'API release notes' },
 ]
 
 export const PLANS: (Sourced & { date: string; text: string })[] = [
@@ -182,6 +196,7 @@ export const POLICY: (Sourced & { date: string; title: string; text: string })[]
   { date: 'Nov 23', title: 'Frontier Safeguards beta', text: 'Misuse detection compatible with zero data retention, on storage the customer provides.', source: 'https://claude.com/changelog/enterprise-frontier-safeguards-is-now-available-in-beta', sourceLabel: 'Changelog' },
   { date: 'Dec 8', title: 'Cryptanalysis rule', text: 'The Usage Policy prohibits developing novel or improved methods to break widely used cryptography.', source: 'https://claude.com/changelog/cyber-safeguards-cryptanalysis', sourceLabel: 'Changelog' },
   { date: 'Dec 15', title: 'Defense Access MFA', text: 'Announced: Cyber Verification Defense Access requires phishing-resistant MFA and no longer allows static or long-lived API keys.', source: 'https://support.claude.com/en/articles/14604842-cyber-verification-program', sourceLabel: 'Support' },
+  { date: 'Dec 21', title: 'Opus 5.6 retention', text: 'Opus 5.6 requires 30-day data retention unless the organization is eligible for zero data retention. No change for Free, Pro, Max and Ultra plans, Claude Code included.', source: 'https://claude.com/changelog/claude-opus-5-6-data-retention', sourceLabel: 'Changelog' },
 ]
 
 export const RESEARCH: (Sourced & { date: string; figure: string; text: string })[] = [
@@ -241,16 +256,22 @@ export const ECOSYSTEM_ADVISORIES: { name: string; text: string; source: string 
 ]
 
 export const CHECKLIST: { check: string; why: string }[] = [
-  { check: 'What /model and /status report', why: 'The default Opus changed at least twice in 2026: Opus 5 (v2.1.219), then Opus 5.5 (v2.1.280).' },
+  { check: 'What /model and /status report', why: 'The default Opus changed three times in 2026: Opus 5 (v2.1.219), Opus 5.5 (v2.1.280), then Opus 5.6 (v2.1.354). Enterprise stays on Opus 5.5 for now.' },
+  { check: 'Data retention with the default Opus', why: 'Since v2.1.354 the default Opus requires data retention unless your organization is confirmed for zero data retention with it. ANTHROPIC_DEFAULT_OPUS_MODEL keeps Opus 5.5.' },
   { check: 'Pinned model IDs in scripts, CI and agents', why: 'Eight models retired on Anthropic-operated platforms in 2026. Opus 4.5 retires January 22, 2027.' },
   { check: 'Permission mode in shared settings', why: 'Interactive sessions start in auto mode when no mode is set, and "default" is now called Manual.' },
   { check: 'Settings for unattended runs', why: 'blockWritesOutsideWorkingDirectories keeps file tools in the project; denyInsteadOfPrompting turns an unanswered prompt into a denial. Neither limits shell commands.' },
   { check: 'CLAUDE.md or only AGENTS.md', why: 'Claude Code falls back to AGENTS.md, so an AGENTS.md in a cloned repository can become instructions.' },
-  { check: 'Sandbox access to logins after 2.1.341', why: 'Sandboxed commands no longer read saved SSH and cloud logins by default. Claude Desktop pauses this for now.' },
+  { check: 'Sandbox access to logins after 2.1.341', why: 'Sandboxed commands no longer read saved SSH and cloud logins by default. Claude Desktop pauses this for now. Since 2.1.349, project-only shell aliases and functions no longer load in the sandbox.' },
+  { check: 'Strict rules in MEMORY.md', why: 'Since v2.1.348, auto memory is no longer presented to Claude as instructions to follow exactly. Strict rules belong in CLAUDE.md.' },
   { check: 'Claude Code version on every machine', why: '23 security advisories were published in 2026, sometimes months after the fix shipped.' },
 ]
 
 export const SIGNALS: (Sourced & { text: string })[] = [
   { text: 'Anthropic\'s CEO wrote in November that the company paused the general release of new frontier models until its misuse classifiers improve, and delayed pretraining of its next model by at least six weeks, from November to January. The essay names no model.', source: 'https://darioamodei.com/post/we-must-pace-the-frontier-part-2', sourceLabel: 'Essay' },
+  { text: 'From January 5, 2027, the experimental advisor turns off in Claude Code on Anthropic\'s own API and apps, except Claude Enterprise in AWS Marketplace. Turned back on, its calls count toward usage limits or are billed.', source: 'https://claude.com/changelog/claude-code-advisor-turns-off-by-default', sourceLabel: 'Changelog' },
+  { text: 'From January 5, 2027, paid subscriptions behind a proxy or custom certificate authority send some requests under /v1/messages/. Proxy rules should match the /v1/messages prefix.', source: RELEASES, sourceLabel: 'Release history' },
+  { text: 'On January 21, 2027, skills from MCP servers turn on by default for eligible Team and Enterprise members unless an admin changes two settings first.', source: 'https://claude.com/changelog/skills-from-mcp-servers-are-generally-available', sourceLabel: 'Changelog' },
   { text: 'Claude Opus 4.5 retires on January 22, 2027. Move any pinned claude-opus-4-5 reference before then.', source: RETIREMENTS_SOURCE, sourceLabel: 'Deprecations' },
+  { text: 'From February 16, 2027, auto mode requires server-side safety checks and needs Claude Code 2.1.345 or later. Scripts, CI and self-hosted runners need updating too.', source: 'https://claude.com/changelog/auto-mode-changes-february-16', sourceLabel: 'Changelog' },
 ]
