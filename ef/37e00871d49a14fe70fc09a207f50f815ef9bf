@@ -1,0 +1,39 @@
+.github/workflows/deploy.yml
+  s_88c456cd690340::t_38291d0640d1e9 36-38,40-45
+.github/workflows/link-check.yml
+  s_88c456cd690340::t_08bd98495e9d89 6-9
+docs/github-traffic.md
+  s_88c456cd690340::t_60df409790f34a 3-5
+src/components/benchmarks/ToolCatalog.astro
+  s_e2e0a33fc15b09::t_eb8c6299ee786c 210-212
+src/data/security-data.ts
+  s_88c456cd690340::t_bab23840c10c14 934
+src/data/token-saving-catalog.ts
+  s_e2e0a33fc15b09::t_964e350d842926 1011,1039
+tests/built/guide-editorial-journeys.test.ts
+  s_e2e0a33fc15b09::t_77d596fefd2f8d 14-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ef37e00871d49a14fe70fc09a207f50f815ef9bf",
+  "prompts": {},
+  "sessions": {
+    "s_88c456cd690340": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c039-0bcc-7fd1-b112-3a3fb7d379f1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_e2e0a33fc15b09": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27394-6899-7cf1-a896-612348129858",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
