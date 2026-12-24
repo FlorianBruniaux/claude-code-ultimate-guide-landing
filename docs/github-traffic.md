@@ -2,7 +2,7 @@
 
 The daily Pages schedule calls the archive independently of the build, on main only. The repository variable still gates scheduled collection. Run the archive manually on main to retry a missing observation. An existing UTC snapshot stays unchanged.
 
-After a successful deployment on main, a dedicated job dispatches Link Check. This job runs only the GitHub CLI with Actions write access and no checkout. Follow the separate Link Check run for the crawl result and artifact. Broken links and unverified responses still fail that check and update the tracking issue. They do not occupy the Pages deployment queue.
+After a successful deployment on main, Pages calls Link Check directly. The repository rejects dispatch by the Actions bot. Builds, deployments and external checks each have their own concurrency group. Read the deploy and smoke jobs for publication status. A broken or unverified link still fails the check and the overall run, with an artifact and an issue update, while the next deployment can proceed.
 
 The first successful observation was collected on 2026-10-05 at 13:16 UTC for `FlorianBruniaux/claude-code-ultimate-guide`. The raw API responses are preserved in `data/github-traffic/2026-10-05.json`. The repository had 6,107 stars, 802 forks and 74 subscribers at collection time. GitHub returned 15,112 views (6,902 unique visitors) and 2,741 clones (943 unique cloners), with daily buckets from September 21 through October 4.
 

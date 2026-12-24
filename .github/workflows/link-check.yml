@@ -1,6 +1,7 @@
 name: Link Check
 
 on:
+  workflow_call:
   workflow_dispatch:
 
 concurrency:
