@@ -29,6 +29,7 @@ test('fixed expiry, first touch wins, withdrawal, corrupt or unavailable storage
   try {
     Object.defineProperty(globalThis, 'window', { configurable: true, value: { sessionStorage: storage } })
     assert.deepEqual(rememberArrival('ref:google', 10), { at: 10, token: 'ref:google' })
+    assert.deepEqual(rememberArrival('utm:github', 2000, 0), { at: 10, token: 'ref:google' })
     assert.equal(rememberArrival('utm:github', 100)?.token, 'ref:google')
     assert.equal(savedArrival(lifetime + 9)?.token, 'ref:google')
     assert.equal(savedArrival(lifetime + 10), undefined)
@@ -36,6 +37,11 @@ test('fixed expiry, first touch wins, withdrawal, corrupt or unavailable storage
     rememberArrival('ref:x', 20)
     forgetArrival()
     assert.equal(savedArrival(25), undefined)
+    raw = 'bad'
+    assert.equal(rememberArrival('utm:linkedin', lifetime, 0), undefined)
+    assert.equal(rememberArrival('utm:linkedin', 0, 1), undefined)
+    assert.deepEqual(rememberArrival('ref:google', 5000, 1000), { at: 1000, token:'ref:google' })
+    assert.equal(savedArrival(1000 + lifetime),undefined)
     raw = 'bad'
     assert.equal(savedArrival(25), undefined)
     raw = JSON.stringify({ at: 500, token: 'utm:linkedin' })

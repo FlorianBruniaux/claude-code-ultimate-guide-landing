@@ -53,11 +53,12 @@ export function savedArrival(now = Date.now()) {
 }
 
 // Call only after permission. Internal links and subsequent visits never renew the clock.
-export function rememberArrival(token, now = Date.now()) {
+export function rememberArrival(token, now = Date.now(), started = now) {
   const prior = savedArrival(now)
-  if (prior || !valid.has(token)) return prior
+  if (prior || !valid.has(token) || !Number.isSafeInteger(started) ||
+      started > now || now - started >= lifetime) return prior
   try {
-    const item = { token, at: now }
+    const item = { token, at: started }
     window.sessionStorage.setItem(key, JSON.stringify(item))
     return item
   } catch { return }

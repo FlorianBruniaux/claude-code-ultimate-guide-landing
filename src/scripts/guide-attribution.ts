@@ -1,3 +1,4 @@
+import { enableTransfers, readTransfer } from './arrival-transfer.mjs'
 import { arrival, firstTouchFields, forgetArrival, lifetime, rememberArrival, savedArrival } from './first-touch.mjs'
 
 declare global {
@@ -7,12 +8,14 @@ declare global {
 }
 
 export function initGuideAttribution() {
-  const started = Date.now()
-  const token = arrival(location.search, document.referrer, location.hostname)
+  let transfer = readTransfer()
+  const started = transfer?.at ?? Date.now()
+  const token = transfer?.token ?? arrival(location.search, document.referrer, location.hostname)
   let internal = false
   try { internal = !!document.referrer && new URL(document.referrer).hostname === location.hostname }
   catch { /* No reliable referrer. */ }
   let declined = false
+  enableTransfers(() => !declined && !document.prerendering)
   let timer: number | undefined
   const notice = document.createElement('aside')
   notice.className = 'arrival-choice'
@@ -29,7 +32,7 @@ export function initGuideAttribution() {
     const current = declined ? undefined : savedArrival()
     if (current) return { source: fallback, ...firstTouchFields(current.token) }
     // Preserve the single-page source without forwarding a raw URL or a free-form tag.
-    if (!declined && token && Date.now() >= started && Date.now() - started < lifetime) {
+    if (!declined && !transfer && token && Date.now() >= started && Date.now() - started < lifetime) {
       if (token.startsWith('utm:')) return { source: token.slice(4) }
       if (fallback === 'direct') return { source: 'https://' + new URL(document.referrer).hostname + '/' }
     }
@@ -51,8 +54,8 @@ export function initGuideAttribution() {
       ;(document.querySelector('footer') ?? document.body).append(notice)
     } else {
       description.textContent = fr
-        ? 'Conserver le canal d’arrivée dans cet onglet pendant 30 minutes pour l’associer à vos demandes de ressources ?'
-        : 'Remember how you arrived in this tab for 30 minutes and attach that source to your resource requests?'
+        ? 'Conserver votre canal d’arrivée pendant 30 minutes maximum et l’associer à vos demandes de ressources ? Si vous suivez un lien vers le portfolio de Florian, il recevra le canal, le site de départ et les horaires pour respecter ce délai.'
+        : 'Remember how you arrived for up to 30 minutes and attach that source to resource requests? If you follow a link to Florian’s portfolio, it receives the channel, the referring site and timestamps to keep the same expiry.'
       decline.textContent = fr ? 'Refuser' : 'Decline'
       document.body.append(notice)
     }
@@ -60,11 +63,12 @@ export function initGuideAttribution() {
     timer = window.setTimeout(render, remaining)
   }
   accept.onclick = () => {
-    if (Date.now() - started < lifetime && rememberArrival(token, started)) render()
+    if (rememberArrival(token, Date.now(), started)) render()
     else notice.remove()
   }
   decline.onclick = () => {
     declined = true
+    transfer = undefined
     forgetArrival()
     render()
   }
