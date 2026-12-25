@@ -6,6 +6,7 @@ import { linkForTransfer, readTransfer } from './arrival-transfer.mjs'
 
 const p = 'https://www.florian.bruniaux.com'
 const g = 'https://cc.bruniaux.com'
+const w = 'https://cowork.bruniaux.com'
 const start = 1800000000000
 const now = start + 300000
 const item = { token:'ref:google', at:start }
@@ -22,14 +23,18 @@ function open(url:string, referrer:string, at = now) {
   return { href:view.location.href, result }
 }
 
-for (const [from,to] of [[g,p],[p,g]]) {
-  test('preserve the original source, expiry, campaign and anchor from ' + from, () => {
+for (const [from,to,third] of [[g,p,w],[p,g,w],[w,g,p],[g,w,p],[p,w,g],[w,p,g]]) {
+  test('preserve source, expiry, campaign and anchor from ' + from + ' to ' + to, () => {
     for (const suffix of ['','?utm_source=cc-guide&x=%20#training-in-house','#a%20b&c','#raw#second']) {
       const url = to + '/guides/' + suffix
       const next = linkForTransfer(from,url,item,now)!
       assert.deepEqual(open(next,from),{href:url,result:item})
       assert.equal(open(next,from+'.invalid/').result,undefined)
       assert.equal(open(next,'').result,undefined)
+      assert.equal(open(next,to).result,undefined)
+      const onward = linkForTransfer(to,third+'/',open(next,from).result,now+1000)!
+      assert.deepEqual(open(onward,to,now+1000).result,item)
+      assert.equal(linkForTransfer(third,from+'/',item,start+1800000),undefined)
       assert.equal(open(next,from,now+60000).result,undefined)
       assert.equal(open(next,from,now-1000).result,undefined)
       assert.equal(open(next.replace('ref:google','ref:secret'),from).result,undefined)

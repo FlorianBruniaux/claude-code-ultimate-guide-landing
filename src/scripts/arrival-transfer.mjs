@@ -2,7 +2,9 @@ import { firstTouchFields, lifetime, savedArrival } from './first-touch.mjs'
 
 const portfolio = 'https://www.florian.bruniaux.com'
 const guide = 'https://cc.bruniaux.com'
-const peer = origin => origin === portfolio ? guide : origin === guide ? portfolio : null
+export const cowork = 'https://cowork.bruniaux.com'
+const network = new Set([portfolio, guide, cowork])
+const peers = (from, to) => from !== to && network.has(from) && network.has(to)
 
 // The head script has already restored the original fragment. This is a
 // candidate only. Neither permission nor an identifier travels between sites.
@@ -10,14 +12,15 @@ const peer = origin => origin === portfolio ? guide : origin === guide ? portfol
 export function readTransfer(view = window, now = Date.now()) {
   const raw = view.__resourceArrival
   delete view.__resourceArrival
-  if (typeof raw !== 'string' || !peer(view.location.origin)) return
+  if (typeof raw !== 'string' || !network.has(view.location.origin)) return
   const match = /^(utm:[a-z-]+|ref:[a-z-]+)\.(\d{10})\.(\d{10})$/.exec(raw)
   if (!match || !firstTouchFields(match[1]).firstTouch) return
   const at = Number(match[2]) * 1000
   const clicked = Number(match[3]) * 1000
   if (at > clicked || now < clicked || now - clicked >= 60000 || now - at >= lifetime) return
   try {
-    if (new URL(view.document.referrer).origin !== peer(view.location.origin)) return
+    const from = new URL(view.document.referrer)
+    if (from.username || from.password || !peers(from.origin, view.location.origin)) return
   } catch { return }
   return { token: match[1], at }
 }
@@ -27,7 +30,7 @@ export function linkForTransfer(origin, href, item, now = Date.now()) {
     || item.at > now || now - item.at >= lifetime) return
   let url
   try { url = new URL(href) } catch { return }
-  if (url.origin !== peer(origin) || url.username || url.password || url.protocol !== 'https:'
+  if (!peers(origin, url.origin) || url.username || url.password || url.protocol !== 'https:'
     || !url.pathname.endsWith('/') || /^\/(?:api|_astro|_vercel|reports)(?:\/|$)/i.test(url.pathname)
     || url.hash.startsWith('#_arrival=')) return
   const start = Math.floor(item.at / 1000)
@@ -41,11 +44,11 @@ export function linkForTransfer(origin, href, item, now = Date.now()) {
 // and all unrelated origins untouched. Never send a path as the referrer.
 export function enableTransfers(allowed) {
   function activate(event) {
-    if (!event.isTrusted || event.defaultPrevented || !allowed() || event.altKey
+    if (!event.isTrusted || event.defaultPrevented || event.altKey
         || event.button !== (event.type === 'auxclick' ? 1 : 0)) return
     const link = event.target instanceof Element && event.target.closest('a[href]')
     if (!link || link.hasAttribute('download') || link.hasAttribute('ping')
-        || link.origin !== peer(location.origin)) return
+        || !peers(location.origin, link.origin) || !allowed(link.origin)) return
     const target = linkForTransfer(location.origin, link.href, savedArrival())
     if (!target) return
     const attrs = ['href','rel','referrerpolicy'].map(name => [name, link.getAttribute(name)])

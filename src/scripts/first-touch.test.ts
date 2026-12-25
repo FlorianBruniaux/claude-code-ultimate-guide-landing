@@ -9,6 +9,8 @@ test('accepts known sources only, ignores internal hops and does not copy URLs',
   assert.equal(page('?utm_source=private', 'https://www.google.com/search?q=private'), 'ref:google')
   assert.equal(page('?utm_source=github', 'https://cc.bruniaux.com/guide/'), undefined)
   assert.equal(page('?utm_source=cc-guide'), undefined)
+  assert.equal(arrival('?utm_source=cowork-guide', '', 'cowork.bruniaux.com'), undefined)
+  assert.equal(page('?utm_source=cowork-guide'), 'utm:cowork-guide')
   assert.equal(page('?utm_source=google&utm_source=x'), undefined)
   for (const bad of ['https://google.com.bad.test/', 'https://name@github.com/', 'bad', 'file://google.com', 'https://cc.bruniaux.com/']) {
     assert.equal(page('', bad), undefined)
@@ -34,7 +36,8 @@ test('fixed expiry, first touch wins, withdrawal, corrupt or unavailable storage
     assert.equal(savedArrival(lifetime + 9)?.token, 'ref:google')
     assert.equal(savedArrival(lifetime + 10), undefined)
     assert.equal(raw, '')
-    rememberArrival('ref:x', 20)
+    rememberArrival('ref:x', 20, 20, true)
+    assert.equal(savedArrival(25)?.shareWithCowork, true)
     forgetArrival()
     assert.equal(savedArrival(25), undefined)
     raw = 'bad'

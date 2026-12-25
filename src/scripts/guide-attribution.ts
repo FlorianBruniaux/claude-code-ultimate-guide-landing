@@ -1,4 +1,4 @@
-import { enableTransfers, readTransfer } from './arrival-transfer.mjs'
+import { cowork, enableTransfers, readTransfer } from './arrival-transfer.mjs'
 import { arrival, firstTouchFields, forgetArrival, lifetime, rememberArrival, savedArrival } from './first-touch.mjs'
 
 declare global {
@@ -15,7 +15,9 @@ export function initGuideAttribution() {
   try { internal = !!document.referrer && new URL(document.referrer).hostname === location.hostname }
   catch { /* No reliable referrer. */ }
   let declined = false
-  enableTransfers(() => !declined && !document.prerendering)
+  // A choice made before Cowork was listed only covers the original pair.
+  enableTransfers((destination: string) => !declined && !document.prerendering
+    && (destination !== cowork || savedArrival()?.shareWithCowork === true))
   let timer: number | undefined
   const notice = document.createElement('aside')
   notice.className = 'arrival-choice'
@@ -54,8 +56,8 @@ export function initGuideAttribution() {
       ;(document.querySelector('footer') ?? document.body).append(notice)
     } else {
       description.textContent = fr
-        ? 'Conserver votre canal d’arrivée pendant 30 minutes maximum et l’associer à vos demandes de ressources ? Si vous suivez un lien vers le portfolio de Florian, il recevra le canal, le site de départ et les horaires pour respecter ce délai.'
-        : 'Remember how you arrived for up to 30 minutes and attach that source to resource requests? If you follow a link to Florian’s portfolio, it receives the channel, the referring site and timestamps to keep the same expiry.'
+        ? 'Conserver votre canal d’arrivée pendant 30 minutes maximum et l’associer à vos demandes de ressources ? Si vous passez par un lien entre les guides Claude Code, Cowork et le portfolio de Florian, le site suivant reçoit le canal, le site de départ et les horaires pour respecter ce délai.'
+        : 'Remember how you arrived for up to 30 minutes and attach that source to resource requests? When you follow a link between the Claude Code guide, the Cowork guide and Florian’s portfolio, the next site receives the channel, referring site and timestamps to keep the same expiry.'
       decline.textContent = fr ? 'Refuser' : 'Decline'
       document.body.append(notice)
     }
@@ -63,7 +65,7 @@ export function initGuideAttribution() {
     timer = window.setTimeout(render, remaining)
   }
   accept.onclick = () => {
-    if (rememberArrival(token, Date.now(), started)) render()
+    if (rememberArrival(token, Date.now(), started, true)) render()
     else notice.remove()
   }
   decline.onclick = () => {

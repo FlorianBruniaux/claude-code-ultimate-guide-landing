@@ -1,4 +1,4 @@
-// Shared by the portfolio and the guide. Never persist free text, URLs or visitor IDs.
+// Shared by the portfolio and both guides. Never persist free text, URLs or visitor IDs.
 const key = 'resources:first-touch:v1'
 export const lifetime = 30 * 60 * 1000
 const sites = {
@@ -32,7 +32,8 @@ export function arrival(search, referrer, ownHost) {
   if (sources.length === 1) {
     const raw = sources[0].trim().toLowerCase()
     const tag = raw === 'twitter' ? 'x' : Object.hasOwn(sites, raw) ? sites[raw] : raw
-    if (tags.has(tag) && !(tag === 'cc-guide' && ownHost === 'cc.bruniaux.com')) return 'utm:' + tag
+    if (tags.has(tag) && !(tag === 'cc-guide' && ownHost === 'cc.bruniaux.com')
+        && !(tag === 'cowork-guide' && ownHost === 'cowork.bruniaux.com')) return 'utm:' + tag
   }
   if (Object.hasOwn(sites, host)) return 'ref:' + sites[host]
 }
@@ -47,18 +48,18 @@ export function savedArrival(now = Date.now()) {
     if (!raw) return
     const item = JSON.parse(raw)
     if (Number.isSafeInteger(item?.at) && now >= item.at && now - item.at < lifetime &&
-        valid.has(item.token)) return { at: item.at, token: item.token }
+        valid.has(item.token)) return { at: item.at, token: item.token, ...(item.shareWithCowork === true && { shareWithCowork: true }) }
   } catch { /* Denied or corrupt storage cannot establish an arrival. */ }
   forgetArrival()
 }
 
 // Call only after permission. Internal links and subsequent visits never renew the clock.
-export function rememberArrival(token, now = Date.now(), started = now) {
+export function rememberArrival(token, now = Date.now(), started = now, shareWithCowork = false) {
   const prior = savedArrival(now)
   if (prior || !valid.has(token) || !Number.isSafeInteger(started) ||
       started > now || now - started >= lifetime) return prior
   try {
-    const item = { token, at: started }
+    const item = { token, at: started, ...(shareWithCowork && { shareWithCowork: true }) }
     window.sessionStorage.setItem(key, JSON.stringify(item))
     return item
   } catch { return }
