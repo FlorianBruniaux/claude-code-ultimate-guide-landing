@@ -29,7 +29,7 @@ test('downloads emails both full-guide editions before offering self-study and t
   assert.ok(next, 'readers can choose a next step after downloading')
   assert.ok(downloads.at(-1)!.compareDocumentPosition(next) & 4, 'the download forms remain before the optional next steps')
   assert.ok(next.querySelector('a[href="/learning/"]'), 'self-study opens the existing learning paths')
-  const training = [...next.querySelectorAll('a')].filter(link => link.getAttribute('href')?.startsWith('https://www.florian.bruniaux.com/'))
+  const training = [...next.querySelectorAll('.next-paths a')].filter(link => link.getAttribute('href')?.startsWith('https://www.florian.bruniaux.com/'))
   assert.equal(training.length, 2, 'one team training destination per language')
   assert.deepEqual(training.map(link => new URL(link.getAttribute('href')!).pathname), ['/services/training/', '/fr/prestations/formation/'])
   for (const link of training) {
@@ -38,5 +38,16 @@ test('downloads emails both full-guide editions before offering self-study and t
     assert.deepEqual(Object.fromEntries(url.searchParams), { utm_source: 'cc-guide', utm_medium: 'cta', utm_campaign: 'consulting', utm_content: 'downloads' })
   }
   assert.equal(next.querySelectorAll('.btn-primary').length, 0, 'optional paths do not compete with the download forms')
+  const more = next.querySelector('.more-resources')
+  assert.ok(more && next.querySelector('.next-paths')!.compareDocumentPosition(more) & 4, 'related resources follow self-study and training')
+  for (const [lang, cowork, library] of [
+    ['en', 'https://cowork.bruniaux.com/whitepapers/#wp-01', 'https://www.florian.bruniaux.com/library/'],
+    ['fr', 'https://cowork.bruniaux.com/fr/whitepapers/#wp-01', 'https://www.florian.bruniaux.com/fr/bibliotheque/'],
+  ]) {
+    const links = [...more.querySelectorAll(`[lang="${lang}"] a`)]
+    assert.deepEqual(links.map(a => a.getAttribute('href')), [cowork, library], 'localized direct links preserve attribution')
+    assert.match(links[0].textContent, /Cowork.*(email|e-mail)/i)
+    assert.match(links[1].textContent, lang === 'fr' ? /bibliothèque/i : /library/i)
+  }
   window.happyDOM.abort()
 })
