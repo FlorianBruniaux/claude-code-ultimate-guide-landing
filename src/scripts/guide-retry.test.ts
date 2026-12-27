@@ -31,7 +31,9 @@ for (const [page, lang, retry, seconds] of [
         <input type="radio" name="format-${wp ? 1 : lang}" value="epub" checked>
         <button class="submit-btn"></button><span class="retry-status" role="status"></span>
       </form>
-      <div class="form-success hidden"></div><div class="form-error hidden"></div>
+      <div class="form-success hidden"><span lang="en"></span><span lang="fr" hidden></span></div>
+      ${wp ? '<div data-next-step lang="en" hidden></div><div data-next-step lang="fr" hidden></div>' : ''}
+      <div class="form-error hidden"></div>
     </div>`
     const form = document.querySelector('form')!
     const submit = () => form.dispatchEvent(new window.Event('submit', { cancelable: true }))
@@ -57,6 +59,7 @@ for (const [page, lang, retry, seconds] of [
     assert.deepEqual(events, ['guide_request_attempt', 'guide_request_rate_limited'])
     assert.equal(form.classList.contains('hidden'), false)
     assert.equal(localStorage.getItem('cc-subscriber'), null)
+    assert.equal(document.querySelector('[data-next-step]:not([hidden])'), null)
     assert.equal(status.getAttribute('lang'), lang)
     assert.match(status.textContent ?? '', lang === 'fr' ? /Trop de demandes/ : /Too many requests/)
     assert.ok(status.textContent?.includes(`${seconds} s`))
@@ -79,5 +82,11 @@ for (const [page, lang, retry, seconds] of [
     ])
     assert.equal(requests[1], requests[0])
     assert.equal(localStorage.getItem('cc-subscriber'), '1')
+    if (wp) {
+      for (const selector of ['.form-success:not(.hidden) [lang]', '[data-next-step]']) {
+        const visible = document.querySelectorAll(selector + ':not([hidden])')
+        assert.deepEqual([...visible].map(item => item.getAttribute('lang')), [lang])
+      }
+    }
   })
 }

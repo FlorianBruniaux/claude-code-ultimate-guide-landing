@@ -6,6 +6,7 @@ import Layout from '../../layouts/Layout.astro'
 import PublicationEdition from '../../components/global/PublicationEdition.astro'
 import edition from '../../data/publication-edition.json'
 import ConsultingCta from '../../components/global/ConsultingCta.astro'
+import { portfolioOfferHref, type PortfolioOffer } from '../../data/portfolio-offers'
 import { WHITEPAPERS, TOTAL_PAGES, PDF_BASE_URL } from '../../data/whitepapers-data.ts'
 import { getSiteStats } from '../../utils/site-stats'
 import { getWhitepaperFormatOptions } from '../../utils/resource-catalog.ts'
@@ -16,6 +17,19 @@ const title = `Ebooks: ${whitepaperCount} Whitepapers | Claude Code`
 const description = `${whitepaperCount} whitepapers, ${TOTAL_PAGES}+ pages in French and English, PDF and EPUB: Claude Code fundamentals to multi-agent architecture, security and ROI. WP00 is open access.`
 const pageCountLabel = (wp: (typeof WHITEPAPERS)[number]) =>
   wp.pagesEn && wp.pagesEn !== wp.pages ? `${wp.pagesEn}p EN · ${wp.pages}p FR` : `~${wp.pages}p`
+
+const nextSteps: Record<string, { offer: PortfolioOffer, placement: string, anchor: string, en: string, fr: string }> = {
+  '01-effective-prompts': {
+    offer: 'training', placement: 'wp-effective-prompts', anchor: 'training-in-house',
+    en: 'Practise writing prompts in a team workshop',
+    fr: 'Travailler vos prompts en formation avec votre équipe',
+  },
+  '08-agent-teams': {
+    offer: 'tooling', placement: 'wp-agent-teams', anchor: 'integration-method',
+    en: 'See how to pilot coding agents in your repository',
+    fr: 'Voir comment tester des agents sur votre dépôt',
+  },
+}
 
 const jsonLd = [
   {
@@ -287,8 +301,19 @@ const profiles = [
                     </form>
                     <div class="form-success hidden" role="alert">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                      Check your inbox. Download link sent.
+                      <span lang="en">Check your inbox. Download link sent.</span>
+                      <span lang="fr" hidden>Lien envoyé. Consultez votre boîte de réception.</span>
                     </div>
+                    {nextSteps[wp.slugEn] && (['en', 'fr'] as const).map(locale => {
+                      const step = nextSteps[wp.slugEn]
+                      return (
+                        <div hidden data-next-step lang={locale}>
+                          <a class="btn btn-quiet" href={portfolioOfferHref(step.offer, step.placement, step.anchor, locale)}>
+                            {step[locale]}
+                          </a>
+                        </div>
+                      )
+                    })}
                     <div class="form-error hidden" role="alert">
                       Something went wrong. <a href="mailto:florian@bruniaux.com">Contact me</a> to get the ebook.
                     </div>
@@ -1022,6 +1047,9 @@ const profiles = [
         }
 
         form.classList.add('hidden')
+        form.parentElement?.querySelectorAll<HTMLElement>('.form-success [lang], [data-next-step]').forEach(item => {
+          item.hidden = item.lang !== lang
+        })
         successMsg?.classList.remove('hidden')
         // Mark as subscriber: unlocks recap cards automatically
         try { localStorage.setItem('cc-subscriber', '1') } catch {}
