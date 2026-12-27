@@ -190,15 +190,50 @@ class LinkChecks(unittest.TestCase):
             self.assertFalse(report['inventory_complete'])
             self.assertEqual(report['result'], 'failed')
 
+    def test_inventory_retry_is_bounded_and_respects_retry_after(self):
+        failed = {'classification': 'unverified', 'status': 503}
+        good = {'classification': 'http-ok', 'status': 200}
+        log = []
+        with patch.object(links, 'request', side_effect=[(failed, ''), (failed, ''), (good, 'page')]), \
+             patch.object(links.time, 'sleep') as sleep:
+            record, content = links.request_inventory('https://example.org/', log)
+        self.assertEqual((record['status'], content), (200, 'page'))
+        self.assertEqual([x['status'] for x in log[0]['attempts']], [503, 503, 200])
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [1, 3])
+        for response in ({'classification': 'broken', 'status': 404},
+                         {**failed, 'retry_after': '60'}):
+            with patch.object(links, 'request', return_value=(response, '')) as request, \
+                 patch.object(links.time, 'sleep') as sleep:
+                links.request_inventory('https://example.org/', [])
+                self.assertEqual(request.call_count, 1)
+                sleep.assert_not_called()
+
+    def test_unreadable_linked_internal_page_cannot_be_silently_skipped(self):
+        def fake_request(url, **kwargs):
+            if url.endswith('/sitemap-index.xml'):
+                return {'classification': 'http-ok', 'status': 200}, f'<urlset><url><loc>{links.SITE}/</loc></url></urlset>'
+            if url == links.SITE + '/':
+                return {'classification': 'http-ok', 'status': 200}, '<a href="/nested/">Nested</a>'
+            return {'classification': 'unverified', 'status': 503}, ''
+        retries = []
+        with patch.object(links, 'request', side_effect=fake_request), patch.object(links.time, 'sleep'):
+            with self.assertRaisesRegex(ValueError, 'Cannot inventory linked page'):
+                links.collect(inventory_retries=retries)
+        self.assertEqual(len(retries[0]['attempts']), 3)
+
     def test_real_http_cli_preserves_404_failures_and_incomplete_inventory_with_access_warnings(self):
         class Fixture(BaseHTTPRequestHandler):
             links = ['/restricted', '/gone']
             missing_dataset = False
+            sitemap_failures = 0
 
             def do_GET(self):
                 status, content = 200, ''
                 if self.path == '/sitemap-index.xml':
                     content = f'<urlset><url><loc>http://127.0.0.1:{self.server.server_port}/</loc></url></urlset>'
+                    if type(self).sitemap_failures:
+                        type(self).sitemap_failures -= 1
+                        status = 503
                 elif self.path == '/':
                     content = ''.join(f'<a href="http://localhost:{self.server.server_port}{path}">Link</a>'
                                       for path in self.links)
@@ -248,6 +283,18 @@ class LinkChecks(unittest.TestCase):
                 report = json.loads(path.with_suffix('.json').read_text())
                 self.assertEqual(third.returncode, 2, third.stderr)
                 self.assertFalse(report['inventory_complete'])
+                Fixture.missing_dataset = False
+                Fixture.sitemap_failures = 2
+                recovered = links.subprocess.run(command, capture_output=True, text=True, timeout=30)
+                report = json.loads(path.with_suffix('.json').read_text())
+                self.assertEqual(recovered.returncode, 0, recovered.stderr)
+                self.assertEqual([x['status'] for x in report['inventory_retries'][0]['attempts']], [503, 503, 200])
+                Fixture.sitemap_failures = 10
+                persistent = links.subprocess.run(command, capture_output=True, text=True, timeout=30)
+                report = json.loads(path.with_suffix('.json').read_text())
+                self.assertEqual(persistent.returncode, 2, persistent.stderr)
+                self.assertFalse(report['inventory_complete'])
+                self.assertEqual([x['status'] for x in report['inventory_retries'][0]['attempts']], [503, 503, 503])
         finally:
             server.shutdown()
             server.server_close()

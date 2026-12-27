@@ -37,6 +37,12 @@ lookups fall back to HTTP and stay unverified if that response is inconclusive.
 The workflow authenticates these API lookups with its built-in GitHub token.
 Tree-verified paths are never presented as HTTP 200 responses.
 
+Inventory requests retry transient transport errors and HTTP 408/425/500/502/503/504
+up to three attempts, with one- and three-second delays. A numeric `Retry-After`
+up to five seconds is honored. A longer or nonnumeric value is not retried early.
+Every retry is preserved in `inventory_retries`. A persistent failure or a missing
+input still fails the inventory. Ordinary 404/410 inputs are not retried.
+
 ## CI policy
 
 | Evidence | External target | Target on the checked site |

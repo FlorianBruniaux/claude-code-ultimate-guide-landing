@@ -261,7 +261,29 @@ def check_http(url):
     return record
 
 
-def collect(dist=None, site=SITE):
+def request_inventory(url, retry_log):
+    """Retry transient inventory failures, but never accept a missing input."""
+    attempts = []
+    for attempt in range(3):
+        record, content = request(url, body=True)
+        attempts.append(dict(record))
+        if record['classification'] == 'http-ok':
+            break
+        if record['status'] not in (0, 408, 425, 500, 502, 503, 504) or attempt == 2:
+            break
+        retry_after = record.get('retry_after', '')
+        # Do not retry sooner than a server asks, or wait indefinitely in CI.
+        if retry_after and (not retry_after.isdigit() or int(retry_after) > 5):
+            break
+        time.sleep(max((1, 3)[attempt], int(retry_after or 0)))
+    if len(attempts) > 1:
+        with _rate_lock:
+            retry_log.append({'url': url, 'attempts': attempts})
+    return record, content
+
+
+def collect(dist=None, site=SITE, inventory_retries=None):
+    inventory_retries = [] if inventory_retries is None else inventory_retries
     references = defaultdict(set)
     scripts = set()
     documents = 0
@@ -279,7 +301,7 @@ def collect(dist=None, site=SITE):
             if not path or not path.is_file():
                 raise ValueError(f'Missing inventory input: {url}')
             return path.read_text()
-        record, content = request(url, body=True)
+        record, content = request_inventory(url, inventory_retries)
         if record['classification'] != 'http-ok':
             raise ValueError(f'Cannot inventory {url}: HTTP {record["status"]}')
         return content
@@ -324,9 +346,10 @@ def collect(dist=None, site=SITE):
                 break
             seen_pages.update(extra)
             with ThreadPoolExecutor(max_workers=6) as pool:
-                for url, (record, content) in zip(extra, pool.map(lambda u: request(u, body=True), extra)):
+                for url, (record, content) in zip(extra, pool.map(
+                        lambda u: request_inventory(u, inventory_retries), extra)):
                     if record['classification'] != 'http-ok':
-                        continue  # Kept in the target inventory for the HTTP pass.
+                        raise ValueError(f'Cannot inventory linked page {url}: HTTP {record["status"]}')
                     parser = Page()
                     parser.feed(content)
                     documents += 1
@@ -416,11 +439,13 @@ def main(argv=None):
     parser.add_argument('--strict', action='store_true', help='Also fail on external access/protocol warnings')
     parser.add_argument('--report', type=Path, default=Path('link-check'))
     args = parser.parse_args(argv)
+    inventory_retries = []
     try:
-        refs, documents = collect(args.dist, args.site.rstrip('/'))
+        refs, documents = collect(args.dist, args.site.rstrip('/'), inventory_retries=inventory_retries)
     except (OSError, ValueError, ET.ParseError) as error:
         return write_report({'inventory_complete': False, 'documents': 0, 'targets': 0,
-                             'counts': {}, 'records': [], 'error': str(error)}, args.report, args.strict)
+                             'counts': {}, 'records': [], 'error': str(error),
+                             'inventory_retries': inventory_retries}, args.report, args.strict)
     roots = {LANDING: Path(__file__).resolve().parents[1], GUIDE: args.guide_root.resolve()}
     records, remote = [], []
     trees = {}
@@ -451,7 +476,7 @@ def main(argv=None):
     counts = dict(Counter(r['classification'] for r in records))
     report = {'checked_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
               'inventory_complete': True, 'documents': documents, 'targets': len(refs),
-              'counts': counts, 'records': records}
+              'counts': counts, 'records': records, 'inventory_retries': inventory_retries}
     return write_report(report, args.report, args.strict)
 
 
