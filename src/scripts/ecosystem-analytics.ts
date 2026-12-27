@@ -36,10 +36,12 @@ function send(window: EcosystemAnalyticsWindow, payload: EcosystemClickPayload) 
 export function initEcosystemAnalytics(
   root: ParentNode = document,
   window: EcosystemAnalyticsWindow = globalThis.window as unknown as EcosystemAnalyticsWindow,
+  allowed: () => boolean = () => true,
 ) {
   if (readyRoots.has(root)) return
   readyRoots.add(root)
   root.addEventListener('click', (event) => {
+    if (!allowed()) return
     const target = event.target as Element | null
     const anchor = target?.closest<HTMLAnchorElement>('a[data-ecosystem-project-id]')
     if (!anchor) return

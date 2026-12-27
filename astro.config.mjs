@@ -2,7 +2,6 @@ import { defineConfig } from 'astro/config'
 import starlight from '@astrojs/starlight'
 import sitemap from '@astrojs/sitemap'
 import tailwind from '@astrojs/tailwind'
-import partytown from '@astrojs/partytown'
 import { remarkGuideLinks } from './plugins/remark-guide-links.mjs'
 import { remarkHeadingIds } from './plugins/remark-heading-ids.mjs'
 import { rehypeTaskListLabels } from './plugins/rehype-task-list-labels.mjs'
@@ -295,11 +294,6 @@ export default defineConfig({
           return withLastmod({ ...item, priority: 0.85, changefreq: 'weekly' }, lastmod)
         }
         return withLastmod({ ...item, priority: 0.7, changefreq: 'monthly' }, lastmod)
-      },
-    }),
-    partytown({
-      config: {
-        forward: ['dataLayer.push', 'gtag'],
       },
     }),
   ],

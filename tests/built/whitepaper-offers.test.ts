@@ -12,7 +12,7 @@ test('only the two selected ebooks have localised follow-ups, hidden before acce
   document.body.innerHTML = html
   const events: unknown[][] = []
   Object.assign(window, { gtag: (...args: unknown[]) => events.push(args) })
-  initGuideOfferClicks(document as unknown as Document)
+  initGuideOfferClicks(document as unknown as Document, () => true)
   document.addEventListener('click', event => event.preventDefault())
   assert.equal(document.querySelectorAll('[data-next-step]').length, 4)
   for (const [id, placement, offer, anchor, en, fr] of [

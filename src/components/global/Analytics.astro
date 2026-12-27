@@ -1,42 +1,30 @@
 ---
 import restoreAnchor from '../../scripts/restore-anchor.js?raw'
-const gaId = 'G-WH1C8CM79E'
 ---
 
 <script is:inline set:html={restoreAnchor}></script>
 
-<!-- Keep a main-thread fallback when Partytown has not provided its gtag forwarder. -->
-<script is:inline>
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function () {
-    try {
-      window.dataLayer.push(arguments);
-    } catch {
-      // Analytics must not interrupt the action that triggered the event.
-    }
-  };
-</script>
-
-<!-- Google Analytics 4 via Partytown -->
-<script is:inline type="text/partytown" src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
-<script is:inline type="text/partytown" define:vars={{ gaId }}>
-  window.dataLayer = window.dataLayer || [];
-  // Build the Arguments entry in the worker; forwarding it as a nested object loses its length.
-  window.gtag = function () { dataLayer.push(arguments); };
-  window.gtag('js', new Date());
-  window.gtag('config', gaId);
-</script>
 <script>
+  import { initAudienceChoice } from '../../scripts/audience-choice.ts'
   import { initGuideOfferClicks } from '../../scripts/audience-events.ts'
   import { initGuideAttribution } from '../../scripts/guide-attribution'
   import { initEcosystemAnalytics } from '../../scripts/ecosystem-analytics.ts'
 
-  initGuideOfferClicks()
-  initEcosystemAnalytics()
   initGuideAttribution()
+  const allowed = initAudienceChoice()
+  initGuideOfferClicks(document, allowed)
+  initEcosystemAnalytics(document, window, allowed)
 </script>
 
 <style is:global>
+  .cc-audience { font: .875rem/1.45 var(--font-sans); color: var(--text-primary); background: var(--bg-primary); }
+  .cc-audience > button { display: block; margin-inline: auto; }
+  .cc-audience [hidden], .cc-audience > button[hidden] { display: none; }
+  .cc-audience-options { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: 1rem; background: var(--bg-primary); }
+  .cc-audience-options span { flex-basis: 100%; }
+  .cc-audience-options button { flex: 1; }
+  .cc-audience-options.cc-prompt { position: fixed; z-index: 44; inset: auto 1rem 1rem; max-width: 32rem; margin-inline: auto; border: 1px solid var(--border); border-radius: var(--radius-control); max-height: 65dvh; overflow-y: auto; }
+  body:has(.arrival-choice.arrival-prompt) .cc-audience-options.cc-prompt { display: none; }
   .arrival-choice { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .8rem 1rem; font-size: .875rem; line-height: 1.45; color: var(--text-primary); background: var(--bg-primary); }
   .arrival-choice.arrival-prompt { position: fixed; z-index: 45; inset: auto 1rem 1rem; margin-inline: auto; max-width: 32rem; border: 1px solid var(--border); border-radius: var(--radius-control); }
   .arrival-choice button { font: inherit; color: inherit; cursor: pointer; min-height: 44px; padding: .4rem .8rem; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--bg-secondary); }
