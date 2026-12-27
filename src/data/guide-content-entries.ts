@@ -4868,7 +4868,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-memory-systems-9-benchmarks-and-evaluation",
     "title": "9. Benchmarks and evaluation",
-    "keywords": "9 benchmarks and evaluation memory systems keep history distinct from compaction in the log is the agent, 04:57, ishaan sehgal treats compacted context as a lossy view of the raw record. where keep history distinct from compaction test memory migration academic evaluation frameworks measuring whether memory is used 2026 representative results may 2026 memory decay models",
+    "keywords": "9 benchmarks and evaluation memory systems keep history distinct from compaction in the log is the agent, 04:57, ishaan sehgal treats compacted context as a lossy view of the raw record. where keep history distinct from compaction test memory migration academic evaluation frameworks measuring whether memory is used 2026 historical retrieval results memory decay models",
     "category": "Core Guides",
     "url": "/guide/memory-systems/#9-benchmarks-and-evaluation",
     "source": "guide"
@@ -7980,7 +7980,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-workflows-agentic-software-factories-6-the-half-of-the-factory-that-runs-after-the-merg",
     "title": "6. The half of the factory that runs after the merge",
-    "keywords": "6 the half of the factory that runs after the merge agentic software factories orientation map every level in section 1 stops at the same place: a merged pull request. that is not an accident of this page, it is where the native toolchain and ev 6 1 four post merge stages and who holds each gate 6 2 three things worth taking and what each costs 6 3 the loop nobody closes 6 4 what this changes about the levels in section 1",
+    "keywords": "6 the half of the factory that runs after the merge agentic software factories orientation map every level in section 1 stops at the same place: a merged pull request. that is not an accident of this page, it is where the native toolchain and ev 6 1 four post merge stages and who holds each gate a second operator case roblox 6 2 three things worth taking and what each costs 6 3 the loop nobody closes 6 4 what this changes about the levels in section 1",
     "category": "Workflows",
     "url": "/guide/workflows/agentic-software-factories/#6-the-half-of-the-factory-that-runs-after-the-merge",
     "source": "guide"
@@ -8612,7 +8612,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-workflows-dynamic-workflows-9-cost-and-performance-notes",
     "title": "9. Cost and performance notes",
-    "keywords": "9 cost and performance notes dynamic workflows the orchestrator script itself costs zero tokens. all token cost comes from calls. this has a useful implication: you can make the orchestrator as com monitoring and debugging",
+    "keywords": "9 cost and performance notes dynamic workflows the orchestrator script itself costs zero tokens. all token cost comes from calls. this has a useful implication: you can make the orchestrator as com prompt caching in a fan out monitoring and debugging",
     "category": "Workflows",
     "url": "/guide/workflows/dynamic-workflows/#9-cost-and-performance-notes",
     "source": "guide"
@@ -9116,7 +9116,7 @@ export const GUIDE_CONTENT_ENTRIES: GuideContentEntry[] = [
   {
     "id": "gc-workflows-multi-provider-code-review-scaling-to-large-prs-batching",
     "title": "Scaling to large PRs: Batching",
-    "keywords": "scaling to large prs batching multi provider code review non redundant automated pr review a single review pass over a 150-file pr either times out or spreads the model's attention so thin that findings get shallow. the batched workflow temp",
+    "keywords": "scaling to large prs batching multi provider code review non redundant automated pr review a single review pass over a 150-file pr either times out or spreads the model's attention so thin that findings get shallow. the batched workflow temp shared prefixes for parallel reviewers",
     "category": "Workflows",
     "url": "/guide/workflows/multi-provider-code-review/#scaling-to-large-prs-batching",
     "source": "guide"

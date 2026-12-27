@@ -468,6 +468,14 @@ export const GUIDE_ENTRIES: GuideSearchEntry[] = [
     "source": "guide"
   },
   {
+    "id": "guide-multi-provider-code-review-shared-prefix",
+    "title": "Multi Provider Code Review Shared Prefix",
+    "keywords": "multi provider code review shared prefix guide workflows multi provider code review md#shared prefixes for parallel reviewers",
+    "category": "Guide > Workflows",
+    "url": "/guide/workflows/multi-provider-code-review/#shared-prefixes-for-parallel-reviewers",
+    "source": "guide"
+  },
+  {
     "id": "guide-multi-provider-code-review-greptile-templates",
     "title": "Multi Provider Code Review Greptile Templates",
     "keywords": "multi provider code review greptile templates examples github actions greptile",
@@ -1321,6 +1329,14 @@ export const GUIDE_ENTRIES: GuideSearchEntry[] = [
     "keywords": "context cache aware state guide ultimate guide md#cache aware working state",
     "category": "Guide",
     "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md#cache-aware-working-state",
+    "source": "guide"
+  },
+  {
+    "id": "guide-session-fork-prompt-cache",
+    "title": "Session Fork Prompt Cache",
+    "keywords": "session fork prompt cache guide ultimate guide md#session forking",
+    "category": "Guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md#session-forking",
     "source": "guide"
   },
   {
@@ -8145,6 +8161,14 @@ export const GUIDE_ENTRIES: GuideSearchEntry[] = [
     "keywords": "dynamic workflows cost guide workflows dynamic workflows md#9 cost and performance notes",
     "category": "Guide > Workflows",
     "url": "/guide/workflows/dynamic-workflows/#9-cost-and-performance-notes",
+    "source": "guide"
+  },
+  {
+    "id": "guide-dynamic-workflows-prompt-caching",
+    "title": "Dynamic Workflows Prompt Caching",
+    "keywords": "dynamic workflows prompt caching guide workflows dynamic workflows md#prompt caching fan out",
+    "category": "Guide > Workflows",
+    "url": "/guide/workflows/dynamic-workflows/#prompt-caching-in-a-fan-out",
     "source": "guide"
   },
   {

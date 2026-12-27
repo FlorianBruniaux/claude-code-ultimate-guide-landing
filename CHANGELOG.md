@@ -4,6 +4,11 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ## [Unreleased]
 
+### Review cache and memory guidance
+
+- Synchronize guide search entries for shared review prefixes, session-fork cache boundaries and dynamic workflow caching. Rebuild the reader from the reviewed English/French guidance and AgentMemory source update.
+- Align the publication edition metadata with the existing artifact manifest.
+
 ### External links
 
 - Rebuild the local inference guide page with its corrected source: the original Vals Terminal-Bench 4.0 leaderboard replaces the unavailable AIEvals mirror. Refused and throttled destinations remain unverified in the global link report.
