@@ -1,0 +1,23 @@
+CHANGELOG.md
+  s_e452f80fff7057::t_fe64eba2b44059 7-11
+public/llms.txt
+  s_e452f80fff7057::t_060dbc883fffb3 7-10,13,54-73,77,84
+src/data/llms-index.test.ts
+  s_e452f80fff7057::t_78fe73b8d077b9 1-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c9bcca0b9b4066af103cf5a4297a5349716d3b20",
+  "prompts": {},
+  "sessions": {
+    "s_e452f80fff7057": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9ee3f611-9401-4432-82dc-ff68a01a5f00",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}

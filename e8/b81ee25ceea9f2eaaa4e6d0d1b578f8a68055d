@@ -1,0 +1,23 @@
+CHANGELOG.md
+  s_e452f80fff7057::t_6ca7053ff5e55f 11
+src/data/claude-2026.ts
+  s_e452f80fff7057::t_e8c9bf26286970 80-84,128-140,161-177,195-242,247,250
+src/pages/claude-2026/index.astro
+  s_e452f80fff7057::t_56c59a9284b182 5-6,8-11,56,59,74-81,243-255,258,271-287,301,313-366,369,439-440,528-555,564,572
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e8b81ee25ceea9f2eaaa4e6d0d1b578f8a68055d",
+  "prompts": {},
+  "sessions": {
+    "s_e452f80fff7057": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9ee3f611-9401-4432-82dc-ff68a01a5f00",
+        "model": "unknown"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+CHANGELOG.md
+  s_2e5b0a77711965::t_5184ca28e957c5 9-10
+scripts/check-diagrams-hover.mjs
+  s_2e5b0a77711965::t_12cd46b34cf3f1 45-52,54-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "83f4064a1c920f926e524b435ab820291d8f7a66",
+  "prompts": {},
+  "sessions": {
+    "s_2e5b0a77711965": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "47c2de02-b08c-4cc2-b6e4-f2807bc478f3",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}

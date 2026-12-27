@@ -1,0 +1,49 @@
+src/components/global/Analytics.astro
+  s_81327ab6371d09::t_7c49d3137dfa84 28,33,35-42
+src/pages/cheatsheets/[slug].astro
+  s_81327ab6371d09::t_e67898d13ce63e 317
+src/pages/cheatsheets/index.astro
+  s_81327ab6371d09::t_7992295d8bfed7 427-428,447
+src/pages/downloads/index.astro
+  s_81327ab6371d09::t_719833fd7d6695 217-218,274
+src/pages/whitepapers/index.astro
+  s_81327ab6371d09::t_1e33045199bc88 936-937,1001
+src/scripts/first-touch.mjs
+  s_81327ab6371d09::t_0ae3d8ac0f9053 1-64
+src/scripts/first-touch.test.ts
+  s_d6d2f170862344::t_470f7d236cd292 1-49
+src/scripts/guide-attribution.ts
+  s_d58e438f223e0b::t_153fa3a0580906 1-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "edb148977709580381ebddb0883aef574410fcb6",
+  "prompts": {},
+  "sessions": {
+    "s_81327ab6371d09": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a7f3-52de-75e2-92b2-3d8c3bc25c0a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_d58e438f223e0b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a282c1-8ffb-7fa3-9b62-8c73bdf9945f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_d6d2f170862344": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a237dd-c6c2-71c1-9e50-4ccec91da041",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}

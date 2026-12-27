@@ -1,0 +1,23 @@
+CHANGELOG.md
+  s_521a7d6287e26e::t_6f20c38b843f39 9-11
+src/data/guide-content-entries.ts
+  s_521a7d6287e26e::t_3442e5c234c1ce 3,215,223,231,239,247,255,263,271,279,287,295,303,311,727,1255,1423,1975,1983,1991,1999,2007,2015,2023,2031,2039,2047,2055,2063,2071,2191,2207,2231,2295,2303,2311,2319,2327,2335,2343,2351,2359,2367,2375,4279,4503,4863,4919,5543,5671,7167,7927,10632-10633,10680-10681,10696-10697
+src/data/guide-search-entries.ts
+  s_521a7d6287e26e::t_19e691d3b85013 2798-2805
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b747c11a70c1c66b496287edf1054516184311ce",
+  "prompts": {},
+  "sessions": {
+    "s_521a7d6287e26e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2502f-851b-7272-bda1-4a5c61fdcbe7",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}

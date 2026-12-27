@@ -1,0 +1,37 @@
+.github/workflows/archive-github-traffic.yml
+  s_88c456cd690340::t_969e37262a6757 5-8,20-23
+.github/workflows/deploy.yml
+  s_88c456cd690340::t_a3442329817aa4 23-40
+.github/workflows/link-check.yml
+  s_88c456cd690340::t_db67d004d4db36 4,14
+docs/github-traffic.md
+  s_e2e0a33fc15b09::t_084a227fa89ac2 3-4
+src/pages/quiz/index.astro
+  s_88c456cd690340::t_e5e25edc8d1072 9-10,921,924
+tests/built/guide-editorial-journeys.test.ts
+  s_e2e0a33fc15b09::t_773f998ead5cb7 14-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "68c62602ab934661e8b7e697018abe0bedec889b",
+  "prompts": {},
+  "sessions": {
+    "s_88c456cd690340": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c039-0bcc-7fd1-b112-3a3fb7d379f1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_e2e0a33fc15b09": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27394-6899-7cf1-a896-612348129858",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}

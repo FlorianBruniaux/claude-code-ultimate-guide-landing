@@ -1,0 +1,47 @@
+scripts/sync-security-catalog.mjs
+  s_50346d5659eae0::t_b2f42986176dcf 36
+src/data/agentsec-security-feed.test.ts
+  s_50346d5659eae0::t_a8e360d0bd5884 3,14-15,23,80-81
+src/data/agentsec-security-feed.v1.json
+  s_2cea0b7e0064f4::t_a3a6a9c70e612e 15-17,19-20,141-142,146-1777,6071-6080,6111-6120,6131-6180,6221-6230,6730-6739,6880-6889,6930-6939,7700-8209,8329
+src/data/guide-content-entries.ts
+  s_0510cbd5d71df9::t_7c498eea3e226e 3023,5596-5603
+src/data/guide-search-entries.ts
+  s_0510cbd5d71df9::t_51ac58db12b20f 6998-7005
+src/data/security-data.ts
+  s_2cea0b7e0064f4::t_54f93a0a6290e9 55,128-130,153,316,325-360,500-551,572-574,668-729,1085-1093,1095,1104,1134,1138,1147,1176
+src/data/security-page.ts
+  s_50346d5659eae0::t_04af62aea1036d 165
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5923235e9804429397f6aa0c315f9634fca5aed8",
+  "prompts": {},
+  "sessions": {
+    "s_0510cbd5d71df9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23169-f834-76e1-a225-7c8840a866dd",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_2cea0b7e0064f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ae4b11b-a24a-474d-860c-aeefdb1ac50a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_50346d5659eae0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22ba5-d1f9-7a31-b97a-bed678369df0",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}

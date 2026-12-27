@@ -1,0 +1,35 @@
+src/data/guide-content-entries.ts
+  s_6d5187a55ad1ac::t_63f46c2e9902b0 6335,8076-8091
+src/data/guide-search-entries.ts
+  s_6d5187a55ad1ac::t_5f362995695c2f 7878-7893
+src/data/llm-prices.test.ts
+  s_2cea0b7e0064f4::t_2215337d0de5f7 14,20
+src/data/llm-prices.ts
+  s_2cea0b7e0064f4::t_e893a223b953e4 59,65
+src/pages/context-engineering/index.astro
+  s_2cea0b7e0064f4::t_29f4de5ed4017e 370
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0484e822ebdddcdf3deed764274cbdc6da8bee44",
+  "prompts": {},
+  "sessions": {
+    "s_2cea0b7e0064f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ae4b11b-a24a-474d-860c-aeefdb1ac50a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_6d5187a55ad1ac": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2313a-34cb-7b43-a309-7754dc78c87a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+src/data/guide-content-entries.ts
+  s_117509de0072a7::t_3fd48512678e65 8031,8055,8063
+src/data/guide-search-entries.ts
+  s_117509de0072a7::t_684ab71219d9db 7878-7885
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b360806017d7cd3ea36eb0932e9c0148464f4c97",
+  "prompts": {},
+  "sessions": {
+    "s_117509de0072a7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a230ba-9014-7b02-8e92-82def8ee8857",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}

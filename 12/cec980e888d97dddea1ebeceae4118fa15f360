@@ -1,0 +1,45 @@
+src/content/cheatsheets/m14-plan-validate-execute.md
+  s_6f66c1d16ddfef::t_ea3b0dab4f3795 3,20,25,33,43,45
+src/content/cheatsheets/t13-context7-sequential.md
+  s_6f66c1d16ddfef::t_82f7f1063e7a38 30
+src/content/cheatsheets/t18-modeles-thinking-modes.md
+  s_6f66c1d16ddfef::t_43873800ca46c5 28
+src/content/questions/06-commands/021-you-run-how-does-claude-code-execute-this.md
+  s_8dda876fe0b73b::t_aa95ca9007d4af 11,24
+src/data/glossary-data.ts
+  s_2cea0b7e0064f4::t_4accf614596c75 136,138
+src/pages/cheatsheet/index.astro
+  s_2cea0b7e0064f4::t_05acc009097400 235-236
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "12cec980e888d97dddea1ebeceae4118fa15f360",
+  "prompts": {},
+  "sessions": {
+    "s_2cea0b7e0064f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ae4b11b-a24a-474d-860c-aeefdb1ac50a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_6f66c1d16ddfef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "315f6d89-9d12-43dd-827b-c042c84a7ae8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_8dda876fe0b73b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23109-f180-7623-8681-0f5c557578f2",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}

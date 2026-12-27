@@ -1,0 +1,35 @@
+CHANGELOG.md
+  s_521a7d6287e26e::t_c1e60545bb6fbd 7-14
+scripts/check-diagram-links.mjs
+  s_521a7d6287e26e::t_c66a058cfb46eb 5,55
+src/data/examples-data.ts
+  s_521a7d6287e26e::t_080232b061cee8 3-4,316
+src/data/guide-content-entries.ts
+  s_521a7d6287e26e::t_d38a00548fea85 3,151,175,727,4383,4743,5551,6719,6911,7812-7819,8124-8163,8261-8263,8265,8295,10287,10843-10846
+src/data/guide-navigation.mjs
+  s_521a7d6287e26e::t_227c58786ea46b 190
+src/data/guide-search-entries.ts
+  s_521a7d6287e26e::t_fba67a5d78be81 22-85
+src/data/rss-entries.ts
+  s_521a7d6287e26e::t_f0cb463e68e35f 32-38
+src/scripts/search-model.test.ts
+  s_521a7d6287e26e::t_f569ef7763265f 164-171
+src/scripts/search-model.ts
+  s_521a7d6287e26e::t_2fe67f48644555 58,61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "be94fba52bc5d7bc83870b865236b0b0f360897a",
+  "prompts": {},
+  "sessions": {
+    "s_521a7d6287e26e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2502f-851b-7272-bda1-4a5c61fdcbe7",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
