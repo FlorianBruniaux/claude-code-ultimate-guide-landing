@@ -4,6 +4,11 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ## [Unreleased]
 
+### Reviewed full-guide downloads
+
+- Replace the English and French full-guide EPUB downloads with the verified builds and display their actual publication date.
+
+
 ### Review cache and memory guidance
 
 - Synchronize guide search entries for shared review prefixes, session-fork cache boundaries and dynamic workflow caching. Rebuild the reader from the reviewed English/French guidance and AgentMemory source update.
