@@ -1,0 +1,27 @@
+src/scripts/arrival-transfer.mjs
+  s_81327ab6371d09::t_5e17132ca820b4 5-7,15,22-23,33,47,51
+src/scripts/arrival-transfer.test.ts
+  s_81327ab6371d09::t_afb5fd2221fbd6 9,26-27,34-37
+src/scripts/first-touch.mjs
+  s_81327ab6371d09::t_5eb6774730ad5d 1,35-36,51,57,62
+src/scripts/first-touch.test.ts
+  s_81327ab6371d09::t_5c2c37bb50c618 12-13,39-40
+src/scripts/guide-attribution.ts
+  s_81327ab6371d09::t_73232a593ee07e 1,18-20,59-60,68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ddb90f939bf10c75dd6f56e1a808f1ee5977de7b",
+  "prompts": {},
+  "sessions": {
+    "s_81327ab6371d09": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a7f3-52de-75e2-92b2-3d8c3bc25c0a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
