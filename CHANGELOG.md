@@ -16,9 +16,11 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ### External links
 
+- Recognize the documented SiteGround browser challenge. Retry transient target failures, keeping external connections that time out on all three GET attempts as explicit transport warnings. DNS/TLS errors, HTTP errors and internal failures remain blocking. Preserve diagnostics for unexplained 202 responses.
+
 - Retry transient inventory failures up to three times, preserving their attempts. A missing input, persistent failure or long `Retry-After` still fails the crawl.
 
-- Report external authentication, access denials, rate limits and identified crawler challenges as access warnings. Keep their HTTP evidence and referring pages, without counting them as verified links. After an HTTP/2 protocol error, try HTTP/1.1 once and report an unsuccessful exchange separately as an external protocol warning. Missing targets, DNS errors, ordinary timeouts, unexplained HTTP failures and incomplete inventories still fail CI. Add a strict mode and regression coverage for the failure boundaries.
+- Report external authentication, access denials, rate limits and identified crawler challenges as access warnings. Keep their HTTP evidence and referring pages, without counting them as verified links. After an HTTP/2 protocol error, try HTTP/1.1 once and report an unsuccessful exchange separately as an external transport warning. Missing targets, DNS errors, unexplained HTTP failures and incomplete inventories still fail CI. Add a strict mode and regression coverage for the failure boundaries.
 
 - Rebuild the local inference guide page with its corrected source: the original Vals Terminal-Bench 4.0 leaderboard replaces the unavailable AIEvals mirror. Refused and throttled destinations remain unverified in the global link report.
 - Regenerate both guide search indexes from the published guide sources, including the Clay Map entry and current chapter keywords.

@@ -46,7 +46,7 @@ jobs:
           report = json.load(open('link-check.json'))
           warnings = sum(report['counts'].get(label, 0) for label in ('access-limited', 'transport-limited'))
           if warnings:
-              print(f'::warning::{warnings} external destinations have access or protocol restrictions. See the report; they are not verified links.')
+              print(f'::warning::{warnings} external destinations have access or transport warnings. See the report; they are not verified links.')
           PY
 
       - name: Preserve the full result, including access warnings

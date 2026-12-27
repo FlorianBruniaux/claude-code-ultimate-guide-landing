@@ -52,7 +52,8 @@ input still fails the inventory. Ordinary 404/410 inputs are not retried.
 | Explicit AWS WAF or Cloudflare challenge header/markup, including a 200/202 challenge | Access warning | Fail |
 | FDA redirect to its exact crawler-protection page | Access warning | Fail |
 | HTTP/2 protocol failure followed by a failed HTTP/1.1 retry with no HTTP response | Protocol warning | Fail |
-| DNS error, ordinary timeout, unexplained 202/5xx or other HTTP failure | Fail | Fail |
+| Three GET connection timeouts with no HTTP response | Transport warning, still unverified | Fail |
+| DNS/TLS error, unexplained 202/5xx or other HTTP failure | Fail | Fail |
 | Missing sitemap, HTML, script or interactive dataset | Fail inventory | Fail inventory |
 
 Access and protocol warnings are **not verified links**. The report retains the
@@ -66,6 +67,17 @@ Generic CDN branding, JavaScript text or a challenge marker on an ordinary
 The protocol warning is limited to curl's HTTP/2 errors 16/92 followed by an
 HTTP/1.1 timeout, empty reply, reset or protocol failure, with no HTTP response.
 A DNS failure or an actual HTTP error after the retry remains blocking.
+
+Target GET requests retry transient connection failures and HTTP 408/425/500/502/503/504
+up to three attempts, respecting short `Retry-After` values. Three external GET
+timeouts without any HTTP response remain an explicit transport warning, not a
+verified destination. A subsequent 404/410 wins over earlier timeouts. DNS and TLS
+errors remain blocking. No specific URL is exempted.
+
+SiteGround challenges are identified by their dedicated `/.well-known/sgcaptcha/`
+or `/.well-known/captcha/` route or exact browser title, as described in [SiteGround's documentation](https://www.siteground.com/kb/seeing-captcha-website).
+An ordinary 202 without an identified challenge remains blocking. Its title,
+server, content type and script paths, without query strings, are retained for diagnosis.
 
 Reports contain the complete target inventory and referring pages in JSON and a
 Markdown findings list. GitHub Actions publishes the report in the job summary,

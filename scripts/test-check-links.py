@@ -112,6 +112,37 @@ class LinkChecks(unittest.TestCase):
                       'classification': links.classify(status)}
             self.assertEqual(links.apply_access_policy(record)['classification'], 'broken')
 
+    def test_siteground_challenge_is_identified_without_accepting_arbitrary_202s(self):
+        url = 'https://example.org/article/'
+        for content in ('<title>Robot Challenge Screen</title>',
+                        '<script src="/.well-known/sgcaptcha/challenge.js"></script>',
+                        '<a href="/.well-known/captcha/">Verify</a>'):
+            self.assertEqual(links.restriction_reason(url, 202, url, {}, content), 'SiteGround browser challenge')
+            self.assertIsNone(links.restriction_reason(url, 404, url, {}, content))
+        self.assertIsNone(links.restriction_reason(url, 202, url, {}, 'JavaScript and cookies are useful.'))
+
+    def test_target_retries_recover_or_preserve_real_errors_before_classifying_timeouts(self):
+        url = 'https://example.org/page'
+        timed_out = {'url': url, 'classification': 'unverified', 'status': 0,
+                     'curl_exit_code': 28, 'method': 'GET'}
+        head = {**timed_out, 'method': 'HEAD'}
+        good = {'url': url, 'classification': 'http-ok', 'status': 200, 'method': 'GET'}
+        missing = {**good, 'classification': 'broken', 'status': 404}
+        dns = {**timed_out, 'curl_exit_code': 6}
+        cases = [([head, timed_out, good], 'http-ok'),
+                 ([head, timed_out, timed_out, timed_out], 'transport-limited'),
+                 ([head, timed_out, missing], 'broken'),
+                 ([head, dns], 'unverified')]
+        for responses, expected in cases:
+            with self.subTest(expected=expected), patch.object(links.time, 'sleep'), \
+                 patch.object(links, 'request', side_effect=[(dict(r), '') for r in responses]):
+                record = links.apply_access_policy(links.check_http(url))
+                self.assertEqual(record['classification'], expected)
+                if expected == 'transport-limited':
+                    internal = links.apply_access_policy({**record, 'url': links.SITE + '/page/',
+                                                          'classification': 'unverified'})
+                    self.assertEqual(internal['classification'], 'unverified')
+
     def test_successful_status_with_challenge_header_is_not_a_verified_page(self):
         def fake_curl(args, **kwargs):
             Path(args[args.index('--dump-header') + 1]).write_text(

@@ -4,7 +4,7 @@
 Offline: --dist dist --guide-root ../claude-code-ultimate-guide
 Online:  --site https://cc.bruniaux.com --external
 Exit 1: broken targets. Exit 2: incomplete inventory or unexplained HTTP failures.
-External access/protocol restrictions are warnings, never verified links. --strict fails on them.
+External access/transport warnings are never verified links. --strict fails on them.
 """
 import argparse
 from collections import Counter, defaultdict
@@ -166,6 +166,11 @@ def restriction_reason(url, status, effective_url, headers, content=''):
     # Specific challenge markup, not generic words such as "JavaScript" or "bot".
     if '/cdn-cgi/challenge-platform/' in content or '_cf_chl_opt' in content:
         return 'Cloudflare challenge markup'
+    # SiteGround documents these dedicated challenge routes and browser title.
+    if (any(path in content or path in urlsplit(effective_url).path
+            for path in ('/.well-known/sgcaptcha/', '/.well-known/captcha/'))
+            or re.search(r'<title>\s*Robot Challenge Screen\s*</title>', content, re.I)):
+        return 'SiteGround browser challenge'
     return {401: 'HTTP authentication required', 403: 'HTTP access denied',
             429: 'HTTP rate limited', 999: 'HTTP nonstandard access denial'}.get(status)
 
@@ -185,6 +190,14 @@ def apply_access_policy(record, site=SITE):
           and any(attempt.get('curl_exit_code') in (16, 92) for attempt in record.get('attempts', []))):
         record['classification'] = 'transport-limited'
         record['transport_restriction'] = 'HTTP/2 protocol failure; HTTP/1.1 retry also failed'
+    elif (external and record['classification'] == 'unverified' and record.get('status') == 0
+          and len([attempt for attempt in record.get('attempts', [])
+                   if attempt.get('method') == 'GET' and attempt.get('status') == 0
+                   and attempt.get('curl_exit_code') == 28]) == 3
+          and all(attempt.get('status') == 0 and attempt.get('curl_exit_code') == 28
+                  for attempt in record.get('attempts', []) if attempt.get('method') == 'GET')):
+        record['classification'] = 'transport-limited'
+        record['transport_restriction'] = 'External connection timed out on three GET attempts'
     return record
 
 
@@ -243,6 +256,13 @@ def request(url, body=False, method='GET', http1=False):
             'effective_url': effective_url, 'error': result.stderr[-300:],
             **({'access_restriction': reason} if reason else {}),
             **({'retry_after': headers['retry-after']} if 'retry-after' in headers else {}),
+            **({'response_diagnostic': {
+                'content_type': headers.get('content-type', ''), 'server': headers.get('server', ''),
+                'title': (re.search(r'<title[^>]*>(.*?)</title>', sample, re.I | re.S).group(1).strip()[:160]
+                          if re.search(r'<title[^>]*>(.*?)</title>', sample, re.I | re.S) else ''),
+                'script_paths': [urlsplit(src).path for src in re.findall(
+                    r'<script[^>]*src=["\']([^"\']+)', sample, re.I)[:5]],
+            }} if status == 202 and not reason else {}),
             **({'http_fallback': 'HTTP/1.1'} if http1 else {})}, content
 
 
@@ -253,6 +273,17 @@ def check_http(url):
     if record['classification'] != 'http-ok' and record['status'] != 429:
         record, _ = request(url)  # Never classify a HEAD-only failure as a dead link.
         attempts.append(dict(record))
+        for delay in (1, 3):
+            transient = (record['status'] == 0 and record.get('curl_exit_code') in (7, 28, 52, 56)
+                         or record['status'] in (408, 425, 500, 502, 503, 504))
+            if not transient or record.get('access_restriction'):
+                break
+            retry_after = record.get('retry_after', '')
+            if retry_after and (not retry_after.isdigit() or int(retry_after) > 5):
+                break
+            time.sleep(max(delay, int(retry_after or 0)))
+            record, _ = request(url)
+            attempts.append(dict(record))
     if record.get('curl_exit_code') in (16, 92):
         record, _ = request(url, http1=True)
         attempts.append(dict(record))
@@ -410,13 +441,13 @@ def write_report(report, path, strict=False):
              f'{report["documents"]} HTML documents; {report["targets"]} distinct targets.', '',
              f'Result: **{report["result"]}**. Inventory complete: {report["inventory_complete"]}.', '',
              str(report['counts']), '',
-             'External access and protocol restrictions are warnings, not verified links. '
+             'External access and transport warnings are not verified links. '
              'Broken targets, unexplained failures and incomplete inventories fail the check.', '']
     if report.get('error'):
         lines += ['## Inventory error', '', report['error'], '']
     for label, title in [('broken', 'Broken'), ('unverified', 'Unexplained failures'),
                          ('access-limited', 'External access warnings'),
-                         ('transport-limited', 'External protocol warnings')]:
+                         ('transport-limited', 'External transport warnings')]:
         lines += ['## ' + title, '']
         for record in report['records']:
             if record['classification'] == label:
@@ -436,7 +467,7 @@ def main(argv=None):
     parser.add_argument('--site', default=SITE)
     parser.add_argument('--guide-root', type=Path, default=Path('../claude-code-ultimate-guide'))
     parser.add_argument('--external', action='store_true')
-    parser.add_argument('--strict', action='store_true', help='Also fail on external access/protocol warnings')
+    parser.add_argument('--strict', action='store_true', help='Also fail on external access/transport warnings')
     parser.add_argument('--report', type=Path, default=Path('link-check'))
     args = parser.parse_args(argv)
     inventory_retries = []
