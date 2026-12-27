@@ -2796,6 +2796,14 @@ export const GUIDE_ENTRIES: GuideSearchEntry[] = [
     "source": "guide"
   },
   {
+    "id": "guide-clay-map",
+    "title": "Clay Map",
+    "keywords": "clay map guide core methodologies md#clay map",
+    "category": "Guide",
+    "url": "/guide/methodologies/#clay-map",
+    "source": "guide"
+  },
+  {
     "id": "guide-lean-skill-pack-comparison",
     "title": "Lean Skill Pack Comparison",
     "keywords": "lean skill pack comparison guide core methodologies md#skill packs useful controls not lean result",

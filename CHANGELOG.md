@@ -6,6 +6,9 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ### External links
 
+- Rebuild the local inference guide page with its corrected source: the original Vals Terminal-Bench 4.0 leaderboard replaces the unavailable AIEvals mirror. Refused and throttled destinations remain unverified in the global link report.
+- Regenerate both guide search indexes from the published guide sources, including the Clay Map entry and current chapter keywords.
+
 - Corrected the FAQ and its structured answer to distinguish security findings from maintainability evidence. Removed an unsupported error multiplier from the review advice.
 
 - Linked the hardening catalog to the Semgrep MCP documentation. The checker requests HTML for reader links and leaves rate limits unverified without retrying immediately. Unverified targets still fail the check.
