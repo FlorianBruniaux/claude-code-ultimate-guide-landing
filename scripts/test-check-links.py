@@ -1,7 +1,10 @@
 import importlib.util
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+import sys
 import tempfile
+import threading
 import unittest
 from unittest.mock import patch
 
@@ -70,8 +73,185 @@ class LinkChecks(unittest.TestCase):
 
     def test_bot_block_redirect_is_not_reported_as_broken(self):
         blocked = 'https://www.fda.gov/apology_objects/abuse-detection-apology.html'
-        self.assertEqual(links.classify(404, effective_url=blocked), 'unverified')
+        source = 'https://www.fda.gov/guidance'
+        self.assertEqual(links.classify(404, effective_url=blocked, url=source), 'unverified')
+        self.assertEqual(links.classify(410, effective_url=blocked, url=source), 'broken')
+        self.assertIsNone(links.restriction_reason(source, 410, blocked, {}))
+        self.assertEqual(links.classify(404, effective_url=blocked, url='https://example.org/missing'), 'broken')
+        self.assertEqual(links.classify(404, effective_url='https://example.org' + links.FDA_BLOCK_PATH,
+                                       url=source), 'broken')
         self.assertEqual(links.classify(404, effective_url='https://www.fda.gov/missing'), 'broken')
+
+    def test_external_access_warnings_are_not_valid_links_and_internal_failures_stay_blocking(self):
+        for status in (401, 403, 429, 999):
+            for url, expected in [('https://example.org/page', 'access-limited'),
+                                  (links.SITE + '/page/', 'unverified'),
+                                  ('https://CC.BRUNIAUX.COM:443/page/', 'unverified'),
+                                  ('https://cc.bruniaux.com.:8443/page/', 'unverified')]:
+                record = {'url': url, 'status': status, 'classification': links.classify(status),
+                          'access_restriction': links.restriction_reason(url, status, url, {})}
+                self.assertEqual(links.apply_access_policy(record)['classification'], expected)
+
+    def test_challenge_headers_are_checked_on_the_final_response_only(self):
+        headers = links.final_headers('HTTP/1.1 302 Found\r\nx-amzn-waf-action: challenge\r\n\r\n'
+                                     'HTTP/2 200\r\nContent-Type: text/html\r\n\r\n')
+        self.assertIsNone(links.restriction_reason('https://example.org', 200, 'https://example.org', headers))
+        for status in (200, 202, 503):
+            reason = links.restriction_reason('https://example.org', status, 'https://example.org',
+                                              {'x-amzn-waf-action': 'challenge'})
+            self.assertEqual(reason, 'AWS WAF challenge')
+        self.assertIsNone(links.restriction_reason('https://example.org', 202, 'https://example.org', {}))
+
+    def test_not_found_and_gone_win_over_challenge_headers_or_markup(self):
+        for status in (404, 410):
+            reason = links.restriction_reason('https://example.org/missing', status,
+                                              'https://example.org/missing',
+                                              {'cf-mitigated': 'challenge'}, '_cf_chl_opt')
+            self.assertIsNone(reason)
+            record = {'url': 'https://example.org/missing', 'status': status,
+                      'classification': links.classify(status)}
+            self.assertEqual(links.apply_access_policy(record)['classification'], 'broken')
+
+    def test_successful_status_with_challenge_header_is_not_a_verified_page(self):
+        def fake_curl(args, **kwargs):
+            Path(args[args.index('--dump-header') + 1]).write_text(
+                'HTTP/2 200\r\ncf-mitigated: challenge\r\n\r\n')
+            return links.subprocess.CompletedProcess([], 0, '\n{"http_code":200}', '')
+        with patch.object(links.subprocess, 'run', side_effect=fake_curl), patch.object(links.time, 'sleep'):
+            record, _ = links.request('https://example.org/page', method='HEAD')
+        self.assertEqual(record['classification'], 'unverified')
+        self.assertEqual(links.apply_access_policy(record)['classification'], 'access-limited')
+
+    def test_http2_failure_gets_one_http1_retry_with_its_attempts_preserved(self):
+        failed = {'classification': 'unverified', 'status': 0, 'curl_exit_code': 92}
+        page = {'classification': 'http-ok', 'status': 200, 'curl_exit_code': 0}
+        with patch.object(links, 'request', side_effect=[(failed, ''), (failed, ''), (dict(page), '')]) as request:
+            record = links.check_http('https://example.org/')
+        self.assertEqual(record['classification'], 'http-ok')
+        self.assertEqual(len(record['attempts']), 3)
+        request.assert_called_with('https://example.org/', http1=True)
+
+    def test_prior_access_restriction_cannot_exempt_a_later_real_get_404(self):
+        head = {'classification': 'unverified', 'status': 403, 'access_restriction': 'HTTP access denied'}
+        missing = {'url': 'https://example.org/missing', 'classification': 'broken', 'status': 404}
+        with patch.object(links, 'request', side_effect=[(head, ''), (missing, '')]):
+            record = links.apply_access_policy(links.check_http('https://example.org/missing'))
+        self.assertEqual(record['classification'], 'broken')
+        self.assertEqual(len(record['attempts']), 2)
+
+    def test_only_a_bounded_external_protocol_retry_can_warn_on_transport_errors(self):
+        candidate = {'url': 'https://example.org/page', 'status': 0, 'classification': 'unverified',
+                     'curl_exit_code': 28, 'http_fallback': 'HTTP/1.1',
+                     'attempts': [{'curl_exit_code': 92, 'status': 0}]}
+        self.assertEqual(links.apply_access_policy(candidate)['classification'], 'transport-limited')
+        for overrides in ({'url': links.SITE + '/page/'}, {'curl_exit_code': 6},
+                          {'attempts': []}, {'http_fallback': None},
+                          {'status': 503}, {'status': 404, 'classification': 'broken'}):
+            record = links.apply_access_policy({**candidate, **overrides})
+            self.assertNotEqual(record['classification'], 'transport-limited')
+        report = {'inventory_complete': True, 'counts': {'transport-limited': 1}}
+        self.assertEqual(links.report_exit_code(report), 0)
+        self.assertEqual(links.report_exit_code(report, strict=True), 2)
+
+    def test_gate_warns_on_external_restrictions_but_fails_on_broken_unexplained_or_internal_errors(self):
+        external = 'https://example.org/page'
+        cases = [
+            (external, 403, 'HTTP access denied', False, 0),
+            (external, 403, 'HTTP access denied', True, 2),
+            (external, 202, None, False, 2),
+            (external, 500, None, False, 2),
+            (external, 0, None, False, 2),
+            (external, 404, None, False, 1),
+            (external, 410, None, False, 1),
+            (links.SITE + '/page/', 403, 'HTTP access denied', False, 2),
+        ]
+        for url, status, restriction, strict, expected in cases:
+            with self.subTest(url=url, status=status, strict=strict), tempfile.TemporaryDirectory() as temporary:
+                path = Path(temporary) / 'report'
+                record = {'url': url, 'status': status, 'classification': links.classify(status),
+                          **({'access_restriction': restriction} if restriction else {})}
+                with patch.object(links, 'collect', return_value=({url: {'https://cc.bruniaux.com/'}}, 1)), \
+                     patch.object(links, 'check_http', return_value=record):
+                    code = links.main(['--external', '--report', str(path)] + (['--strict'] if strict else []))
+                report = json.loads(path.with_suffix('.json').read_text())
+                self.assertEqual(code, expected)
+                self.assertEqual(report['exit_code'], expected)
+                if expected == 0:
+                    self.assertEqual(report['result'], 'passed-with-warnings')
+                    self.assertNotIn('http-ok', report['counts'])
+                    self.assertIn('External access warnings', path.with_suffix('.md').read_text())
+
+    def test_missing_inventory_input_still_writes_a_failed_report(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / 'report'
+            with patch.object(links, 'collect', side_effect=ValueError('Missing inventory dataset')):
+                self.assertEqual(links.main(['--report', str(path)]), 2)
+            report = json.loads(path.with_suffix('.json').read_text())
+            self.assertFalse(report['inventory_complete'])
+            self.assertEqual(report['result'], 'failed')
+
+    def test_real_http_cli_preserves_404_failures_and_incomplete_inventory_with_access_warnings(self):
+        class Fixture(BaseHTTPRequestHandler):
+            links = ['/restricted', '/gone']
+            missing_dataset = False
+
+            def do_GET(self):
+                status, content = 200, ''
+                if self.path == '/sitemap-index.xml':
+                    content = f'<urlset><url><loc>http://127.0.0.1:{self.server.server_port}/</loc></url></urlset>'
+                elif self.path == '/':
+                    content = ''.join(f'<a href="http://localhost:{self.server.server_port}{path}">Link</a>'
+                                      for path in self.links)
+                elif self.path in links.DATASETS:
+                    status = 404 if self.missing_dataset else 200
+                    content = '{"urls":[]}'
+                elif self.path == '/restricted':
+                    status = 403
+                elif self.path == '/challenge':
+                    status = 202
+                else:
+                    status = 404
+                self.send_response(status)
+                if self.path == '/challenge':
+                    self.send_header('x-amzn-waf-action', 'challenge')
+                self.send_header('Content-Length', str(len(content.encode())))
+                self.end_headers()
+                if self.command != 'HEAD':
+                    self.wfile.write(content.encode())
+
+            do_HEAD = do_GET
+
+            def log_message(self, *args):
+                pass
+
+        server = ThreadingHTTPServer(('127.0.0.1', 0), Fixture)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with tempfile.TemporaryDirectory() as temporary:
+                path = Path(temporary) / 'report'
+                command = [sys.executable, str(Path(links.__file__)), '--external',
+                           '--site', f'http://127.0.0.1:{server.server_port}', '--report', str(path)]
+                first = links.subprocess.run(command, capture_output=True, text=True, timeout=30)
+                report = json.loads(path.with_suffix('.json').read_text())
+                self.assertEqual(first.returncode, 1, first.stderr)
+                self.assertEqual(report['counts'].get('broken'), 1)
+                self.assertEqual(report['counts'].get('access-limited'), 1)
+                Fixture.links = ['/restricted', '/challenge']
+                second = links.subprocess.run(command, capture_output=True, text=True, timeout=30)
+                report = json.loads(path.with_suffix('.json').read_text())
+                self.assertEqual(second.returncode, 0, second.stderr)
+                self.assertEqual(report['result'], 'passed-with-warnings')
+                self.assertEqual(report['counts'].get('access-limited'), 2)
+                Fixture.missing_dataset = True
+                third = links.subprocess.run(command, capture_output=True, text=True, timeout=30)
+                report = json.loads(path.with_suffix('.json').read_text())
+                self.assertEqual(third.returncode, 2, third.stderr)
+                self.assertFalse(report['inventory_complete'])
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join()
 
     def test_svg_diagram_and_javascript_links_are_collected(self):
         page = links.Page()

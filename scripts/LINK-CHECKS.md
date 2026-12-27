@@ -28,15 +28,44 @@ python3 scripts/check-links.py --site https://cc.bruniaux.com --external --repor
 ```
 
 For external checks of a local build, add `--external` to the offline command.
-HEAD failures are retried with GET. HTTP 404/410 is reported as broken. Refused,
-throttled, asynchronous and failed requests remain unverified. GitHub file and
+HEAD failures are retried with GET, except a 429 rate limit, which is not retried
+immediately. HTTP/2 protocol errors get one HTTP/1.1 fallback. Every attempt is
+retained in the JSON report. GitHub file and
 directory paths can be verified against complete Git trees at their linked
 revision; missing paths in a complete tree are broken. Failed or truncated tree
 lookups fall back to HTTP and stay unverified if that response is inconclusive.
 The workflow authenticates these API lookups with its built-in GitHub token.
 Tree-verified paths are never presented as HTTP 200 responses.
 
+## CI policy
+
+| Evidence | External target | Target on the checked site |
+| --- | --- | --- |
+| GET 404/410 or missing path in a complete Git tree | Fail | Fail |
+| 401, 403, 429 or 999 | Access warning | Fail |
+| Explicit AWS WAF or Cloudflare challenge header/markup, including a 200/202 challenge | Access warning | Fail |
+| FDA redirect to its exact crawler-protection page | Access warning | Fail |
+| HTTP/2 protocol failure followed by a failed HTTP/1.1 retry with no HTTP response | Protocol warning | Fail |
+| DNS error, ordinary timeout, unexplained 202/5xx or other HTTP failure | Fail | Fail |
+| Missing sitemap, HTML, script or interactive dataset | Fail inventory | Fail inventory |
+
+Access and protocol warnings are **not verified links**. The report retains the
+URL, HTTP status, effective URL, reason, referring pages and attempts. A later
+404/410 still fails: there is no persistent URL or domain exemption. The FDA
+exception requires both the requested and final hosts to be FDA hosts and the
+final path to be its dedicated crawler-protection page. A normal FDA 404 fails.
+Generic CDN branding, JavaScript text or a challenge marker on an ordinary
+404/410 does not exempt a missing page.
+
+The protocol warning is limited to curl's HTTP/2 errors 16/92 followed by an
+HTTP/1.1 timeout, empty reply, reset or protocol failure, with no HTTP response.
+A DNS failure or an actual HTTP error after the retry remains blocking.
+
 Reports contain the complete target inventory and referring pages in JSON and a
-Markdown findings list. Exit codes: 0 for the requested checks passing, 1 for
-broken targets, 2 for an incomplete inventory or unverified HTTP responses.
+Markdown findings list. GitHub Actions publishes the report in the job summary,
+emits a warning annotation and preserves the artifact even when the crawl fails.
+Exit codes: 0 for a passing gate, possibly with explicitly unverified access or
+protocol warnings; 1 for broken targets; 2 for an incomplete inventory or an
+unexplained failure. To require a verified response for restricted external links,
+add `--strict`, which returns 2 for these warnings too.
 Without `--external`, external targets are explicitly marked `not-checked`.

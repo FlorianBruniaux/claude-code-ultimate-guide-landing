@@ -3,7 +3,8 @@
 
 Offline: --dist dist --guide-root ../claude-code-ultimate-guide
 Online:  --site https://cc.bruniaux.com --external
-Exit 1: broken targets. Exit 2: incomplete inventory or unverified HTTP responses.
+Exit 1: broken targets. Exit 2: incomplete inventory or unexplained HTTP failures.
+External access/protocol restrictions are warnings, never verified links. --strict fails on them.
 """
 import argparse
 from collections import Counter, defaultdict
@@ -15,6 +16,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 import threading
 import time
 from urllib.parse import quote, unquote, urljoin, urlsplit, urlunsplit
@@ -122,25 +124,75 @@ def check_github_tree(url, tree):
             'evidence': 'exact GitHub tree path' if exists else 'missing GitHub tree path'}
 
 
-# Anti-bot pages some sites redirect crawlers to, answered with a 404 status.
-BOT_BLOCK_PATHS = ('/apology_objects/abuse-detection-apology.html',)  # fda.gov
+FDA_BLOCK_PATH = '/apology_objects/abuse-detection-apology.html'
 
 
-def classify(status, error=False, effective_url=''):
+def fda_block_redirect(url, effective_url):
+    original, final = urlsplit(url), urlsplit(effective_url)
+    return (original.hostname in ('fda.gov', 'www.fda.gov')
+            and final.hostname in ('fda.gov', 'www.fda.gov')
+            and final.path == FDA_BLOCK_PATH and original.path != FDA_BLOCK_PATH)
+
+
+def classify(status, error=False, effective_url='', url=''):
     if error:
         return 'unverified'
-    if urlsplit(effective_url).path in BOT_BLOCK_PATHS:
+    if status == 404 and fda_block_redirect(url, effective_url):
         return 'unverified'
     if status in (404, 410):
         return 'broken'
     return 'http-ok' if status in (200, 206) else 'unverified'
 
 
+def final_headers(raw):
+    """Use only the last response, not a redirect or proxy's headers."""
+    block = re.split(r'\r?\n\r?\n', raw.strip())[-1]
+    return {key.strip().lower(): value.strip() for line in block.splitlines()
+            if ':' in line for key, value in [line.split(':', 1)]}
+
+
+def restriction_reason(url, status, effective_url, headers, content=''):
+    if status == 404 and fda_block_redirect(url, effective_url):
+        return 'FDA crawler-protection redirect'
+    # A real not-found response wins even when its template mentions a CDN/WAF.
+    if status in (404, 410):
+        return None
+    if fda_block_redirect(url, effective_url):
+        return 'FDA crawler-protection redirect'
+    if headers.get('x-amzn-waf-action', '').lower() in ('challenge', 'captcha'):
+        return 'AWS WAF ' + headers['x-amzn-waf-action'].lower()
+    if headers.get('cf-mitigated', '').lower() == 'challenge':
+        return 'Cloudflare challenge'
+    # Specific challenge markup, not generic words such as "JavaScript" or "bot".
+    if '/cdn-cgi/challenge-platform/' in content or '_cf_chl_opt' in content:
+        return 'Cloudflare challenge markup'
+    return {401: 'HTTP authentication required', 403: 'HTTP access denied',
+            429: 'HTTP rate limited', 999: 'HTTP nonstandard access denial'}.get(status)
+
+
+def apply_access_policy(record, site=SITE):
+    """Restrictions can warn only outside the site being checked."""
+    record = dict(record)
+    # Treat every port and spelling of our hostname as internal for failure policy.
+    external = ((urlsplit(record['url']).hostname or '').rstrip('.')
+                != (urlsplit(site).hostname or '').rstrip('.'))
+    if (external and record.get('access_restriction') and not record.get('curl_exit_code')
+            and record['classification'] != 'broken'):
+        record['classification'] = 'access-limited'
+    elif (external and record['classification'] == 'unverified' and record.get('status') == 0
+          and record.get('http_fallback') == 'HTTP/1.1'
+          and record.get('curl_exit_code') in (16, 28, 52, 56, 92)
+          and any(attempt.get('curl_exit_code') in (16, 92) for attempt in record.get('attempts', []))):
+        record['classification'] = 'transport-limited'
+        record['transport_restriction'] = 'HTTP/2 protocol failure; HTTP/1.1 retry also failed'
+    return record
+
+
 _rate_lock = threading.Lock()
 _next_request = {}
 
 
-def request(url, body=False, method='GET'):
+def request(url, body=False, method='GET', http1=False):
     host = urlsplit(url).netloc
     with _rate_lock:
         now = time.monotonic()
@@ -156,30 +208,56 @@ def request(url, body=False, method='GET'):
         args += ['--header', 'Authorization: Bearer ' + os.environ['GITHUB_TOKEN']]
     if method == 'HEAD':
         args += ['--head']
+    if http1:
+        args += ['--http1.1']
     if not body:
         # Check the representation served to readers. Some pages, including
         # GitHub's general terms, return 500 for curl's default Accept: */*.
         # Keep sitemap, dataset and GitHub tree requests unchanged.
-        args += ['--header', 'Accept: text/html, application/xhtml+xml;q=0.9, */*;q=0.8',
-                 '--output', '/dev/null']
-    result = subprocess.run(args + [url], capture_output=True, text=True)
-    content, _, metadata = result.stdout.rpartition('\n')
+        args += ['--header', 'Accept: text/html, application/xhtml+xml;q=0.9, */*;q=0.8']
+    with tempfile.TemporaryDirectory(prefix='guide-link-') as temporary:
+        headers_path = Path(temporary) / 'headers'
+        response_path = Path(temporary) / 'response'
+        args += ['--dump-header', str(headers_path)]
+        if not body:
+            args += ['--output', '/dev/null' if method == 'HEAD' else str(response_path)]
+        result = subprocess.run(args + [url], capture_output=True, text=True)
+        content, _, metadata = result.stdout.rpartition('\n')
+        headers = final_headers(headers_path.read_text(errors='replace')) if headers_path.exists() else {}
+        sample = content[:65536] if body else ''
+        if response_path.exists():
+            with response_path.open('rb') as response:
+                sample = response.read(65536).decode('utf-8', errors='replace')
     try:
         meta = json.loads(metadata)
     except ValueError:
         meta = {}
     status = meta.get('http_code', 0)
     effective_url = meta.get('url_effective', url)
+    reason = restriction_reason(url, status, effective_url, headers, sample)
+    classification = classify(status, result.returncode != 0, effective_url, url)
+    if reason and classification == 'http-ok':
+        classification = 'unverified'  # A challenge answered with 200 is not page evidence.
     return {'url': url, 'status': status, 'method': method,
-            'classification': classify(status, result.returncode != 0, effective_url),
-            'effective_url': effective_url, 'error': result.stderr[-300:]}, content
+            'classification': classification, 'curl_exit_code': result.returncode,
+            'effective_url': effective_url, 'error': result.stderr[-300:],
+            **({'access_restriction': reason} if reason else {}),
+            **({'retry_after': headers['retry-after']} if 'retry-after' in headers else {}),
+            **({'http_fallback': 'HTTP/1.1'} if http1 else {})}, content
 
 
 def check_http(url):
     record, _ = request(url, method='HEAD')
+    attempts = [dict(record)]
     # A rate limit is inconclusive. Do not retry immediately with another verb.
     if record['classification'] != 'http-ok' and record['status'] != 429:
         record, _ = request(url)  # Never classify a HEAD-only failure as a dead link.
+        attempts.append(dict(record))
+    if record.get('curl_exit_code') in (16, 92):
+        record, _ = request(url, http1=True)
+        attempts.append(dict(record))
+    if len(attempts) > 1:
+        record['attempts'] = attempts
     return record
 
 
@@ -287,15 +365,62 @@ def check_local(url, dist, roots, site=SITE):
             'evidence': 'exact local path' if exists else 'missing local target'}
 
 
-def main():
+def report_exit_code(report, strict=False):
+    counts = report['counts']
+    if counts.get('broken'):
+        return 1
+    if (not report['inventory_complete'] or counts.get('unverified')
+            or (strict and any(counts.get(label) for label in ('access-limited', 'transport-limited')))):
+        return 2
+    return 0
+
+
+def write_report(report, path, strict=False):
+    report['exit_code'] = report_exit_code(report, strict)
+    report['strict'] = strict
+    report['result'] = ('failed' if report['exit_code'] else
+                        'passed-with-warnings' if any(report['counts'].get(label)
+                            for label in ('access-limited', 'transport-limited')) else 'passed')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.with_suffix('.json').write_text(json.dumps(report, indent=2) + '\n')
+    lines = ['# Link check', '',
+             f'{report["documents"]} HTML documents; {report["targets"]} distinct targets.', '',
+             f'Result: **{report["result"]}**. Inventory complete: {report["inventory_complete"]}.', '',
+             str(report['counts']), '',
+             'External access and protocol restrictions are warnings, not verified links. '
+             'Broken targets, unexplained failures and incomplete inventories fail the check.', '']
+    if report.get('error'):
+        lines += ['## Inventory error', '', report['error'], '']
+    for label, title in [('broken', 'Broken'), ('unverified', 'Unexplained failures'),
+                         ('access-limited', 'External access warnings'),
+                         ('transport-limited', 'External protocol warnings')]:
+        lines += ['## ' + title, '']
+        for record in report['records']:
+            if record['classification'] == label:
+                detail = (record.get('access_restriction') or record.get('transport_restriction')
+                          or record.get('error') or record.get('evidence', ''))
+                lines.append(f'- {record.get("status", record.get("evidence"))}: {record["url"]} '
+                             f'({detail}; from {record["sources"][0]})')
+        lines.append('')
+    path.with_suffix('.md').write_text('\n'.join(lines))
+    print(json.dumps({key: report[key] for key in ('documents', 'targets', 'counts', 'result', 'exit_code')}))
+    return report['exit_code']
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dist', type=Path)
     parser.add_argument('--site', default=SITE)
     parser.add_argument('--guide-root', type=Path, default=Path('../claude-code-ultimate-guide'))
     parser.add_argument('--external', action='store_true')
+    parser.add_argument('--strict', action='store_true', help='Also fail on external access/protocol warnings')
     parser.add_argument('--report', type=Path, default=Path('link-check'))
-    args = parser.parse_args()
-    refs, documents = collect(args.dist, args.site.rstrip('/'))
+    args = parser.parse_args(argv)
+    try:
+        refs, documents = collect(args.dist, args.site.rstrip('/'))
+    except (OSError, ValueError, ET.ParseError) as error:
+        return write_report({'inventory_complete': False, 'documents': 0, 'targets': 0,
+                             'counts': {}, 'records': [], 'error': str(error)}, args.report, args.strict)
     roots = {LANDING: Path(__file__).resolve().parents[1], GUIDE: args.guide_root.resolve()}
     records, remote = [], []
     trees = {}
@@ -320,24 +445,14 @@ def main():
             records.append({'url': url, 'classification': 'not-checked'})
     with ThreadPoolExecutor(max_workers=8) as pool:
         for record in pool.map(check_http, remote):
-            records.append(record)
+            records.append(apply_access_policy(record, args.site))
     for record in records:
         record['sources'] = sorted(refs[record['url']])
     counts = dict(Counter(r['classification'] for r in records))
     report = {'checked_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
-              'documents': documents, 'targets': len(refs), 'counts': counts, 'records': records}
-    args.report.parent.mkdir(parents=True, exist_ok=True)
-    args.report.with_suffix('.json').write_text(json.dumps(report, indent=2) + '\n')
-    lines = ['# Link check', '', f'{documents} HTML documents; {len(refs)} distinct targets.', '', str(counts), '']
-    for label in ('broken', 'unverified'):
-        lines += ['## ' + label.capitalize(), '']
-        for record in records:
-            if record['classification'] == label:
-                lines.append(f'- {record.get("status", record.get("evidence"))}: {record["url"]} (from {record["sources"][0]})')
-        lines.append('')
-    args.report.with_suffix('.md').write_text('\n'.join(lines))
-    print(json.dumps({k: report[k] for k in ('documents', 'targets', 'counts')}))
-    return 1 if counts.get('broken') else (2 if counts.get('unverified') else 0)
+              'inventory_complete': True, 'documents': documents, 'targets': len(refs),
+              'counts': counts, 'records': records}
+    return write_report(report, args.report, args.strict)
 
 
 if __name__ == '__main__':

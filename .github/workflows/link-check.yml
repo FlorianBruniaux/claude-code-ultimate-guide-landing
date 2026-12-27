@@ -26,22 +26,40 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 scripts/check-links.py --site https://cc.bruniaux.com --external --report link-check
-      - name: Preserve the full result, including unverified destinations
+      - name: Report an incomplete crawl
+        id: report
+        continue-on-error: true
+        if: always()
+        run: |
+          if [ ! -f link-check.md ] || [ ! -f link-check.json ]; then
+            echo 'Link inventory could not complete. Inspect the workflow logs; this is not a successful check.' > link-check.md
+            echo '{"inventory_complete":false,"result":"failed","exit_code":2,"counts":{},"records":[]}' > link-check.json
+            exit 1
+          fi
+
+      - name: Publish the report and access warnings
+        if: always()
+        run: |
+          cat link-check.md >> "$GITHUB_STEP_SUMMARY"
+          python3 - <<'PY'
+          import json
+          report = json.load(open('link-check.json'))
+          warnings = sum(report['counts'].get(label, 0) for label in ('access-limited', 'transport-limited'))
+          if warnings:
+              print(f'::warning::{warnings} external destinations have access or protocol restrictions. See the report; they are not verified links.')
+          PY
+
+      - name: Preserve the full result, including access warnings
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: link-check
           path: link-check.*
-      - name: Report an incomplete crawl
-        if: steps.links.outcome == 'failure'
-        run: |
-          if [ ! -f link-check.md ]; then
-            echo 'Link inventory could not complete. Inspect the workflow logs; this is not a successful check.' > link-check.md
-          fi
+          if-no-files-found: error
 
       - name: Find existing broken-links issue
         id: find-issue
-        if: steps.links.outcome == 'failure'
+        if: steps.links.outcome == 'failure' || steps.report.outcome == 'failure'
         run: |
           ISSUE=$(gh issue list --repo "$GITHUB_REPOSITORY" --label "broken-links" --state open --json number --jq '.[0].number // ""')
           echo "issue-number=$ISSUE" >> "$GITHUB_OUTPUT"
@@ -49,7 +67,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Create or update issue on broken links
-        if: steps.links.outcome == 'failure'
+        if: steps.links.outcome == 'failure' || steps.report.outcome == 'failure'
         uses: peter-evans/create-issue-from-file@v5
         with:
           issue-number: ${{ steps.find-issue.outputs.issue-number }}
@@ -59,6 +77,6 @@ jobs:
             bug
             broken-links
 
-      - name: Fail when broken links or unverified checks were detected
-        if: steps.links.outcome == 'failure'
+      - name: Fail on broken links, unexplained failures or incomplete inventory
+        if: steps.links.outcome == 'failure' || steps.report.outcome == 'failure'
         run: exit 1
