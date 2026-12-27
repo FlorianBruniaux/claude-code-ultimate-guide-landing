@@ -1,0 +1,27 @@
+.github/workflows/link-check.yml
+  s_521a7d6287e26e::t_62dba5d09d8311 49
+CHANGELOG.md
+  s_521a7d6287e26e::t_64eb925ffc916d 19-20,23
+scripts/LINK-CHECKS.md
+  s_521a7d6287e26e::t_44ce4132c8cd12 55-56,71-81
+scripts/check-links.py
+  s_521a7d6287e26e::t_ec9a8eddcc5e08 7,169-173,193-200,259-265,276-286,444,450,470
+scripts/test-check-links.py
+  s_521a7d6287e26e::t_71df32638ecde7 115-145
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "098f3b4bd6cc4f3a717a50773e01e25293b31854",
+  "prompts": {},
+  "sessions": {
+    "s_521a7d6287e26e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2502f-851b-7272-bda1-4a5c61fdcbe7",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
