@@ -118,6 +118,16 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
           <p class="path-english" lang="fr">Vous formez une équipe ? <a href={portfolioOfferHref('training', 'downloads', 'training-in-house', 'fr')}>Voir la formation Claude Code et Codex en équipe</a>.</p>
         </article>
       </div>
+      <div class="more-resources">
+        <div lang="en">
+          <a class="btn btn-quiet" href="https://cowork.bruniaux.com/whitepapers/#wp-01">Cowork prompts for non-developers (PDF by email)</a>
+          <a class="btn btn-quiet" href="https://www.florian.bruniaux.com/library/">Browse the AI resource library</a>
+        </div>
+        <div lang="fr">
+          <a class="btn btn-quiet" href="https://cowork.bruniaux.com/fr/whitepapers/#wp-01">Prompts Cowork pour non-développeurs (PDF par e-mail)</a>
+          <a class="btn btn-quiet" href="https://www.florian.bruniaux.com/fr/bibliotheque/">Explorer la bibliothèque IA</a>
+        </div>
+      </div>
     </div>
   </section>
 </Layout>
@@ -197,6 +207,8 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
   .next-path h3 { margin: 0; font-size: 1.35rem; }
   .next-path p { color: var(--text-secondary); }
   .next-path .btn { margin-top: 0.5rem; }
+  .more-resources > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; justify-content: space-between; text-wrap: balance; }
+  .more-resources > div + div { border-top: 1px solid var(--border); }
   .path-english { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
   @media (max-width: 760px) {
     .page-hero { padding-block: 0.75rem 1rem; }
