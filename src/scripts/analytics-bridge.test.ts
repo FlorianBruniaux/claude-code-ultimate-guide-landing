@@ -1,77 +1,137 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
-import { runInNewContext } from 'node:vm'
 import test from 'node:test'
+import { Window } from 'happy-dom'
+import { initAudienceChoice } from './audience-choice.ts'
+import { initGuideOfferClicks } from './audience-events.ts'
 
-const component = readFileSync(new URL('../components/global/Analytics.astro', import.meta.url), 'utf8')
+const key = 'cc:audience:v1'
+const expiry = 180 * 86400000
 
-test('main-thread gtag forwards the existing event call to dataLayer without a worker gtag', () => {
-  const script = component.match(/<script is:inline>([\s\S]*?)<\/script>/)?.[1]
-  assert.ok(script, 'a main-thread inline analytics bridge must be present')
-
-  const window: { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void } = {}
-  runInNewContext(script, { window })
-  assert.equal(typeof window.gtag, 'function')
-
-  const payload = { quiz_name: 'claude_code', score: 80 }
-  window.gtag?.('event', 'quiz_complete', payload)
-
-  assert.equal(window.dataLayer?.length, 1)
-  assert.deepEqual(Array.from(window.dataLayer![0] as ArrayLike<unknown>), ['event', 'quiz_complete', payload])
-})
-
-test('main-thread bridge preserves a pre-existing dataLayer and does not configure GA4', () => {
-  const script = component.match(/<script is:inline>([\s\S]*?)<\/script>/)?.[1]
-  assert.ok(script)
-
-  const prior = ['prior']
-  const dataLayer: unknown[] = [prior]
-  const window: { dataLayer: unknown[]; gtag?: (...args: unknown[]) => void } = { dataLayer }
-  runInNewContext(script, { window })
-
-  assert.equal(window.dataLayer, dataLayer)
-  assert.deepEqual(dataLayer, [prior])
-})
-
-test('main-thread custom events arrive at worker gtag as positional calls', async () => {
-  const require = createRequire(import.meta.url)
-  const partytownRequire = createRequire(require.resolve('@astrojs/partytown'))
-  const { partytownSnippet } = await import(partytownRequire.resolve('@qwik.dev/partytown/integration'))
-  const config = readFileSync(new URL('../../astro.config.mjs', import.meta.url), 'utf8')
-  const paths = config.match(/forward:\s*\[([^\]]+)\]/)?.[1].match(/'([^']+)'/g)?.map(path => path.slice(1, -1))
-  assert.ok(paths)
-  const window: { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; _ptf?: unknown[]; addEventListener: () => void } = { addEventListener() {} }
-  runInNewContext(partytownSnippet({ forward: paths }), { window, top: window, document: { readyState: 'loading' }, navigator: { serviceWorker: {} } })
-  const script = component.match(/<script is:inline>([\s\S]*?)<\/script>/)?.[1]
-  assert.ok(script)
-  runInNewContext(script, { window })
-  const payload = { client: 'claude-code', package_version: '1.3.6', cta_position: 'client-setup' }
-  window.gtag?.('event', 'mcp_install_copy', payload)
-
-  assert.ok(window._ptf, 'Partytown queues the main-thread event for its worker')
-  assert.deepEqual(Array.from(window._ptf[0] as ArrayLike<unknown>), ['gtag'])
-  const transferred = JSON.parse(JSON.stringify(Array.from(window._ptf![1] as ArrayLike<unknown>)))
-  const worker: { dataLayer: unknown[]; gtag?: (...args: unknown[]) => void } = { dataLayer: [] }
-  const workerScript = component.match(/<script is:inline type="text\/partytown" define:vars=\{\{ gaId \}\}>([\s\S]*?)<\/script>/)?.[1]
-  assert.ok(workerScript)
-  runInNewContext(workerScript, { window: worker, dataLayer: worker.dataLayer, gaId: 'G-WH1C8CM79E' })
-  assert.equal(worker.dataLayer.length, 2, 'initializes js and config once')
-  worker.gtag?.(...transferred)
-  const entry = worker.dataLayer[2] as ArrayLike<unknown>
-  assert.equal(Object.prototype.toString.call(entry), '[object Arguments]')
-  assert.deepEqual(Array.from(entry), ['event', 'mcp_install_copy', payload])
-})
-
-test('a blocked dataLayer does not interrupt the action that emitted the event', () => {
-  const script = component.match(/<script is:inline>([\s\S]*?)<\/script>/)?.[1]
-  assert.ok(script)
-
-  const window = {
-    dataLayer: { push() { throw new Error('blocked') } },
-    gtag: undefined as undefined | ((...args: unknown[]) => void),
+function fixture(origin = 'https://cc.bruniaux.com') {
+  const view = new Window({
+    url: origin + '/downloads/?private=hidden@example.invalid#sensitive',
+    settings: { disableJavaScriptFileLoading: true, disableJavaScriptEvaluation: true },
+  })
+  view.document.body.innerHTML = '<footer class="site-footer-band"></footer>'
+  const doc = view.document as unknown as Document
+  // Verify expiry by changing the stored timestamp, without keeping Node alive for 180 days.
+  Object.defineProperty(view, 'setTimeout', { value: () => 1 })
+  const layer: IArguments[] = []
+  Object.assign(view, { dataLayer: layer })
+  function events() {
+    return layer.map(entry => Array.from(entry)).filter(([type]) => type === 'event')
   }
-  runInNewContext(script, { window })
+  function click(selector: string) { doc.querySelector<HTMLButtonElement>(selector)!.click() }
+  function init() {
+    const allowed = initAudienceChoice(doc)
+    initGuideOfferClicks(doc, allowed)
+    return allowed
+  }
+  function save(choice: string, at = Date.now()) {
+    view.localStorage.setItem(key, JSON.stringify({ choice, at }))
+  }
+  return { view, doc, events, click, init, save, layer }
+}
+const accept = '.cc-audience-options button:last-child'
+const decline = '.cc-audience-options button:first-of-type'
+const settings = '.cc-audience > button'
 
-  assert.doesNotThrow(() => window.gtag?.('event', 'ebook_subscribe', { guide: '02-personnalisation.fr' }))
+test('both layouts wait for consent, with no tag preconnect or worker forwarding queue', () => {
+  for (const file of ['../layouts/Layout.astro', '../components/starlight/Head.astro']) {
+    const html = readFileSync(new URL(file, import.meta.url), 'utf8')
+    assert.match(html, /<Analytics \/>/)
+    assert.doesNotMatch(html, /googletagmanager|google-analytics/)
+  }
+  const component = readFileSync(new URL('../components/global/Analytics.astro', import.meta.url), 'utf8')
+  assert.match(component, /initGuideOfferClicks\(document, allowed\)/)
+  assert.match(component, /initEcosystemAnalytics\(document, window, allowed\)/)
+  assert.doesNotMatch(component, /googletagmanager|text\/partytown|window\.gtag/)
+  assert.doesNotMatch(readFileSync(new URL('../../astro.config.mjs', import.meta.url), 'utf8'), /partytown/)
+})
+
+test('no prior choice, source transfer permission alone, denial or preview never load the tag', () => {
+  for (const saved of [null, 'broken', '{"choice":"accepted","at":"bad"}', JSON.stringify({choice:'accepted',at:Date.now()+60000}), JSON.stringify({choice:'accepted',at:Date.now()-expiry})]) {
+    const f = fixture()
+    if (saved) f.view.localStorage.setItem(key, saved)
+    f.view.sessionStorage.setItem('resources:first-touch:v1', JSON.stringify({ token:'ref:google', at:Date.now(), shareWithCowork:true }))
+    assert.equal(f.init()(), false)
+    f.click(decline)
+    assert.equal(f.doc.querySelectorAll('script').length, 0)
+    assert.equal(f.layer.length, 0)
+    assert.equal(JSON.parse(f.view.localStorage.getItem(key)!).choice, 'declined')
+    assert.ok(f.view.sessionStorage.getItem('resources:first-touch:v1'))
+    f.view.close()
+  }
+  const preview = fixture('https://preview.example')
+  preview.save('accepted')
+  assert.equal(preview.init()(), false)
+  assert.equal(preview.layer.length, 0)
+  preview.view.close()
+})
+
+test('opt-in configures GA once using a clean location, keeps positional arguments and stops on withdrawal', () => {
+  const f = fixture()
+  const allowed = f.init()
+  assert.equal(f.init(), allowed)
+  f.click(accept)
+  assert.ok(allowed())
+  assert.equal(f.doc.querySelectorAll('script[src*="googletagmanager"]').length, 1)
+  assert.deepEqual(f.layer.map(entry => entry[0]), ['consent','js','config','event'])
+  assert.deepEqual(f.layer[0][2], { analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied' })
+  assert.equal(f.layer[2][2].cookie_domain, 'none')
+  assert.equal(f.layer[2][2].cookie_update, false)
+  assert.equal(f.layer[2][2].page_location, 'https://cc.bruniaux.com/downloads/')
+  assert.equal(f.layer[2][2].page_referrer, '')
+  assert.doesNotMatch(JSON.stringify(f.layer), /hidden|sensitive/)
+  const retained = (f.view as unknown as {gtag: (...args: unknown[]) => void}).gtag
+  retained('event','quiz_complete',{score:80})
+  assert.equal(Object.prototype.toString.call(f.layer.at(-1)), '[object Arguments]')
+  assert.deepEqual(f.events().at(-1), ['event','quiz_complete',{score:80}])
+  f.doc.cookie = 'cc_guide_ga_WH1C8CM79E=old; Path=/'
+  f.doc.cookie = 'unrelated=ok; Path=/'
+  f.click(settings)
+  f.click(decline)
+  assert.ok(!allowed())
+  retained('event', 'blocked')
+  assert.equal(f.events().length, 2)
+  assert.doesNotMatch(f.doc.cookie, /cc_guide_ga/)
+  assert.match(f.doc.cookie, /unrelated=ok/)
+  f.click(settings)
+  f.click(accept)
+  assert.equal(f.doc.querySelectorAll('script[src*="googletagmanager"]').length, 1)
+  assert.equal(f.events().length, 3)
+  f.view.close()
+})
+
+test('cross-tab denial and expiration prevent sending even from a cached handler', () => {
+  const f = fixture()
+  f.save('accepted')
+  const allowed = f.init()
+  assert.ok(allowed())
+  f.save('declined')
+  f.view.dispatchEvent(new f.view.StorageEvent('storage', { key }))
+  assert.ok(!allowed())
+  f.save('accepted')
+  f.view.dispatchEvent(new f.view.StorageEvent('storage', { key }))
+  assert.ok(allowed())
+  f.save('accepted', Date.now()-expiry)
+  assert.ok(!allowed())
+  f.view.dispatchEvent(new f.view.Event('pageshow'))
+  assert.ok(!allowed())
+  assert.equal(f.events().length, 2)
+  f.view.close()
+})
+
+test('blocked storage and data layer do not break preferences or the page', () => {
+  const f = fixture()
+  Object.defineProperty(f.view, 'localStorage', { get() { throw new Error('blocked') } })
+  f.layer.push = () => { throw new Error('blocked') }
+  const allowed = f.init()
+  assert.ok(!allowed())
+  assert.doesNotThrow(() => f.click(accept))
+  assert.ok(allowed())
+  assert.doesNotThrow(() => { f.click(settings); f.click(decline) })
+  assert.ok(!allowed())
+  f.view.close()
 })
