@@ -1,0 +1,31 @@
+src/components/global/Analytics.astro
+  s_d58e438f223e0b::t_22b616f5cec8ec 8,14-16,20-27
+src/scripts/analytics-bridge.test.ts
+  s_d58e438f223e0b::t_0bb6c998bb2e67 4-6,8-9,11-38,40-50,53-70,73-104,107-124,126-136
+src/scripts/audience-choice.ts
+  s_d58e438f223e0b::t_871444b71da489 1-149
+src/scripts/audience-events.test.ts
+  s_d58e438f223e0b::t_07b218dda2dee5 8,11,37,43,45-102
+src/scripts/audience-events.ts
+  s_d58e438f223e0b::t_accfc55d1813d3 10-26,28,37-44
+src/scripts/ecosystem-analytics.ts
+  s_d58e438f223e0b::t_0b271b14f17ab5 39,44
+tests/built/whitepaper-offers.test.ts
+  s_d58e438f223e0b::t_b8cb1843d5fb5b 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5f5dc9f49d8a6ab80e3f51dda0bc00a3685996b0",
+  "prompts": {},
+  "sessions": {
+    "s_d58e438f223e0b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a282c1-8ffb-7fa3-9b62-8c73bdf9945f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
