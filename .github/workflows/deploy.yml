@@ -266,13 +266,18 @@ jobs:
           vercel deploy --prebuilt --target preview --yes --token "$VERCEL_TOKEN"
 
   indexnow-preview:
-    name: IndexNow dry run
+    name: IndexNow production delta
     needs: smoke
     if: github.ref == 'refs/heads/main' && github.repository == 'FlorianBruniaux/claude-code-ultimate-guide-landing'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     permissions:
       contents: read
+      actions: read
+    env:
+      INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED == 'true' || vars.INDEXNOW_ENABLED == github.sha }}
+      INDEXNOW_SETTING: ${{ vars.INDEXNOW_ENABLED }}
+      LIVE_RELEASE: ${{ github.sha }}:${{ github.run_id }}:${{ github.run_attempt }}
     concurrency:
       group: indexnow-production-preview
       cancel-in-progress: false
@@ -293,6 +298,7 @@ jobs:
             exit 0
           fi
           python3 -B scripts/test_indexnow.py
+          python3 -B scripts/test_indexnow_delivery.py
           for _ in {1..12}; do
             if [ "$(curl -fsS --max-time 10 'https://cc.bruniaux.com/indexnow-release.txt')" = "$RELEASE" ]; then
               echo 'matched=true' >> "$GITHUB_OUTPUT"
@@ -333,3 +339,43 @@ jobs:
         with:
           path: .indexnow/state.json
           key: indexnow-preview-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Locate production journal
+        id: journal
+        if: steps.public.outputs.matched == 'true' && env.INDEXNOW_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BOOTSTRAP: ${{ vars.INDEXNOW_ENABLED == github.sha }}
+        run: python3 -B scripts/indexnow_journal.py
+      - name: Restore production journal
+        if: steps.journal.outputs.run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.journal.outputs.run_id }}
+          name: ${{ steps.journal.outputs.artifact }}
+          path: .indexnow/live/previous
+      - name: Plan from production receipts
+        if: steps.journal.outcome == 'success'
+        env:
+          PREVIOUS_RUN: ${{ steps.journal.outputs.run_id }}
+        run: python3 -B scripts/indexnow_delivery.py plan
+      - name: Record IndexNow intent
+        if: steps.journal.outcome == 'success'
+        id: intent
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-intent-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .indexnow/live/intent.json
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Notify only new and changed canonical pages
+        if: steps.intent.outcome == 'success'
+        run: python3 -B scripts/indexnow_delivery.py deliver
+      - name: Preserve production receipts and pending items
+        if: always() && steps.intent.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-ledger-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .indexnow/live/result/
+          include-hidden-files: true
+          if-no-files-found: error
