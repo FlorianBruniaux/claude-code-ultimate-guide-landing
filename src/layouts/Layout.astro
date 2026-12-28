@@ -192,7 +192,8 @@ const stats = await getSiteStats()
       <AnnouncementBanner />
       <slot />
     </main>
-    <Footer compact={compactFooter} />
+    <!-- Keep alternate destinations outside the editorial content fingerprint. -->
+    <Footer compact={compactFooter} showRepositories />
     <SearchModal />
     <FeedbackFab />
   </body>

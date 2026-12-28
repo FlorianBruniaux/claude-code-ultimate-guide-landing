@@ -65,6 +65,16 @@ for (const [, anchor] of rss.matchAll(/\/changelog\/#([a-z0-9-]+)/g)) {
   }
 }
 
+// Starlight renders its footer inside main. Adding secondary destinations
+// there would flag otherwise unchanged chapters as editorial updates.
+const alternatives = /<a\b[^>]*\bfooter-source\b[^>]*>/g
+if ((changelog.split('</main>').at(-1).match(alternatives) ?? []).length !== 2) {
+  failures.push('/changelog/: expected two alternate repository links after main')
+}
+if (hooksPage.split('</main>')[0].match(alternatives)) {
+  failures.push('Guide chapters must not include footer alternatives in main')
+}
+
 if (failures.length > 0) {
   console.error('Built SEO contract failures:')
   for (const failure of failures) console.error(`- ${failure}`)

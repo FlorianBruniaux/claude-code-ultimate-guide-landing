@@ -49,9 +49,12 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.links, self.scripts, self.inline = [], [], []
         self.in_script = False
+        self.archives = []
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        if tag == 'template' and 'data-archive' in attrs:
+            self.archives.append(attrs['data-archive'] or '')
         if tag in ('a', 'area'):
             self.links.extend(attrs[key] for key in ('href', 'xlink:href') if attrs.get(key))
         if attrs.get('data-guide-url'):
@@ -151,6 +154,10 @@ def final_headers(raw):
             if ':' in line for key, value in [line.split(':', 1)]}
 
 
+def is_reddit(url):
+    return urlsplit(url).hostname in ('reddit.com', 'www.reddit.com', 'old.reddit.com')
+
+
 def restriction_reason(url, status, effective_url, headers, content=''):
     if status == 404 and fda_block_redirect(url, effective_url):
         return 'FDA crawler-protection redirect'
@@ -166,6 +173,18 @@ def restriction_reason(url, status, effective_url, headers, content=''):
     # Specific challenge markup, not generic words such as "JavaScript" or "bot".
     if '/cdn-cgi/challenge-platform/' in content or '_cf_chl_opt' in content:
         return 'Cloudflare challenge markup'
+    if re.search(r'<title\b[^>]*>\s*Vercel Security Checkpoint\s*</title>', content, re.I):
+        return 'Vercel security checkpoint'
+    if is_reddit(effective_url):
+        if re.search(r'<title\b[^>]*>\s*Reddit\s*-\s*Prove your humanity\s*</title>', content, re.I):
+            return 'Reddit browser challenge'
+        if (re.search(r'<title\b[^>]*>\s*Reddit\s*</title>', content, re.I)
+                and not re.search(r'<h1\b', content, re.I)):
+            return 'Reddit shell only, post unconfirmed'
+    if (urlsplit(effective_url).hostname in ('x.com', 'twitter.com')
+            and re.search(r'<title\b[^>]*>\s*X\s*</title>', content, re.I)
+            and 'JavaScript is not available' in content):
+        return 'X JavaScript shell only, content unconfirmed'
     # SiteGround documents these dedicated challenge routes and browser title.
     if (any(path in content or path in urlsplit(effective_url).path
             for path in ('/.well-known/sgcaptcha/', '/.well-known/captcha/'))
@@ -270,7 +289,10 @@ def check_http(url):
     record, _ = request(url, method='HEAD')
     attempts = [dict(record)]
     # A rate limit is inconclusive. Do not retry immediately with another verb.
-    if record['classification'] != 'http-ok' and record['status'] != 429:
+    # A successful HEAD can hide a browser challenge or a JavaScript-only shell.
+    destination = record.get('effective_url', url)
+    inspect_body = is_reddit(destination) or urlsplit(destination).hostname in ('x.com', 'twitter.com')
+    if record['status'] != 429 and (record['classification'] != 'http-ok' or inspect_body):
         record, _ = request(url)  # Never classify a HEAD-only failure as a dead link.
         attempts.append(dict(record))
         for delay in (1, 3):
@@ -324,6 +346,30 @@ def collect(dist=None, site=SITE, inventory_retries=None):
         if target:
             references[target].add(origin)
 
+    def read_archives(url, paths):
+        # The changelog loads older release notes from local JSON. Their
+        # relative links resolve against the document, not the JSON file.
+        if not paths or url != site + '/changelog/':
+            return
+        archives = {}
+        for path in paths:
+            match = re.fullmatch(r'/changelog/entries/([\d-]+)\.[a-f0-9]{16}\.json', path)
+            if not match or match[1] in archives:
+                raise ValueError(f'Invalid changelog archive path: {path}')
+            archives[match[1]] = site + path
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            for anchor, data in zip(archives, pool.map(read, archives.values())):
+                entry = json.loads(data)
+                if (not isinstance(entry, dict) or entry.get('anchor') != anchor
+                        or not isinstance(entry.get('html'), str)
+                        or not entry['html'].strip().startswith('<article ')
+                        or not entry['html'].strip().endswith('</article>')):
+                    raise ValueError(f'Invalid changelog archive entry: {anchor}')
+                article = Page()
+                article.feed(entry['html'])
+                for raw in article.links:
+                    add(raw, url + '#' + anchor)
+
     def read(url):
         if dist:
             path = exact_path(dist, unquote(urlsplit(url).path).lstrip('/'))
@@ -360,6 +406,7 @@ def collect(dist=None, site=SITE, inventory_retries=None):
             add(url, 'page inventory')
             parser = Page()
             parser.feed(content)
+            read_archives(url, parser.archives)
             documents += 1
             for raw in parser.links + js_links('\n'.join(parser.inline)):
                 add(raw, url)
@@ -383,6 +430,7 @@ def collect(dist=None, site=SITE, inventory_retries=None):
                         raise ValueError(f'Cannot inventory linked page {url}: HTTP {record["status"]}')
                     parser = Page()
                     parser.feed(content)
+                    read_archives(url, parser.archives)
                     documents += 1
                     for raw in parser.links + js_links('\n'.join(parser.inline)):
                         add(raw, url)
@@ -449,12 +497,12 @@ def write_report(report, path, strict=False):
                          ('access-limited', 'External access warnings'),
                          ('transport-limited', 'External transport warnings')]:
         lines += ['## ' + title, '']
-        for record in report['records']:
+        for record in sorted(report['records'], key=lambda item: -len(item.get('sources', []))):
             if record['classification'] == label:
                 detail = (record.get('access_restriction') or record.get('transport_restriction')
                           or record.get('error') or record.get('evidence', ''))
                 lines.append(f'- {record.get("status", record.get("evidence"))}: {record["url"]} '
-                             f'({detail}; from {record["sources"][0]})')
+                             f'({detail}; {len(record["sources"])} sources, first: {record["sources"][0]})')
         lines.append('')
     path.with_suffix('.md').write_text('\n'.join(lines))
     print(json.dumps({key: report[key] for key in ('documents', 'targets', 'counts', 'result', 'exit_code')}))

@@ -32,3 +32,12 @@ test('the Soon flag mirrors the manifest status, and Agent Router is released', 
   assert.equal(router?.soon, false)
   assert.equal(router?.href, 'https://github.com/FlorianBruniaux/agent-router')
 })
+
+test('StarMapper and dep-scope keep direct links alongside their official repositories', async () => {
+  const { getFooterEcosystemProjects } = await import('./footer-ecosystem.ts')
+  const sources = getFooterEcosystemProjects().filter(p => p.repository)
+  assert.deepEqual(sources.map(p => [p.href, p.repository]).sort(), [
+    ['https://starmapper.bruniaux.com/', 'https://github.com/FlorianBruniaux/starmapper'],
+    ['https://www.npmjs.com/package/@florianbruniaux/dep-scope', 'https://github.com/FlorianBruniaux/node-dep-scope'],
+  ])
+})

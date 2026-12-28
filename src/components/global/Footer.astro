@@ -7,9 +7,10 @@ interface Props {
   compact?: boolean
   /** "Read the Guide" call to action; hidden on guide pages (UX-21). */
   showGuideCta?: boolean
+  showRepositories?: boolean
 }
 
-const { compact = false, showGuideCta = true } = Astro.props
+const { compact = false, showGuideCta = true, showRepositories = false } = Astro.props
 
 // Sentence case everywhere: only the first word, product names and acronyms
 // keep a capital, so the columns read as one list.
@@ -149,6 +150,17 @@ const ecosystemProjects = getFooterEcosystemProjects()
               >
                 {project.label}
               </a>
+              {showRepositories && project.repository && (
+                <a
+                  class="footer-link footer-source"
+                  href={project.repository}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`GitHub repository for ${project.title}`}
+                >
+                  GitHub
+                </a>
+              )}
               {project.soon && <SoonBadge />}
             </li>
           ))}
@@ -290,8 +302,15 @@ const ecosystemProjects = getFooterEcosystemProjects()
     gap: 0.5rem 1.5rem;
   }
 
+  .footer-ecosystem .footer-source {
+    font-size: 0.8rem;
+    text-decoration: underline !important;
+    text-underline-offset: 0.18em;
+  }
+
   .footer-ecosystem li {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem;
     min-width: 0;

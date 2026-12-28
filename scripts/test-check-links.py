@@ -14,6 +14,56 @@ spec.loader.exec_module(links)
 
 
 class LinkChecks(unittest.TestCase):
+    def test_interstitials_are_not_evidence_of_a_post(self):
+        reddit = 'https://www.reddit.com/r/example/comments/123/'
+        other = 'https://example.org/'
+        for url, page in [(reddit, '<title>Reddit - Prove your humanity</title>'),
+                          (reddit, '<title>Reddit</title>'),
+                          ('https://x.com/search', '<title>X</title><h1>JavaScript is not available</h1>'),
+                          (other, '<title>Vercel Security Checkpoint</title>')]:
+            self.assertTrue(links.restriction_reason(url, 200, url, {}, page))
+            for status in (404, 410):
+                self.assertIsNone(links.restriction_reason(url, status, url, {}, page))
+        self.assertIsNone(links.restriction_reason(reddit, 200, reddit, {}, '<title>Reddit</title><h1>Post</h1>'))
+        self.assertIsNone(links.restriction_reason(other, 200, other, {}, '<title>Reddit</title>'))
+        ok = {'classification': 'http-ok', 'status': 200, 'effective_url': reddit}
+        challenge = dict(ok, classification='unverified', access_restriction='Reddit browser challenge', url=reddit)
+        with patch.object(links, 'request', side_effect=[(ok, ''), (challenge, '')]) as request:
+            record = links.check_http(reddit)
+            self.assertEqual(len(record['attempts']), 2)
+            request.assert_called_with(reddit)
+            self.assertEqual(links.apply_access_policy(record)['classification'], 'access-limited')
+        with patch.object(links, 'request', return_value=({'classification': 'unverified', 'status': 429}, '')) as request:
+            links.check_http(reddit)
+            self.assertEqual(request.call_count, 1)
+
+    def test_archived_changelog_links_are_included_and_incomplete_inventories_fail(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for path in links.DATASETS:
+                dataset = root / path.lstrip('/')
+                dataset.parent.mkdir(parents=True, exist_ok=True)
+                dataset.write_text('{}')
+            rel = '/changelog/entries/100---2025-01-09.0123456789abcdef.json'
+            archive = root / rel.lstrip('/')
+            archive.parent.mkdir(parents=True)
+            index = root / 'changelog/index.html'
+            index.write_text(f'<template data-archive="{rel}"></template>')
+            with self.assertRaisesRegex(ValueError, 'Missing inventory input'):
+                links.collect(dist=root)
+            data = {'anchor': '100---2025-01-09', 'html': '<article id="a"><a href="../blog/">Blog</a><a href="https://example.org/post">Post</a></article>'}
+            archive.write_text(json.dumps(data))
+            refs, count = links.collect(dist=root)
+            self.assertEqual(count, 1)
+            for key in ('https://example.org/post', links.SITE + '/blog/'):
+                self.assertEqual(refs[key], {links.SITE + '/changelog/#100---2025-01-09'})
+            archive.write_text(json.dumps(dict(data, anchor='200')))
+            with self.assertRaisesRegex(ValueError, 'Invalid changelog archive entry'):
+                links.collect(dist=root)
+            index.write_text('<template data-archive="https://example.org/test"></template>')
+            with self.assertRaisesRegex(ValueError, 'Invalid changelog archive path'):
+                links.collect(dist=root)
+
     def test_check_web_links_requests_html_but_not_for_inventory_or_api_calls(self):
         response = links.subprocess.CompletedProcess([], 0, '\n{"http_code": 200}', '')
         with patch.object(links.subprocess, 'run', return_value=response) as curl, \

@@ -7,6 +7,7 @@ export interface FooterEcosystemProject {
   label: string
   title: string
   href: string
+  repository?: string
   soon: boolean
 }
 
@@ -18,6 +19,7 @@ export function getFooterEcosystemProjects(): FooterEcosystemProject[] {
     label: project.id,
     title: project.title,
     href: project.href,
+    repository: project.id === 'starmapper' || project.id === 'dep-scope' ? project.github : undefined,
     soon: 'status' in project && project.status === 'soon',
   }))
 }
