@@ -27,7 +27,7 @@ function kindOf(title: string): string {
 }
 ---
 
-<article class:list={['release', 'brand-card', { 'release-latest': latest, compact }]} id={release.anchor}>
+<article class:list={['release', 'brand-card', { 'release-latest': latest, compact }]} id={compact ? undefined : release.anchor}>
   <div class="release-heading">
     <div>
       <p class="release-kicker">

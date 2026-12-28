@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config'
 import starlight from '@astrojs/starlight'
 import sitemap from '@astrojs/sitemap'
+import { changelogArchive } from './plugins/changelog-archive.mjs'
 import tailwind from '@astrojs/tailwind'
 import { remarkGuideLinks } from './plugins/remark-guide-links.mjs'
 import { remarkHeadingIds } from './plugins/remark-heading-ids.mjs'
@@ -39,7 +40,7 @@ const PAGE_DATES = {
   'https://cc.bruniaux.com/cheatsheet/': publicationEdition.updatedAt,
   'https://cc.bruniaux.com/faq/': '2026-10-31',
   'https://cc.bruniaux.com/releases/': LATEST_CLAUDE_CODE_RELEASE_DATE_ISO,
-  'https://cc.bruniaux.com/changelog/': '2026-08-30',
+  'https://cc.bruniaux.com/changelog/': '2026-12-28',
   'https://cc.bruniaux.com/examples/': '2026-10-05',
   'https://cc.bruniaux.com/quiz/': '2026-06-08',
   'https://cc.bruniaux.com/security/': '2026-08-31',
@@ -156,6 +157,7 @@ export default defineConfig({
   }),
 
   integrations: [
+    changelogArchive(),
     starlight({
       title: 'Claude Code Guide',
       description: 'The Ultimate Claude Code Guide — comprehensive documentation for Claude Code power users.',

@@ -36,6 +36,35 @@ if (!frenchGuide.includes('id="7-hooks"') || !frenchGuide.includes('href="/guide
   failures.push('/guide/ultimate-guidefr/: expected the Hooks links to stay within the French guide')
 }
 
+for (const route of ['guide/memory-systems', 'guide/ultimate-guide/08-mcp', 'changelog']) {
+  const html = readFileSync(resolve(distDir, route, 'index.html'), 'utf8')
+  const descriptions = [...html.matchAll(/<meta\b[^>]*name="description"[^>]*content="([^"]*)"/g)]
+  if (descriptions.length !== 1 || descriptions[0][1].length < 100 || descriptions[0][1].length > 160) {
+    failures.push(`/${route}/: expected one concise description (100 to 160 characters)`)
+  }
+}
+
+const changelog = readFileSync(resolve(distDir, 'changelog/index.html'), 'utf8')
+const archives = [...changelog.matchAll(/<details\b[^>]*id="([\d-]+)"[^>]*class="archive-entry\b[^>]*>[\s\S]*?data-archive="(\/changelog\/entries\/[\d-]+\.[a-f0-9]{16}\.json)"/g)]
+if (!archives.length || archives.length !== (changelog.match(/class="archive-entry\b/g) ?? []).length
+  || Buffer.byteLength(changelog) > 512 * 1024 || changelog.includes('data-release-body')) {
+  failures.push('/changelog/: expected a lightweight release index with one asset per earlier release')
+}
+for (const [, id, asset] of archives) {
+  const release = JSON.parse(readFileSync(resolve(distDir, asset.slice(1)), 'utf8'))
+  if (release.anchor !== id || !release.html.includes('<article class="release')
+    || !changelog.includes('CHANGELOG.md#' + id + '"')) {
+    failures.push(`/changelog/#${id}: missing notes, fragment mismatch or missing fallback`)
+  }
+}
+
+const rss = readFileSync(resolve(distDir, 'rss.xml'), 'utf8')
+for (const [, anchor] of rss.matchAll(/\/changelog\/#([a-z0-9-]+)/g)) {
+  if (changelog.split('id="' + anchor + '"').length !== 2) {
+    failures.push(`/changelog/#${anchor}: RSS fragment must resolve exactly once`)
+  }
+}
+
 if (failures.length > 0) {
   console.error('Built SEO contract failures:')
   for (const failure of failures) console.error(`- ${failure}`)
