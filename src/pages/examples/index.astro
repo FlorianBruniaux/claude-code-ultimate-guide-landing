@@ -38,9 +38,6 @@ const jsonLd = [
 ---
 
 <Layout title={title} description={description} jsonLd={jsonLd}>
-  <!-- Highlight.js CSS -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-
   <header class="page-hero">
     <div class="container">
       <h1>Examples catalog</h1>
@@ -254,7 +251,9 @@ const jsonLd = [
     .file-content { display: none; padding: 0; background-color: var(--bg-primary); border-top: 1px solid var(--border-light); }
     .file-item.viewing .file-content { display: block; }
     .file-content pre { margin: 0; padding: var(--space-md) var(--space-lg); overflow-x: auto; font-size: 0.8125rem; line-height: 1.6; }
-    .file-content code { font-family: var(--font-mono); background: none; padding: 0; }
+    .file-content code { font-family: var(--font-mono); background: none; padding: 0; color: var(--text-primary); }
+    .file-content .hljs :is(.hljs-keyword, .hljs-literal, .hljs-selector-tag, .hljs-attr) { color: var(--accent); }
+    .file-content .hljs :is(.hljs-comment, .hljs-quote) { color: var(--text-muted); font-style: italic; }
 
     .toast {
       position: fixed;
@@ -359,7 +358,8 @@ const jsonLd = [
       else {
         viewBtn.textContent = '...';
         const content = await loadContent(path); const filename = path.split('/').pop() ?? path; const language = getLanguage(filename);
-        contentEl.innerHTML = `<pre><code class="language-${language}">${escapeHtml(content)}</code></pre>`;
+        contentEl.innerHTML = `<pre tabindex="0" role="region"><code class="language-${language}">${escapeHtml(content)}</code></pre>`;
+        contentEl.querySelector('pre')?.setAttribute('aria-label', `Source: ${filename}`);
         const code = contentEl.querySelector<HTMLElement>('code');
         if (code) hljs.highlightElement(code);
         fileItem.classList.add('viewing'); viewBtn.classList.add('active'); viewBtn.textContent = 'Hide';

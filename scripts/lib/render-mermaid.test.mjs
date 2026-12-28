@@ -1,13 +1,9 @@
 import assert from 'node:assert/strict'
-import { after, test } from 'node:test'
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { test } from 'node:test'
+import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { Window } from 'happy-dom'
 
 // Substitute only the slow external renderer. All SVG post-processing stays real.
-const workspace = mkdtempSync(join(tmpdir(), 'mermaid-svg-test-'))
-const originalPath = process.env.PATH
 const fixture = `<svg id="my-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-labelledby="chart-title chart-desc" aria-describedby="chart-desc">
 <title id="chart-title">A diagram #node url(#node)</title><desc id="chart-desc">Diagram description</desc>
 <style>#my-svg{fill:#fff;color:#abc}#my-svg #node,#fff{stroke:#fff;clip-path:url("#clip")}#my-svg #note\\:1{fill:url(#gradient)}@media (prefers-reduced-motion:reduce){#node{animation:none}}#node::after{content:"#node url(#node)"}</style>
@@ -15,23 +11,21 @@ const fixture = `<svg id="my-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink
 <g id="node" data-id="node" data-note="#node url(#node)" marker-end="url(#arrow)" style="clip-path: url('#clip'); fill: #fff" aria-labelledby="chart-title chart-desc"><use href="#symbol"/><use xlink:href="#symbol"/></g>
 <g id='note:1'/><g id="fff"/><a href="https://example.com/#node">External #node</a><a href="#outside">Outside</a><text>#node url(#node)</text>
 </svg>`
-const fixturePath = join(workspace, 'fixture.svg')
-writeFileSync(fixturePath, fixture)
-writeFileSync(join(workspace, 'npx'), `#!${process.execPath}
-const fs = require('node:fs')
-const args = process.argv.slice(2)
-if (args.includes('--version')) process.exit(0)
-fs.writeFileSync(args[args.indexOf('-o') + 1], fs.readFileSync(${JSON.stringify(fixturePath)}))
-`, { mode: 0o755 })
-process.env.PATH = `${workspace}:${originalPath}`
 const { renderSVG } = await import('./render-mermaid.mjs')
-after(() => {
-  process.env.PATH = originalPath
-  rmSync(workspace, { recursive: true, force: true })
-})
+const { renderMermaidBlocks } = await import('./render-mermaid-blocks.mjs')
+const renderedInputs = []
+function fixtureRunner(command, args, options) {
+  assert.equal(command, process.execPath)
+  assert.match(args[0], /cli\.js$/)
+  assert.equal(JSON.parse(readFileSync(args[args.indexOf('-p') + 1], 'utf8')).headless, true)
+  assert.equal(options.shell, undefined)
+  assert.equal(options.timeout, 30000)
+  renderedInputs.push(args[args.indexOf('-i') + 1])
+  writeFileSync(args[args.indexOf('-o') + 1], fixture)
+}
 
 function rendered(id = 'page-0', theme = 'neutral') {
-  const svg = renderSVG('graph TD; A-->B', id, theme)
+  const svg = renderSVG('graph TD; A-->B', id, theme, 30000, fixtureRunner)
   assert.ok(svg, 'the renderer returns its processed SVG')
   return svg
 }
@@ -91,4 +85,18 @@ test('visible text, data attributes and external references remain unchanged', (
   assert.equal(node.getAttribute('data-note'), '#node url(#node)')
   assert.equal(document.querySelector('a').getAttribute('href'), 'https://example.com/#node')
   assert.equal(document.querySelectorAll('a')[1].getAttribute('href'), '#outside')
+})
+
+test('render workspaces are unique and removed after every invocation', () => {
+  rendered('same-id'); rendered('same-id')
+  assert.equal(new Set(renderedInputs).size, renderedInputs.length)
+  assert.ok(renderedInputs.every(path => !existsSync(path)))
+})
+
+test('a successful process without fresh SVG output cannot reuse a previous result', () => {
+  assert.equal(renderSVG('graph TD; A-->B', 'missing-output', 'neutral', 30000, () => {}), null)
+})
+
+test('a failed theme stops guide generation instead of publishing raw Mermaid', () => {
+  assert.throws(() => renderMermaidBlocks('```mermaid\ngraph TD; A-->B\n```', 'failed', () => null), /both themes are required/)
 })

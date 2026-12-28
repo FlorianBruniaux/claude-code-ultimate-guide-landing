@@ -5,26 +5,20 @@
  * Used by both build-diagrams-data.mjs and prepare-guide-content.mjs.
  */
 
-import { readFileSync, writeFileSync, existsSync } from 'fs'
-import { execSync } from 'child_process'
-import { resolve } from 'path'
+import { readFileSync, writeFileSync, existsSync, mkdtempSync, rmSync } from 'fs'
+import { execFileSync } from 'child_process'
+import { resolve, dirname } from 'path'
+import { fileURLToPath } from 'url'
 import os from 'os'
 
-// Check if mmdc is available once, at import time
-let mmdcAvailable = false
+// Resolve the installed CLI without a package-manager subprocess or download.
+let mermaidCLI
 try {
-  execSync('npx --no-install mmdc --version', { stdio: 'pipe' })
-  mmdcAvailable = true
-} catch {
-  try {
-    execSync('npx mmdc --version', { stdio: 'pipe', timeout: 30000 })
-    mmdcAvailable = true
-  } catch {
-    // mmdc not available — callers will fall back gracefully
-  }
-}
-
-export { mmdcAvailable }
+  const root = resolve(dirname(fileURLToPath(import.meta.resolve('@mermaid-js/mermaid-cli'))), '..')
+  const manifest = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'))
+  mermaidCLI = resolve(root, manifest.bin.mmdc)
+} catch { /* Report the missing locked dependency when rendering is requested. */ }
+export const mmdcAvailable = Boolean(mermaidCLI && existsSync(mermaidCLI))
 
 // Mermaid reuses marker, node and accessibility IDs across rendered SVGs.
 // Rewrite references by syntax, never by a global '#id' replacement (hex colours
@@ -98,24 +92,28 @@ export function namespaceSVGIds(svg, prefix) {
  * @param {number} timeoutMs - Maximum CLI execution time
  * @returns {string|null}      - SVG string or null on failure
  */
-export function renderSVG(mermaidCode, diagramId, theme = 'neutral', timeoutMs = 30000) {
+export function renderSVG(mermaidCode, diagramId, theme = 'neutral', timeoutMs = 30000, run = execFileSync) {
   if (!mmdcAvailable) return null
 
   const safeId = diagramId.replace(/[^a-z0-9]/gi, '-')
-  const tmpIn  = resolve(os.tmpdir(), `mermaid-${safeId}.mmd`)
-  const tmpOut = resolve(os.tmpdir(), `mermaid-${safeId}.svg`)
+  const workspace = mkdtempSync(resolve(os.tmpdir(), 'mermaid-render-'))
+  const tmpIn  = resolve(workspace, 'input.mmd')
+  const tmpOut = resolve(workspace, 'output.svg')
+  const config = resolve(workspace, 'puppeteer.json')
 
   try {
     writeFileSync(tmpIn, mermaidCode, 'utf-8')
-
-    execSync(
-      `npx mmdc -i "${tmpIn}" -o "${tmpOut}" -t ${theme} -b transparent`,
-      { stdio: 'pipe', timeout: timeoutMs }
-    )
+    writeFileSync(config, JSON.stringify({
+      headless: true,
+      ...(process.env.PUPPETEER_EXECUTABLE_PATH ? { executablePath: process.env.PUPPETEER_EXECUTABLE_PATH } : {}),
+    }))
+    run(process.execPath, [mermaidCLI, '-i', tmpIn, '-o', tmpOut, '-p', config, '-t', theme, '-b', 'transparent'],
+      { stdio: 'pipe', timeout: timeoutMs, maxBuffer: 16 * 1024 * 1024 })
 
     if (!existsSync(tmpOut)) return null
 
     let svg = readFileSync(tmpOut, 'utf-8')
+    if (!/<svg\b/.test(svg)) throw new Error('Mermaid did not produce an SVG')
 
     // Remove XML prolog if present
     svg = svg.replace(/<\?xml[^>]*\?>\s*/g, '')
@@ -130,5 +128,7 @@ export function renderSVG(mermaidCode, diagramId, theme = 'neutral', timeoutMs =
   } catch (err) {
     console.warn(`[mermaid] WARNING: mmdc failed for ${diagramId}: ${err.message}`)
     return null
+  } finally {
+    rmSync(workspace, { recursive: true, force: true })
   }
 }

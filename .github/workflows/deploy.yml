@@ -123,6 +123,11 @@ jobs:
       - name: Test the built site
         run: pnpm test:built
 
+      - name: Check examples keyboard accessibility
+        run: pnpm check:examples-a11y
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome-stable
+
       - name: Check public pages for workstation paths
         run: python3 ../claude-code-ultimate-guide/scripts/check-public-paths.py --dist dist
 

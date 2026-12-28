@@ -4,6 +4,15 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ## [Unreleased]
 
+### Announcement accessibility and diagram rendering
+
+- Give the announcement a named region and an explicitly labelled icon button. Preserve keyboard focus when dismissing it and keep the close icon fully opaque.
+- Preserve the skip-to-content label color against the generic link rule; the focused link must remain readable on its accent background.
+- Use local theme tokens for example syntax colors in light and dark mode, instead of an external dark-only stylesheet. Keep the final footer links clear of the fixed feedback control.
+- Give scrollable example source regions a keyboard focus stop and a file-specific accessible name.
+- Check the skip link, announcement dismissal and the examples keyboard workflow in CI against the built site, in both themes.
+- Run the installed Mermaid CLI directly with the current headless browser mode and isolated temporary files. Require both diagram themes during guide generation, rather than silently publishing an unrendered block after a failed render.
+
 ### Keyboard access to examples
 
 - Make category toggles native buttons with expanded state, visible focus and focus retained after rendering. Let filtered categories collapse, announce search results and copy status, and keep focus in the search field when Escape clears the catalog.

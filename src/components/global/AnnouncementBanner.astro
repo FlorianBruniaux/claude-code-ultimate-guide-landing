@@ -13,7 +13,7 @@
 const BANNER_ID = 'banner-december-2026-13'
 ---
 
-<div id="announcement-banner" class="ann-banner" data-banner-id={BANNER_ID} aria-label="Announcement">
+<div id="announcement-banner" class="ann-banner" data-banner-id={BANNER_ID} role="region" aria-label="Announcement">
   <div class="ann-inner">
     <div class="ann-content">
       <span class="ann-badge">DEC 2026</span>
@@ -37,7 +37,11 @@ const BANNER_ID = 'banner-december-2026-13'
       class="ann-close"
       aria-label="Dismiss announcement"
       type="button"
-    >×</button>
+    >
+      <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+    </button>
   </div>
 </div>
 
@@ -51,9 +55,16 @@ const BANNER_ID = 'banner-december-2026-13'
     banner?.remove()
   }
 
-  document.getElementById('ann-close')?.addEventListener('click', () => {
+  document.getElementById('ann-close')?.addEventListener('click', (event) => {
     localStorage.setItem(STORAGE_KEY, '1')
     banner?.remove()
+    if (event.detail === 0) {
+      const target = document.querySelector<HTMLElement>('main h1') ?? document.getElementById('main-content')
+      if (target) {
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+        target.focus({ preventScroll: true })
+      }
+    }
   })
 </script>
 
@@ -188,7 +199,7 @@ const BANNER_ID = 'banner-december-2026-13'
   padding: 0;
   line-height: 1;
   border-radius: 3px;
-  opacity: 0.6;
+  opacity: 1;
   transition: opacity 0.15s;
 }
 
