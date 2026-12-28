@@ -52,6 +52,38 @@ class Delivery(unittest.TestCase):
         plan = d.prepare(self.snapshot(), deepcopy(old), SHA, self.clock)
         return d.deliver(plan, self.get, self.send, self.save, lambda: self.clock, self.pause)
 
+    def test_reviewed_intervening_edit_deferred_until_enabled(self):
+        current = self.snapshot()
+        old = self.original['fingerprints'][GUIDE]
+        with patch.object(d, 'REVIEWED', d.digest(current['fingerprints'])), \
+                patch.object(d, 'PRE_EDIT', {GUIDE: old}):
+            init = d.prepare(current, None, SHA, self.clock)
+            self.assertIsNone(d.transport(SHA, SHA, init))
+            self.assertEqual(init['candidates'], [])
+            self.assertEqual(init['ledger']['known'], self.original['fingerprints'])
+            self.assertNotEqual(current['fingerprints'][GUIDE], old)
+            self.assertEqual(self.run_delivery(d.seal(init['ledger']), (200, None))['received'], 1)
+            self.assertEqual(self.run_delivery(self.record)['posts'], 0)
+            self.assertEqual(self.calls, [[GUIDE]])
+
+    def test_wrong_pre_edit_hash_blocks_bootstrap(self):
+        current = self.snapshot()
+        with patch.object(d, 'REVIEWED', d.digest(current['fingerprints'])), \
+                patch.object(d, 'PRE_EDIT', {GUIDE: 'b' * 64}), self.assertRaises(ValueError):
+            d.prepare(current, None, SHA, self.clock)
+
+    def test_generated_date_is_not_editorial_content(self):
+        def fingerprint(date, text):
+            html = (f'<link rel="canonical" href="{GUIDE}"><main><p class="last-updated x">'
+                    f'Last updated: <time>{date}</time></p><p>{text}</p></main>')
+            p = site.Page()
+            p.feed(html)
+            p.close()
+            return p.evaluate(GUIDE)[1]
+        a, b = 'Dec 27, 2026', 'Dec 28, 2026'
+        self.assertEqual(fingerprint(a, a), fingerprint(b, a))
+        self.assertNotEqual(fingerprint(a, a), fingerprint(a, b))
+
     def test_exact_seed_only_and_missing_or_corrupt_reference(self):
         with self.assertRaises(ValueError):
             self.run_delivery(None)

@@ -16,7 +16,15 @@ import indexnow as site
 ENDPOINT = 'https://api.indexnow.org/indexnow'
 # Frozen from the independently verified production inventory. Never derived
 # from a preview cache at runtime. A lost checkpoint cannot cause a backfill.
-ORIGINAL = 'b2f710a184f7557a4ac5e2bf24a839c9f0d15cde6a3bb35ef6e8daac824aa63b'
+# Same 501 pages normalized without the generated chapter date. Only these
+# three reviewed editorial updates landed between the inventory and deployment.
+ORIGINAL = '3d1c7eda6cd97a695db2a96a387adea1daf99e553dadc58556f8168c68b952b8'
+REVIEWED = '17b6a0db75bdf85a5ad410fa2164076161c8c31fe61f1a3d6bd721e6b1b9f470'
+PRE_EDIT = {
+    'https://cc.bruniaux.com/changelog/': '59901747cbb91526139b63f72b18cad23f925cc4bdb1def3946c103fe822b679',
+    'https://cc.bruniaux.com/guide/memory-systems/': '85d5f78e6cda4b925e8d9996f7f91f57f90b1ca10bc22215f5055a6ab126dd7a',
+    'https://cc.bruniaux.com/guide/ultimate-guide/08-mcp/': '3cc974300a25a27f8e390295693ad5ff443b3499afc62e77f18afa1864432d4a',
+}
 HOST, BASE, KEY = site.HOST, site.BASE, site.KEY
 ROOT = BASE + '/'
 MAX_ATTEMPTS = 3
@@ -67,6 +75,10 @@ def prepare(snapshot, prior, release, now):
             snapshot['release'] != release or not re.fullmatch('[a-f0-9]{40}(:[0-9]+:[0-9]+)?', release)):
         raise ValueError('Unexpected production snapshot')
     if prior is None:
+        # Seed the original state, never mark intervening edits as delivered.
+        # Both inventories are pinned. A different inventory still fails closed.
+        if digest(fps) == REVIEWED and PRE_EDIT.keys() <= fps.keys():
+            fps = {**fps, **PRE_EDIT}
         if digest(fps) != ORIGINAL:
             raise ValueError('Missing live reference. Stop and reconcile. No backfill.')
         ledger = dict(schema=1, host=HOST, original=ORIGINAL, known=dict(fps),

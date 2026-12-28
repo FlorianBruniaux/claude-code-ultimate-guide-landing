@@ -9,6 +9,15 @@ requires the frozen digest of the 501 production fingerprints checked on
 Once initialized, set the variable to `true`. Absence of a live reference
 then fails closed. Never reconstruct receipts from a dry-run cache.
 
+The v2 preview ignores the shared date inside the guide's generated
+`p.last-updated` field. Dates in the article text still count. On the first
+run, the original 501-page inventory and the snapshot after three intervening
+edits have separate pinned digests. Only that exact second snapshot may use
+the three pre-edit fingerprints to reconstruct the verified original. The
+restored digest must match. Initialization cannot notify. The next enabled
+run compares current production with the original inventory so the changelog,
+memory systems and MCP edits remain eligible.
+
 Each production run uses the existing serialized job and stores two separate
 Actions artifacts. The intent precedes all network writes. The ledger carries
 known fingerprints, receipts (200 received or 202 key pending), pending changes

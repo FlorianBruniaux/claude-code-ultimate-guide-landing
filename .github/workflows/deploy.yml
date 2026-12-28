@@ -313,8 +313,8 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .indexnow/state.json
-          key: indexnow-preview-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: indexnow-preview-v1-
+          key: indexnow-preview-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-preview-v2-
       - name: Compare live HTML (GET only)
         if: steps.public.outputs.matched == 'true'
         env:
@@ -338,7 +338,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .indexnow/state.json
-          key: indexnow-preview-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          key: indexnow-preview-v2-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Locate production journal
         id: journal
         if: steps.public.outputs.matched == 'true' && env.INDEXNOW_ENABLED == 'true'

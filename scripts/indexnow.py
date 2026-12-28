@@ -37,6 +37,7 @@ class Page(HTMLParser):
         self.main, self.body = [], []
         self.area = self.skip = self.title = 0
         self.metric = []
+        self.updated = False
 
     def handle_starttag(self, tag, attrs):
         d = {k: v or '' for k, v in attrs}
@@ -50,6 +51,8 @@ class Page(HTMLParser):
                 or classes & {'guide-stars', 'sponsor-snapshot'}
                 or (tag == 'p' and {'mt-2', 'text-xs', 'text-text-muted', 'leading-relaxed'} <= classes)):
             self.metric.append(tag)
+        if tag == 'p' and 'last-updated' in classes:
+            self.updated = True
         if tag == 'main':
             self.area += 1
         if tag == 'title':
@@ -66,6 +69,8 @@ class Page(HTMLParser):
             self.handle_data(d.get('href' if tag == 'a' else 'alt', ''))
 
     def handle_endtag(self, tag):
+        if tag == 'p':
+            self.updated = False
         if tag in ('script', 'style', 'svg', 'template', 'noscript'):
             self.skip = max(self.skip - 1, 0)
         elif self.metric and tag == self.metric[-1]:
@@ -76,6 +81,9 @@ class Page(HTMLParser):
             self.title = 0
 
     def handle_data(self, data):
+        # Shared guide timestamps can advance for an edit to a different chapter.
+        if self.updated and re.fullmatch(r'[A-Z][a-z]{2} \d{1,2}, \d{4}', data.strip()):
+            return
         if self.metric and (re.fullmatch(r'[\d\s.,\u202f]+[kKmM]?(?:\s*(?:stars|étoiles|GitHub stars|étoiles sur GitHub)(?:\s*↗)?)?', data.strip())
                             or data.strip().startswith(('Updated ', 'Mis à jour le ', 'Cached GitHub snapshot', 'Données GitHub en cache'))):
             return
