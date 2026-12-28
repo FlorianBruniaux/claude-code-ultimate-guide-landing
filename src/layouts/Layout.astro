@@ -46,6 +46,7 @@ const stats = await getSiteStats()
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    {Astro.url.pathname === '/' && <meta name="yandex-verification" content="c478e3da57324fe4" />}
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="canonical" href={canonicalURL} />
 

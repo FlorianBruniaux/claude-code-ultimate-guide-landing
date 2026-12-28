@@ -264,3 +264,72 @@ jobs:
         run: |
           npm install --global vercel@60.0.0
           vercel deploy --prebuilt --target preview --yes --token "$VERCEL_TOKEN"
+
+  indexnow-preview:
+    name: IndexNow dry run
+    needs: smoke
+    if: github.ref == 'refs/heads/main' && github.repository == 'FlorianBruniaux/claude-code-ultimate-guide-landing'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: read
+    concurrency:
+      group: indexnow-production-preview
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Confirm production release
+        id: public
+        env:
+          SHA: ${{ github.sha }}
+          RELEASE: ${{ github.sha }}:${{ github.run_id }}:${{ github.run_attempt }}
+        run: |
+          set -eu
+          if [ "$(git rev-parse HEAD)" != "$SHA" ]; then
+            echo "Superseded by another main revision, skipping."
+            exit 0
+          fi
+          python3 -B scripts/test_indexnow.py
+          for _ in {1..12}; do
+            if [ "$(curl -fsS --max-time 10 'https://cc.bruniaux.com/indexnow-release.txt')" = "$RELEASE" ]; then
+              echo 'matched=true' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Public host does not serve the expected release"
+          exit 1
+      - name: Restore previous dry run
+        if: steps.public.outputs.matched == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow/state.json
+          key: indexnow-preview-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-preview-v1-
+      - name: Compare live HTML (GET only)
+        if: steps.public.outputs.matched == 'true'
+        env:
+          RELEASE: ${{ github.sha }}:${{ github.run_id }}:${{ github.run_attempt }}
+        run: |
+          args=()
+          if test -f .indexnow/state.json; then
+            args=(--previous .indexnow/state.json)
+          fi
+          python3 -B scripts/indexnow.py --release "$RELEASE" --output .indexnow "${args[@]}"
+      - name: Record dry run
+        if: always() && steps.public.outputs.matched == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-preview-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .indexnow/report.json
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Save preview baseline only after a complete inspection
+        if: success() && steps.public.outputs.matched == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow/state.json
+          key: indexnow-preview-v1-${{ github.run_id }}-${{ github.run_attempt }}

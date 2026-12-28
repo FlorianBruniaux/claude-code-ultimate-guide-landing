@@ -1,7 +1,30 @@
-# IndexNow ownership and submission
+# IndexNow preview for cc.bruniaux.com
 
-Public host: https://cc.bruniaux.com. Public verification key: `cd76d8c880a7d5e9a2113145db82aa3a`.
+The public verification file is https://cc.bruniaux.com/cd76d8c880a7d5e9a2113145db82aa3a.txt. Keep its exact content.
+There is no submission transport. The planner makes only GET requests to the
+canonical host, and it does not register a property with any webmaster service.
 
-The key is intentionally public in `/cd76d8c880a7d5e9a2113145db82aa3a.txt`; it is not an account credential. After deploying, verify HTTP 200 and an exact key body before submitting canonical changed URLs through IndexNow. Use the canonical HTTPS host and exclude legacy HTML redirects, private routes and fragments. Save the response in the dated audit evidence. HTTP 200/202 acknowledges submission, not indexing or a traffic gain.
+After a successful production deployment, the workflow checks the current main
+commit against the deployed release marker before and after the crawl. Pages
+markers also distinguish scheduled rebuilds from the same commit. A deployment
+superseded by another revision must never supply a baseline for that new version.
 
-This change adds ownership and permits an initial submission. It does not install a recurring IndexNow job. Bing Webmaster ownership/login is separate.
+The first run (or a missing Actions cache) takes a baseline without selecting
+historical pages. Later runs compare normalized main content, link targets,
+image alternatives, title and description. Scripts and bundled asset filenames
+do not trigger a notification. See the report artifact for skips and errors.
+Sitemap removals require a separate check for a real 404 or 410. Unknown paths,
+aliases, redirects, parameters, drafts, robots exclusions and noindex are excluded.
+Pending removals persist across comparisons until a page returns or a separate
+review resolves them. A failed crawl does not update the cache. Preview state is never a receipt.
+
+Test offline with `python3 -B scripts/test_indexnow.py`. For a built site with
+a production-format marker, run:
+
+```sh
+python3 -B scripts/indexnow.py --root dist --release "$(cat dist/indexnow-release.txt)" --output .indexnow-first
+python3 -B scripts/indexnow.py --root dist --release "$(cat dist/indexnow-release.txt)" --previous .indexnow-first/state.json --output .indexnow-second
+```
+
+A future sender requires separate approval, a separate acknowledged checkpoint
+and a fresh check of the selected URLs. HTTP acceptance would not prove indexing.
