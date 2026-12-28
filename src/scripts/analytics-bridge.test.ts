@@ -1,3 +1,4 @@
+import { blockPendingMeasurements } from './audience-withdrawal.ts'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
@@ -134,4 +135,23 @@ test('blocked storage and data layer do not break preferences or the page', () =
   assert.doesNotThrow(() => { f.click(settings); f.click(decline) })
   assert.ok(!allowed())
   f.view.close()
+})
+
+test('withdrawal drops queued hits for this stream only and restores the original transport', async () => {
+  const calls: unknown[] = []
+  const fetch = async (input: RequestInfo | URL) => { calls.push(input); return new Response(null, { status: 204 }) }
+  const sendBeacon = (url: string | URL) => { calls.push(url); return true }
+  const view = { location: new URL('https://example.test/'), fetch, navigator: { sendBeacon } }
+  const endpoint = 'https://region1.google-analytics.com/g/collect?tid=G-SITE'
+  const restore = blockPendingMeasurements(view as unknown as Window, 'G-SITE')
+  assert.equal((await view.fetch(new Request(endpoint))).type, 'error')
+  assert.equal(view.navigator.sendBeacon(new URL(endpoint)), false)
+  assert.deepEqual(calls, [])
+  const other = [endpoint + '2', '/api/subscribe', 'https://notgoogle-analytics.com/g/collect?tid=G-SITE']
+  for (const url of other) await view.fetch(url)
+  assert.deepEqual(calls, other)
+  restore()
+  assert.equal(view.fetch, fetch)
+  assert.equal(view.navigator.sendBeacon, sendBeacon)
+  assert.equal((await view.fetch(endpoint)).status, 204)
 })

@@ -1,3 +1,5 @@
+import { blockPendingMeasurements } from './audience-withdrawal.ts'
+
 // Local to this guide. Permission to transfer an arrival is never permission to measure.
 const settingsKey = 'cc:audience:v1'
 const lifetime = 180 * 24 * 60 * 60 * 1000
@@ -20,6 +22,7 @@ export function initAudienceChoice(doc: Document & { prerendering?: boolean } = 
   const win = view
   const fr = doc.documentElement.lang.startsWith('fr')
   let pending: Decision | undefined
+  let restoreTransport: (() => void) | undefined
   let active = false
   let loaded = false
   let managing = false
@@ -102,6 +105,11 @@ export function initAudienceChoice(doc: Document & { prerendering?: boolean } = 
     const previous = active
     active = choice?.choice === 'accepted' && !doc.prerendering
     win[disableKey] = !active
+    if (previous && !active) restoreTransport = blockPendingMeasurements(win, gaId)
+    if (active && !previous) {
+      restoreTransport?.()
+      restoreTransport = undefined
+    }
     if (active && !previous) start()
     if (!active) stop()
     settings.hidden = !choice
