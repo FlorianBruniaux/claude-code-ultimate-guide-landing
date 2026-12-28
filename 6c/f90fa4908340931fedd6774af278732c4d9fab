@@ -1,0 +1,35 @@
+CHANGELOG.md
+  s_df86e0f63e87c4::t_45412fc172a618 7-11
+src/components/global/Header.astro
+  s_df86e0f63e87c4::t_33afd36e650cdc 233,241
+src/pages/examples/index.astro
+  s_1caf1c918828b5::t_697424fa77e784 86,90-91,97-103,128,185,188-193,203,310,317,379,383,385,387,398,402-405,408,426,432-436
+src/scripts/header-navigation.test.ts
+  s_df86e0f63e87c4::t_42e7ca825d92e1 7,70-85
+src/scripts/header-navigation.ts
+  s_1caf1c918828b5::t_233a4f9509ea07 121-122
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6cf90fa4908340931fedd6774af278732c4d9fab",
+  "prompts": {},
+  "sessions": {
+    "s_1caf1c918828b5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e833-9c41-7f21-ae53-8316f45ef013",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_df86e0f63e87c4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b8c3-c1ee-7691-9942-be9cd636f083",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
