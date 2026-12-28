@@ -11,6 +11,7 @@ All notable changes to the Claude Code Guide Landing Site.
 - Use local theme tokens for example syntax colors in light and dark mode, instead of an external dark-only stylesheet. Keep the final footer links clear of the fixed feedback control.
 - Give scrollable example source regions a keyboard focus stop and a file-specific accessible name.
 - Check the skip link, announcement dismissal and the examples keyboard workflow in CI against the built site, in both themes.
+- Bound browser cleanup in the CLI check and release leftover child-process handles after completed assertions; assertion failures retain a nonzero exit status.
 - Run the installed Mermaid CLI directly with the current headless browser mode and isolated temporary files. Require both diagram themes during guide generation, rather than silently publishing an unrendered block after a failed render.
 
 ### Keyboard access to examples

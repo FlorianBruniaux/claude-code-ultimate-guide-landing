@@ -100,7 +100,23 @@ try {
   }
   console.log(JSON.stringify({passed:true,scope:'Built Examples keyboard regression; clipboard uses a local test adapter.',checks},null,2))
 } finally {
-  await browser.close()
+  let deadline
+  const closed=await Promise.race([
+    browser.close().then(()=>true),
+    new Promise(resolve=>{deadline=setTimeout(()=>resolve(false),10000)}),
+  ])
+  clearTimeout(deadline)
+  if(!closed){
+    console.warn('Browser cleanup deadline reached; disposing remaining browser handles.')
+    browser.disconnect()
+    const child=browser.process()
+    if(child?.exitCode===null)child.kill('SIGKILL')
+    for(const stream of child?.stdio||[])stream?.destroy?.()
+  }
+  const stopped=new Promise(r=>server.close(r))
   server.closeAllConnections()
-  await new Promise(r=>server.close(r))
+  await stopped
 }
+// Reached only after all assertions and cleanup succeeded. Assertion failures
+// propagate through finally and keep a nonzero exit status.
+process.exit(0)
