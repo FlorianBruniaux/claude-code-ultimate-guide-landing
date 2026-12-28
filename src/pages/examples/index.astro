@@ -83,18 +83,24 @@ const jsonLd = [
   <div class="container">
     <ChapterLabel number="02" label="Catalog" />
     <div class="search-bar">
+      <label class="sr-only" for="searchInput">Search examples</label>
       <input type="text" class="search-input" id="searchInput" placeholder="Search examples... (press / to focus)" autocomplete="off">
     </div>
+
+    <p id="catalog-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
 
     <div class="stats" id="stats"></div>
 
     <main id="catalog" aria-label="Template catalog">
       {Object.entries(catalogCategories).map(([categoryId, category]) => (
         <section class="category expanded" data-category={categoryId} id={categoryId}>
-          <div class="category-header" data-toggle-category={categoryId}>
-            <h2 class="category-title"><span class="category-icon" aria-hidden="true">{category.icon}</span>{category.label || categoryId.replace(/-/g, ' ')} <span class="category-count">{category.files.length}</span></h2>
-          </div>
-          <div class="category-content">
+          <h2 class="category-heading">
+            <button type="button" class="category-header" data-toggle-category={categoryId} aria-expanded="true" aria-controls={`category-content-${categoryId}`}>
+              <span class="category-title"><span class="category-icon" aria-hidden="true">{category.icon}</span>{category.label || categoryId.replace(/-/g, ' ')} <span class="category-count">{category.files.length}</span></span>
+              <span class="category-toggle" aria-hidden="true">▼</span>
+            </button>
+          </h2>
+          <div class="category-content" id={`category-content-${categoryId}`}>
             <p class="category-description">{category.description}</p>
             <ul class="file-list">
               {category.files.map(file => (
@@ -119,7 +125,7 @@ const jsonLd = [
   </div>
   </section>
 
-  <div class="toast" id="toast">Copied to clipboard!</div>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <style is:global>
     .ex-band { padding: clamp(3rem, 6vw, 4.5rem) 0; }
@@ -176,8 +182,15 @@ const jsonLd = [
       box-shadow: none;
       overflow: hidden;
     }
+    .category-heading { margin: 0; font: inherit; }
     .category-header {
       display: flex;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
       align-items: center;
       justify-content: space-between;
       min-height: 44px;
@@ -187,6 +200,7 @@ const jsonLd = [
       transition: background-color 150ms ease, color 150ms ease;
     }
     .category-header:hover { background-color: var(--bg-tertiary); }
+    .category-header:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
     .category-title { display: flex; align-items: center; gap: 0.75rem; font-size: 1.1rem; font-weight: 600; }
     .category-icon { font-size: 1.25rem; }
     .category-count {
@@ -293,12 +307,14 @@ const jsonLd = [
     const examples: ExamplesData = EXAMPLES;
     const contentCache: Record<string, string> = {};
     const expandedCategories = new Set<string>();
+    const collapsedSearchCategories = new Set<string>();
 
     const catalogEl = document.querySelector<HTMLElement>('#catalog');
     const statsEl = document.querySelector<HTMLElement>('#stats');
     const searchInput = document.querySelector<HTMLInputElement>('#searchInput');
     const noResultsEl = document.querySelector<HTMLElement>('#noResults');
     const toastEl = document.querySelector<HTMLElement>('#toast');
+    const catalogStatus = document.querySelector<HTMLElement>('#catalog-status');
 
     if (!catalogEl || !statsEl || !searchInput || !noResultsEl || !toastEl) {
       throw new Error('Examples catalog markup is incomplete');
@@ -360,14 +376,15 @@ const jsonLd = [
 
     function renderCatalog(filter = '') {
       const filterLower = filter.toLowerCase();
-      let html = ''; let hasResults = false;
+      let html = ''; let hasResults = false; let visibleCount = 0;
       Object.entries(examples).forEach(([categoryId, category]) => {
         const filteredFiles = category.files.filter(file => file.name.toLowerCase().includes(filterLower) || file.description.toLowerCase().includes(filterLower) || categoryId.toLowerCase().includes(filterLower));
         if (filteredFiles.length === 0) return;
+        visibleCount += filteredFiles.length;
         hasResults = true;
-        const isExpanded = expandedCategories.has(categoryId) || filter !== '';
+        const isExpanded = filter !== '' ? !collapsedSearchCategories.has(categoryId) : expandedCategories.has(categoryId);
         const categoryName = category.label || categoryId.replace(/-/g, ' ').replace(/(^|\s)\S/g, t => t.toUpperCase());
-        html += '<div class="category ' + (isExpanded ? 'expanded' : '') + '" data-category="' + categoryId + '"><div class="category-header" data-toggle-category="' + categoryId + '"><div class="category-title"><span class="category-icon">' + category.icon + '</span><span>' + categoryName + '</span><span class="category-count">' + filteredFiles.length + '</span></div><span class="category-toggle">&#9660;</span></div><div class="category-content"><div class="category-description">' + category.description + '</div><ul class="file-list">' + filteredFiles.map(file => {
+        html += '<div class="category ' + (isExpanded ? 'expanded' : '') + '" data-category="' + categoryId + '"><h2 class="category-heading"><button type="button" class="category-header" data-toggle-category="' + categoryId + '" aria-expanded="' + isExpanded + '" aria-controls="category-content-' + categoryId + '"><span class="category-title"><span class="category-icon" aria-hidden="true">' + category.icon + '</span><span>' + categoryName + '</span><span class="category-count">' + filteredFiles.length + '</span></span><span class="category-toggle" aria-hidden="true">&#9660;</span></button></h2><div class="category-content" id="category-content-' + categoryId + '"><div class="category-description">' + category.description + '</div><ul class="file-list">' + filteredFiles.map(file => {
           const isDirectory = file.path.endsWith('/');
           const githubUrl = exampleLinks(file.path).github;
           const fileSlug = slugify(file.name);
@@ -378,12 +395,17 @@ const jsonLd = [
       });
       catalog.innerHTML = html;
       noResults.style.display = hasResults ? 'none' : 'block';
+      if (catalogStatus) catalogStatus.textContent = filter ? `${visibleCount} examples match "${filter}".` : `${visibleCount} examples available.`;
     }
 
     function toggleCategory(categoryId: string) {
-      if (expandedCategories.has(categoryId)) expandedCategories.delete(categoryId);
+      if (searchField.value !== '') {
+        if (collapsedSearchCategories.has(categoryId)) collapsedSearchCategories.delete(categoryId);
+        else collapsedSearchCategories.add(categoryId);
+      } else if (expandedCategories.has(categoryId)) expandedCategories.delete(categoryId);
       else expandedCategories.add(categoryId);
       renderCatalog(searchField.value);
+      catalog.querySelector<HTMLButtonElement>(`[data-toggle-category="${categoryId}"]`)?.focus({ preventScroll: true });
     }
 
     async function handleView(path: string, btn: HTMLButtonElement) {
@@ -401,13 +423,17 @@ const jsonLd = [
     }
 
     let debounceTimer: ReturnType<typeof setTimeout> | undefined;
-    searchField.addEventListener('input', () => { if (debounceTimer) clearTimeout(debounceTimer); debounceTimer = setTimeout(() => renderCatalog(searchField.value), 150); });
+    searchField.addEventListener('input', () => { if (debounceTimer) clearTimeout(debounceTimer); collapsedSearchCategories.clear(); debounceTimer = setTimeout(() => renderCatalog(searchField.value), 150); });
 
     document.addEventListener('keydown', (e) => {
       const activeTag = document.activeElement?.tagName;
       const typingElsewhere = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || (document.activeElement instanceof HTMLElement && document.activeElement.isContentEditable);
       if (e.key === '/' && document.activeElement !== searchField && !typingElsewhere) { e.preventDefault(); searchField.focus(); }
-      if (e.key === 'Escape') { searchField.blur(); searchField.value = ''; renderCatalog(''); }
+      if (e.key === 'Escape' && (document.activeElement === searchField || catalog.contains(document.activeElement))) {
+        e.preventDefault();
+        if (debounceTimer) clearTimeout(debounceTimer);
+        searchField.value = ''; collapsedSearchCategories.clear(); renderCatalog(''); searchField.focus();
+      }
     });
 
     function handleHashNavigation() {

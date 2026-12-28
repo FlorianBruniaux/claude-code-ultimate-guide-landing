@@ -230,7 +230,7 @@ const panels = navigationSections.map((section) => {
         <button
           id="search-trigger"
           type="button"
-          aria-label="Search (Cmd+K)"
+          aria-label="Search ⌘K"
           class="search-trigger hidden sm:flex"
         >
           <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -238,7 +238,7 @@ const panels = navigationSections.map((section) => {
             <path d="m21 21-4.35-4.35" />
           </svg>
           <span class="search-trigger-label">Search</span>
-          <kbd>⌘K</kbd>
+          <kbd aria-hidden="true">⌘K</kbd>
         </button>
 
         <a class="all-pages-link" href={allPagesLink.href}>

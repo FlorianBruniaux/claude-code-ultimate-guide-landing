@@ -118,7 +118,8 @@ export function initHeaderNavigation(root: NavigationRoot = document) {
   function closeMobileNavigation(restoreFocus = false) {
     if (!mobileToggle || !mobileMenu) return
     mobileMenu.classList.add('hidden')
-    mobileMenu.setAttribute('aria-hidden', 'true')
+    if (desktopQuery?.matches) mobileMenu.removeAttribute('aria-hidden')
+    else mobileMenu.setAttribute('aria-hidden', 'true')
     mobileMenu.removeAttribute('role')
     mobileMenu.removeAttribute('aria-modal')
     mobileMenu.removeAttribute('aria-labelledby')

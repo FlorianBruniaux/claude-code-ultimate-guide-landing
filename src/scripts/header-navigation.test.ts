@@ -4,6 +4,7 @@ import { Window } from 'happy-dom'
 
 function createHeaderFixture() {
   const window = new Window({ url: 'https://cc.bruniaux.com/' })
+  window.happyDOM.setWindowSize({ width: 390, height: 844 })
   window.document.body.innerHTML = `
     <header data-site-header>
       <div class="mobile-menu-backdrop" data-mobile-menu-close aria-hidden="true"></div>
@@ -64,6 +65,22 @@ test('opening a desktop intent closes the previously open intent', async () => {
   assert.equal(buildSection.open, false)
   assert.equal(scaleTrigger.getAttribute('aria-expanded'), 'true')
   assert.equal(scaleSection.open, true)
+})
+
+test('closing the mobile drawer after a desktop content click keeps navigation accessible', async () => {
+  const { initHeaderNavigation } = await import('./header-navigation.ts')
+  const window = createHeaderFixture()
+  Object.defineProperty(window, 'matchMedia', {
+    value: () => ({ matches: true, addEventListener() {} }),
+  })
+  initHeaderNavigation(window.document as unknown as Document)
+
+  window.document.body.dispatchEvent(new window.MouseEvent('click', { bubbles: true }))
+
+  const menu = window.document.querySelector('#primary-navigation')!
+  assert.equal(menu.hasAttribute('aria-hidden'), false)
+  assert.equal(menu.hasAttribute('aria-modal'), false)
+  assert.equal(window.document.querySelector('#mobile-menu-toggle')!.getAttribute('aria-expanded'), 'false')
 })
 
 test('keyboard users can enter and dismiss a desktop mega menu', async () => {

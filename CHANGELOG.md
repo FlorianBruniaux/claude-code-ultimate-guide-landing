@@ -4,6 +4,11 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ## [Unreleased]
 
+### Keyboard access to examples
+
+- Make category toggles native buttons with expanded state, visible focus and focus retained after rendering. Let filtered categories collapse, announce search results and copy status, and keep focus in the search field when Escape clears the catalog.
+- Keep desktop navigation exposed after closing the mobile menu and align the search button's accessible name with its visible label and shortcut.
+
 ### Reviewed full-guide downloads
 
 - Replace the English and French full-guide EPUB downloads with the verified builds and display their actual publication date.
