@@ -51,3 +51,26 @@ test('downloads emails both full-guide editions before offering self-study and t
   }
   window.happyDOM.abort()
 })
+
+test('home offers Cowork prompts in both languages before the three Claude Code paths', { skip: !origin && !hasDist }, async () => {
+  const html = origin ? await (await fetch(new URL('/', origin))).text() : page('/')
+  assert.ok(html)
+  const window = new Window()
+  window.document.write(html)
+  const start = window.document.querySelector('#start-here')
+  assert.ok(start)
+  const links = [...start.querySelectorAll('a')]
+  assert.equal(links.length, 5)
+  for (const [index, lang, prefix, label] of [
+    [0, 'en', '', /Cowork.*PDF by email/i],
+    [1, 'fr', 'fr/', /Cowork.*PDF par e-mail/i],
+  ] as const) {
+    const link = links[index]
+    assert.equal(link.getAttribute('href'), `https://cowork.bruniaux.com/${prefix}whitepapers/#wp-01`)
+    assert.equal(link.getAttribute('lang'), lang)
+    assert.equal(link.getAttribute('hreflang'), lang)
+    assert.match(link.textContent, label)
+  }
+  assert.equal(start.querySelectorAll('.path-grid .path-card').length, 3)
+  window.happyDOM.abort()
+})

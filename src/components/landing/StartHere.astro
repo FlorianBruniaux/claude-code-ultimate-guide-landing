@@ -7,7 +7,10 @@ import ChapterLabel from '../global/ChapterLabel.astro'
   <div class="container">
     <ChapterLabel number="01" label="Start here" />
     <h2 class="section-title" id="start-title">Choose your next useful outcome</h2>
-    <p class="section-subtitle">Three focused routes replace the wall of options. Pick the one that matches what you need today.</p>
+    <nav class="cowork-prompts" aria-label="Claude Cowork for non-developers">
+      <a class="btn btn-quiet" lang="en" hreflang="en" href="https://cowork.bruniaux.com/whitepapers/#wp-01">Cowork prompts for non-developers (PDF by email)</a>
+      <a class="btn btn-quiet" lang="fr" hreflang="fr" href="https://cowork.bruniaux.com/fr/whitepapers/#wp-01">Prompts Cowork sans code (PDF par e-mail)</a>
+    </nav>
 
     <div class="path-grid">
       {START_PATHS.map((path, index) => (
@@ -40,7 +43,12 @@ import ChapterLabel from '../global/ChapterLabel.astro'
     text-transform: uppercase;
   }
 
-  .section-subtitle { max-width: 720px; }
+  .cowork-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-xl);
+    margin-bottom: var(--space-lg);
+  }
 
   .path-grid {
     display: grid;

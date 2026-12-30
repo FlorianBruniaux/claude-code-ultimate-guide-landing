@@ -14,6 +14,10 @@ function resourcePlacement(doc: Document, link: HTMLAnchorElement, target: URL) 
       target.username || target.password || /^\/(?:api|_astro|_vercel)(?:\/|$)/i.test(target.pathname)) return
   const downloads = doc.location.pathname === '/downloads/' && link.closest('.more-resources')
   if (target.origin === 'https://cowork.bruniaux.com') {
+    if (doc.location.pathname === '/' && link.closest('#start-here') && target.hash === '#wp-01') {
+      if (target.pathname === '/whitepapers/') return 'cc_home_cowork_en'
+      if (target.pathname === '/fr/whitepapers/') return 'cc_home_cowork_fr'
+    }
     return downloads && /^\/(?:fr\/)?whitepapers\/$/.test(target.pathname) ? 'cc_downloads_cowork' : 'cc_to_cowork'
   }
   if (target.origin === portfolioOrigin) {
