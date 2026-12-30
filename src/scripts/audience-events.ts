@@ -21,6 +21,10 @@ function resourcePlacement(doc: Document, link: HTMLAnchorElement, target: URL) 
     return downloads && /^\/(?:fr\/)?whitepapers\/$/.test(target.pathname) ? 'cc_downloads_cowork' : 'cc_to_cowork'
   }
   if (target.origin === portfolioOrigin) {
+    if (doc.location.pathname === '/whitepapers/' && link.closest('#paths') && target.hash === '#claude-code-recap-t') {
+      if (target.pathname === '/library/') return 'cc_wp_library_en'
+      if (target.pathname === '/fr/bibliotheque/') return 'cc_wp_library_fr'
+    }
     return downloads && /^\/(?:library|fr\/bibliotheque)\/$/.test(target.pathname) ? 'cc_downloads_library' : 'cc_to_portfolio'
   }
 }

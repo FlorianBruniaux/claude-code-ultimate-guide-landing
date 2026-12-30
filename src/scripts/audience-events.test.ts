@@ -45,7 +45,7 @@ test('guide offer clicks emit only the bounded placement and keep native navigat
   window.close()
 })
 
-test('resource bridges use six placements only, gated at click time and never stacked on other events', () => {
+test('resource bridges use eight placements only, gated at click time and never stacked on other events', () => {
   const win = new Window({ url: 'https://cc.bruniaux.com/downloads/', settings: { navigation: { disableChildPageNavigation: true } } })
   const doc = win.document as unknown as Document
   const calls: unknown[][] = []
@@ -107,10 +107,20 @@ test('resource bridges use six placements only, gated at click time and never st
   allowed = false
   root.id = 'start-here'
   click(cw + '/fr/whitepapers/#wp-01')
+  win.happyDOM.setURL('https://cc.bruniaux.com/whitepapers/')
+  root.id = 'paths'
+  click(portfolio + '/library/#claude-code-recap-t')
+  allowed = true
+  click(portfolio + '/library/#claude-code-recap-t')
+  click(portfolio + '/fr/bibliotheque/#claude-code-recap-t', 1)
+  click(portfolio + '/library/#other')
+  root.id = 'another-section'
+  click(portfolio + '/library/#claude-code-recap-t')
   assert.deepEqual(calls, [
     'cc_downloads_cowork', 'cc_downloads_cowork', 'cc_downloads_library', 'cc_downloads_library',
     'cc_to_cowork', 'cc_to_portfolio',
     'cc_home_cowork_en', 'cc_home_cowork_fr', 'cc_to_cowork', 'cc_to_cowork',
+    'cc_wp_library_en', 'cc_wp_library_fr', 'cc_to_portfolio', 'cc_to_portfolio',
   ].map(placement => ['event','resource_link_click',{ placement }]))
   win.close()
 })

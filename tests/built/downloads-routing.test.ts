@@ -74,3 +74,26 @@ test('home offers Cowork prompts in both languages before the three Claude Code 
   assert.equal(start.querySelectorAll('.path-grid .path-card').length, 3)
   window.happyDOM.abort()
 })
+
+test('whitepaper readers can choose a technical card pack without losing the reading paths', { skip: !origin && !hasDist }, async () => {
+  const html = origin ? await (await fetch(new URL('/whitepapers/', origin))).text() : page('/whitepapers/')
+  assert.ok(html)
+  const window = new Window()
+  window.document.write(html)
+  const paths = window.document.querySelector('#paths')
+  assert.ok(paths)
+  assert.ok(paths.querySelector('a[href="#wp-07"]'))
+  assert.ok(paths.querySelector('a[href="#wp-01"]'))
+  for (const [lang, path, label] of [
+    ['en', 'library', 'EN · ZIP by email'],
+    ['fr', 'fr/bibliotheque', 'FR · ZIP par e-mail'],
+  ]) {
+    const link = paths.querySelector(`a[lang="${lang}"][hreflang="${lang}"]`)
+    assert.ok(link)
+    assert.equal(link.getAttribute('href'), `https://www.florian.bruniaux.com/${path}/#claude-code-recap-t`)
+    assert.equal(link.textContent, lang.toUpperCase() + ' · ZIP')
+    assert.ok(link.getAttribute('aria-label')?.startsWith(label))
+    assert.match(link.closest('article')?.textContent ?? '', /sent by email/i)
+  }
+  window.happyDOM.abort()
+})
