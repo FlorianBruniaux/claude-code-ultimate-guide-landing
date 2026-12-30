@@ -49,6 +49,21 @@ class TestPlanner(unittest.TestCase):
         self.map['/'] = counter(301, 'Version 10')
         self.assertEqual(self.run_plan(state)[0]['candidates'], [ROOT])
 
+    def test_glossary_back_link_preserves_existing_fingerprints(self):
+        url = ROOT + 'glossary/example/'
+
+        def fingerprint(count, definition='Example', href='/glossary/'):
+            parser = m.Page()
+            parser.feed(f'<link rel="canonical" href="{url}"><main>{definition} '
+                        f'<a href="{href}">See all {count} terms</a></main>')
+            return parser.evaluate(url)[1]
+
+        original = fingerprint(210)
+        self.assertIsNotNone(original)
+        self.assertEqual(original, fingerprint(211))
+        self.assertNotEqual(original, fingerprint(211, 'Revised'))
+        self.assertNotEqual(original, fingerprint(211, href='/elsewhere/'))
+
     def test_change_add_remove(self):
         _, old = self.run_plan()
         self.map['/'] = page(ROOT, 'Updated')

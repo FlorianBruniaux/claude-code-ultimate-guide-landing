@@ -98,6 +98,10 @@ class Page(HTMLParser):
         text = ' '.join(' '.join(self.main or self.body).split())
         if not text:
             return 'empty', None
+        # Keep the original ledger's 210-term footer in the fingerprint only.
+        # Adding a term changes this navigation counter on every definition.
+        if re.fullmatch(re.escape(BASE) + r'/glossary/[\w-]+/', url):
+            text = re.sub(r' /glossary/ See all \d+ terms$', ' /glossary/ See all 210 terms', text)
         raw = json.dumps([self.meta, text], ensure_ascii=False).encode()
         return 'valid', hashlib.sha256(raw).hexdigest()
 

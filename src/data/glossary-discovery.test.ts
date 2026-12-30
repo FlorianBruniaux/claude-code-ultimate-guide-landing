@@ -7,6 +7,8 @@ test('glossary search results target canonical term pages', () => {
   const cases = [
     ['MCP (Model Context Protocol)', '/glossary/mcp-model-context-protocol/'],
     ['CLAUDE.md', '/glossary/claudemd/'],
+    ['Claude Sonnet 4.6', '/glossary/claude-sonnet-46/'],
+    ['Claude Sonnet 5.5', '/glossary/claude-sonnet-55/'],
     ['Sub-agent', '/glossary/subagent/'],
   ]
   for (const [title, url] of cases) {
