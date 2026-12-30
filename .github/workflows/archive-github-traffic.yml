@@ -23,7 +23,7 @@ jobs:
        (github.event_name == 'schedule' && vars.GUIDE_TRAFFIC_ARCHIVE_ENABLED == 'true'))
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Test archive integrity
         run: python3 scripts/github-traffic-test.py
       - name: Require a credential for the guide repository

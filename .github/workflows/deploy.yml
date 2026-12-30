@@ -43,15 +43,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 9
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: pnpm
@@ -138,7 +138,7 @@ jobs:
       # so a cached page can request a stylesheet this build renamed (404, unstyled page).
       # Serve the hashed /_astro/ files of the last 3 days of builds next to the new ones.
       - name: Restore assets from earlier builds
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .astro-assets-carry
           key: astro-assets-${{ github.run_id }}-${{ github.run_attempt }}
@@ -150,23 +150,23 @@ jobs:
           CARRY_OVER_RESTORED_LIST: carried-assets.txt
 
       - name: Save assets for the next build
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .astro-assets-carry
           key: astro-assets-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Upload carried asset list
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: carried-assets
           path: carried-assets.txt
           if-no-files-found: error
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist/
 
@@ -184,7 +184,7 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   smoke:
     needs: deploy
@@ -193,15 +193,15 @@ jobs:
       contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
       - name: Download carried asset list
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: carried-assets
 
@@ -237,15 +237,15 @@ jobs:
           test -n "$VERCEL_TOKEN" || { echo 'Missing VERCEL_TOKEN' >&2; exit 1; }
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
       - name: Download Pages artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: github-pages
           path: pages-artifact
@@ -282,7 +282,7 @@ jobs:
       group: indexnow-production-preview
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
@@ -310,7 +310,7 @@ jobs:
           exit 1
       - name: Restore previous dry run
         if: steps.public.outputs.matched == 'true'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .indexnow/state.json
           key: indexnow-preview-v2-${{ github.run_id }}-${{ github.run_attempt }}
@@ -327,7 +327,7 @@ jobs:
           python3 -B scripts/indexnow.py --release "$RELEASE" --output .indexnow "${args[@]}"
       - name: Record dry run
         if: always() && steps.public.outputs.matched == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: indexnow-preview-${{ github.run_id }}-${{ github.run_attempt }}
           path: .indexnow/report.json
@@ -335,7 +335,7 @@ jobs:
           if-no-files-found: error
       - name: Save preview baseline only after a complete inspection
         if: success() && steps.public.outputs.matched == 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .indexnow/state.json
           key: indexnow-preview-v2-${{ github.run_id }}-${{ github.run_attempt }}
@@ -348,7 +348,7 @@ jobs:
         run: python3 -B scripts/indexnow_journal.py
       - name: Restore production journal
         if: steps.journal.outputs.run_id != ''
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           github-token: ${{ github.token }}
           run-id: ${{ steps.journal.outputs.run_id }}
@@ -362,7 +362,7 @@ jobs:
       - name: Record IndexNow intent
         if: steps.journal.outcome == 'success'
         id: intent
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: indexnow-intent-v1-${{ github.run_id }}-${{ github.run_attempt }}
           path: .indexnow/live/intent.json
@@ -373,7 +373,7 @@ jobs:
         run: python3 -B scripts/indexnow_delivery.py deliver
       - name: Preserve production receipts and pending items
         if: always() && steps.intent.outcome == 'success'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: indexnow-ledger-v1-${{ github.run_id }}-${{ github.run_attempt }}
           path: .indexnow/live/result/

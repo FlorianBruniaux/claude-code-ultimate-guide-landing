@@ -18,7 +18,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check all sitemap pages and interactive link datasets
         id: links
         continue-on-error: true
@@ -51,7 +51,7 @@ jobs:
 
       - name: Preserve the full result, including access warnings
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: link-check
           path: link-check.*
@@ -68,7 +68,7 @@ jobs:
 
       - name: Create or update issue on broken links
         if: steps.links.outcome == 'failure' || steps.report.outcome == 'failure'
-        uses: peter-evans/create-issue-from-file@v5
+        uses: peter-evans/create-issue-from-file@5e825b443e5030d175b69ded68a4ad8c08df6a8d # v6.1.1
         with:
           issue-number: ${{ steps.find-issue.outputs.issue-number }}
           title: "Link check findings on cc.bruniaux.com"
