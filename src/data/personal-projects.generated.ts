@@ -331,9 +331,8 @@ export const PERSONAL_PROJECTS = [
       "Local Corpus",
       "Knowledge Extraction"
     ],
-    "href": "https://pypi.org/project/yt-insights/",
+    "href": "https://github.com/FlorianBruniaux/youtube-video-insights",
     "github": "https://github.com/FlorianBruniaux/youtube-video-insights",
-    "website": "https://pypi.org/project/yt-insights/",
     "route": "research-discover-grow",
     "featured": false
   },
