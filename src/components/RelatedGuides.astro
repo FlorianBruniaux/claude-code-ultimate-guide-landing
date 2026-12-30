@@ -1,0 +1,27 @@
+---
+interface Props { fr: boolean }
+const { fr } = Astro.props
+---
+
+<div class="related-guides" lang={fr ? 'fr' : 'en'}>
+  <a href={fr ? 'https://www.florian.bruniaux.com/fr/bibliotheque/' : 'https://www.florian.bruniaux.com/library/'}>
+    {fr ? 'Bibliothèque IA du portfolio (guides et fiches)' : 'Portfolio AI library (guides and cheat sheets)'}
+  </a>
+  <a href={fr ? 'https://cowork.bruniaux.com/fr/whitepapers/#wp-00' : 'https://cowork.bruniaux.com/whitepapers/#wp-00'}>
+    {fr ? 'Débuter avec Cowork (PDF sans inscription)' : 'Start with Cowork (PDF, no signup)'}
+  </a>
+</div>
+
+<style>
+  .related-guides a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 0.5rem;
+    text-wrap: balance;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .related-guides a:hover { text-decoration-thickness: 2px; }
+</style>

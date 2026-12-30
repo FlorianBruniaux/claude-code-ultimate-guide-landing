@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro'
+import RelatedGuides from '../../components/RelatedGuides.astro'
 import ChapterLabel from '../../components/global/ChapterLabel.astro'
 import PublicationEdition from '../../components/global/PublicationEdition.astro'
 import { DOWNLOAD_COLLECTIONS, GUIDE_EDITIONS } from '../../data/homepage-content'
@@ -28,6 +29,7 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
         <p class="collection-format">PDF &amp; EPUB · FR &amp; EN</p>
         <div class="collection-actions">
           <a class="btn btn-secondary" href="#guide-editions">Choose an edition <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-quiet collection-sample" lang="fr" href="#language-fr">Édition française <span aria-hidden="true">↓</span></a>
         </div>
       </article>
       {DOWNLOAD_COLLECTIONS.map((collection) => (
@@ -62,7 +64,7 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
           <section class="language-card brand-card" aria-labelledby={`language-${id}`} lang={id}>
             <div>
               <span class="language-code">{edition.language}</span>
-              <h2 id={`language-${id}`}>{fr ? 'Édition française' : 'English edition'}</h2>
+              <h2 id={`language-${id}`} tabindex="-1">{fr ? 'Édition française' : 'English edition'}</h2>
               <p>{fr ? 'Guide complet, à lire et à annoter hors ligne.' : 'Full guide, ready for offline reading and annotation.'}</p>
             </div>
             <form class="guide-form" data-stable-id={edition.stableId} data-epub-path={edition.epubPath} data-lang={id}>
@@ -88,6 +90,10 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
               <p class="form-note"><span class="retry-status" role="status"></span> {fr ? 'Gratuit. Vous recevez un seul e-mail avec votre lien de téléchargement.' : 'Free. You get one email with your download link.'}</p>
             </form>
             <div class="form-success hidden" role="alert">{fr ? 'Lien envoyé. Regardez votre boîte de réception.' : 'Check your inbox. Download link sent.'}</div>
+            <div data-after-guide hidden>
+              <h3>{fr ? 'Pour aller plus loin' : 'Explore related resources'}</h3>
+              <RelatedGuides fr={fr} />
+            </div>
             <div class="form-error hidden" role="alert">
               {fr ? 'Une erreur est survenue. ' : 'Something went wrong. '}<a href="mailto:florian@bruniaux.com">{fr ? 'Écrivez-moi' : 'Contact me'}</a>{fr ? ' pour recevoir le guide.' : ' to get the guide.'}
             </div>
@@ -175,7 +181,9 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
   }
   .collection-actions a { text-align: left; }
   .collection-sample { padding-inline: 0; }
-  #guide-editions { scroll-margin-top: 5rem; }
+  #guide-editions, .language-card h2 { scroll-margin-top: 6rem; }
+  .language-card:has([data-after-guide]:not([hidden])) { grid-template-rows: auto auto 1fr; }
+  [data-after-guide] h3 { margin: 0 0 0.5rem; }
   .download-band { padding: clamp(3rem, 6vw, 4.5rem) 0; }
   .download-layout { display: grid; gap: 1rem; }
   .editions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
@@ -196,7 +204,7 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
   .retry-status:not(:empty) { display: block; font-size: 0.9rem; color: var(--text-primary); }
   .form-note { margin: 0; color: var(--text-muted); font-size: 0.75rem; }
   .form-success, .form-error { padding: 0.6rem 0.75rem; border-radius: var(--radius-control); font-size: 0.9rem; font-weight: 500; }
-  .form-success { background: color-mix(in srgb, #22c55e 12%, transparent); color: #15803d; }
+  .form-success { background: color-mix(in srgb, #22c55e 12%, transparent); color: var(--text-primary); }
   .form-error { background: color-mix(in srgb, #ef4444 12%, transparent); color: #dc2626; }
   .form-error a { color: inherit; text-decoration: underline; }
   .hidden { display: none; }
@@ -307,6 +315,7 @@ const description = 'Get the free Claude Code Ultimate Guide in PDF or EPUB, in 
         }
         form.classList.add('hidden')
         card?.querySelector('.form-success')?.classList.remove('hidden')
+        card?.querySelector('[data-after-guide]')?.removeAttribute('hidden')
         try { localStorage.setItem('cc-subscriber', '1') } catch {}
         try {
           analyticsWindow.gtag?.('event', 'ebook_subscribe', { guide: stableId, format })

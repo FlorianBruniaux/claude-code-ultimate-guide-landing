@@ -45,7 +45,7 @@ test('guide offer clicks emit only the bounded placement and keep native navigat
   window.close()
 })
 
-test('resource bridges use eight placements only, gated at click time and never stacked on other events', () => {
+test('resource bridges use bounded placements, gated at click time and never stacked on other events', () => {
   const win = new Window({ url: 'https://cc.bruniaux.com/downloads/', settings: { navigation: { disableChildPageNavigation: true } } })
   const doc = win.document as unknown as Document
   const calls: unknown[][] = []
@@ -81,6 +81,23 @@ test('resource bridges use eight placements only, gated at click time and never 
   click(portfolio + '/library/')
   click(portfolio + '/fr/bibliotheque/?secret=hidden@example.invalid')
   root.className = ''
+  root.className = 'download-collections'
+  click('https://cc.bruniaux.com/downloads/#language-fr')
+  click('https://cc.bruniaux.com/downloads/#guide-editions')
+  root.className = ''
+  root.setAttribute('data-after-guide', '')
+  root.hidden = true
+  click(cw + '/whitepapers/#wp-00')
+  root.hidden = false
+  click(cw + '/whitepapers/#wp-00')
+  click(cw + '/fr/whitepapers/#wp-00', 1)
+  click(portfolio + '/library/')
+  click(portfolio + '/fr/bibliotheque/')
+  allowed = false
+  click(cw + '/whitepapers/#wp-00')
+  click(portfolio + '/library/')
+  allowed = true
+  root.removeAttribute('data-after-guide')
   click(cw + '/prompts/')
   click(portfolio + '/about/')
   click(cw + '/prompts/', 2)
@@ -116,11 +133,20 @@ test('resource bridges use eight placements only, gated at click time and never 
   click(portfolio + '/library/#other')
   root.id = 'another-section'
   click(portfolio + '/library/#claude-code-recap-t')
+  win.happyDOM.setURL('https://cc.bruniaux.com/resources/')
+  root.className = 'related-library'
+  click(cw + '/whitepapers/#wp-00')
+  click(cw + '/fr/whitepapers/#wp-00')
+  click(portfolio + '/library/')
+  click(portfolio + '/fr/bibliotheque/')
   assert.deepEqual(calls, [
     'cc_downloads_cowork', 'cc_downloads_cowork', 'cc_downloads_library', 'cc_downloads_library',
+    'cc_downloads_jump_fr', 'cc_to_cowork',
+    'cc_after_cowork_en', 'cc_after_cowork_fr', 'cc_after_library_en', 'cc_after_library_fr',
     'cc_to_cowork', 'cc_to_portfolio',
     'cc_home_cowork_en', 'cc_home_cowork_fr', 'cc_to_cowork', 'cc_to_cowork',
     'cc_wp_library_en', 'cc_wp_library_fr', 'cc_to_portfolio', 'cc_to_portfolio',
+    'cc_resources_cowork_en', 'cc_resources_cowork_fr', 'cc_resources_library_en', 'cc_resources_library_fr',
   ].map(placement => ['event','resource_link_click',{ placement }]))
   win.close()
 })

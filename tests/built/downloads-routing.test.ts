@@ -17,11 +17,24 @@ test('downloads emails both full-guide editions before offering self-study and t
   const introduction = hero?.querySelector('.tagline')?.textContent ?? ''
   assert.match(introduction, /PDF.*EPUB/, 'the introduction states the available formats')
   assert.match(introduction, /by email/, 'the introduction discloses email delivery before the forms')
+  const jump = document.querySelector('.download-collections a[lang="fr"][href="#language-fr"]')
+  assert.match(jump?.textContent ?? '', /Édition française/)
+  assert.equal(document.querySelector('#language-fr')?.getAttribute('tabindex'), '-1')
   const downloads = [...document.querySelectorAll('form.guide-form')]
   assert.deepEqual(downloads.map(form => form.getAttribute('data-stable-id')), ['ultimate-guide.en', 'ultimate-guide.fr'], 'each language edition is emailed through its stable ID')
   assert.deepEqual(downloads.map(form => form.getAttribute('data-epub-path')), ['/ebooks/epub/en/ultimate-guide.epub', '/ebooks/epub/fr/ultimate-guide.epub'])
   for (const form of downloads) {
     assert.ok(form.querySelector('input[type="email"][required]'), 'the email field is required')
+    const fr = form.getAttribute('data-lang') === 'fr'
+    const followup = form.parentElement?.querySelector('[data-after-guide][hidden]')
+    assert.ok(followup && !form.contains(followup), 'optional resources stay hidden until acceptance')
+    const links = [...followup.querySelectorAll('a')]
+    assert.deepEqual(links.map(link => link.getAttribute('href')), [
+      'https://www.florian.bruniaux.com/' + (fr ? 'fr/bibliotheque/' : 'library/'),
+      'https://cowork.bruniaux.com/' + (fr ? 'fr/' : '') + 'whitepapers/#wp-00',
+    ])
+    assert.match(links[1].textContent, /Cowork.*PDF/)
+    assert.equal(followup.querySelectorAll('form, .btn-primary').length, 0)
     assert.deepEqual([...form.querySelectorAll('input[type="radio"]')].map(input => input.getAttribute('value')), ['pdf', 'epub'], 'readers choose PDF or EPUB')
   }
   assert.equal(document.querySelectorAll('main a[href*="/releases/download/"]').length, 0, 'no direct release asset link remains')
@@ -94,6 +107,20 @@ test('whitepaper readers can choose a technical card pack without losing the rea
     assert.equal(link.textContent, lang.toUpperCase() + ' · ZIP')
     assert.ok(link.getAttribute('aria-label')?.startsWith(label))
     assert.match(link.closest('article')?.textContent ?? '', /sent by email/i)
+  }
+  window.happyDOM.abort()
+})
+
+test('the resource catalog exposes the library and ungated Cowork guide without a form', { skip: !origin && !hasDist }, async () => {
+  const html = origin ? await (await fetch(new URL('/resources/', origin))).text() : page('/resources/')
+  const window = new Window()
+  window.document.write(html)
+  for (const lang of ['en', 'fr']) {
+    const links = window.document.querySelectorAll(`.related-library [lang="${lang}"] a`)
+    assert.deepEqual([...links].map(link => link.getAttribute('href')), [
+      'https://www.florian.bruniaux.com/' + (lang === 'fr' ? 'fr/bibliotheque/' : 'library/'),
+      'https://cowork.bruniaux.com/' + (lang === 'fr' ? 'fr/' : '') + 'whitepapers/#wp-00',
+    ])
   }
   window.happyDOM.abort()
 })

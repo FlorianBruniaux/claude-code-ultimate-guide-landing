@@ -12,8 +12,18 @@ const initialized = new WeakSet<Document>()
 function resourcePlacement(doc: Document, link: HTMLAnchorElement, target: URL) {
   if (link.matches('[download], [data-ecosystem-project-id], [data-mcp-link-event]') ||
       target.username || target.password || /^\/(?:api|_astro|_vercel)(?:\/|$)/i.test(target.pathname)) return
-  const downloads = doc.location.pathname === '/downloads/' && link.closest('.more-resources')
+  const onDownloads = doc.location.pathname === '/downloads/'
+  if (onDownloads && link.closest('.download-collections') && target.origin === doc.location.origin
+    && target.pathname === '/downloads/' && target.hash === '#language-fr') return 'cc_downloads_jump_fr'
+
+  const downloads = onDownloads && link.closest('.more-resources')
+  const related = onDownloads && link.closest('[data-after-guide]:not([hidden])') ? 'cc_after'
+    : doc.location.pathname === '/resources/' && link.closest('.related-library') ? 'cc_resources' : null
   if (target.origin === 'https://cowork.bruniaux.com') {
+    if (related && target.hash === '#wp-00') {
+      if (target.pathname === '/whitepapers/') return related + '_cowork_en'
+      if (target.pathname === '/fr/whitepapers/') return related + '_cowork_fr'
+    }
     if (doc.location.pathname === '/' && link.closest('#start-here') && target.hash === '#wp-01') {
       if (target.pathname === '/whitepapers/') return 'cc_home_cowork_en'
       if (target.pathname === '/fr/whitepapers/') return 'cc_home_cowork_fr'
@@ -21,6 +31,10 @@ function resourcePlacement(doc: Document, link: HTMLAnchorElement, target: URL) 
     return downloads && /^\/(?:fr\/)?whitepapers\/$/.test(target.pathname) ? 'cc_downloads_cowork' : 'cc_to_cowork'
   }
   if (target.origin === portfolioOrigin) {
+    if (related && !target.hash) {
+      if (target.pathname === '/library/') return related + '_library_en'
+      if (target.pathname === '/fr/bibliotheque/') return related + '_library_fr'
+    }
     if (doc.location.pathname === '/whitepapers/' && link.closest('#paths') && target.hash === '#claude-code-recap-t') {
       if (target.pathname === '/library/') return 'cc_wp_library_en'
       if (target.pathname === '/fr/bibliotheque/') return 'cc_wp_library_fr'

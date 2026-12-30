@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro'
+import RelatedGuides from '../../components/RelatedGuides.astro'
 import ChapterLabel from '../../components/global/ChapterLabel.astro'
 import { RESOURCE_CATALOG, START_PATHS } from '../../data/homepage-content'
 
@@ -51,6 +52,13 @@ const description = 'Browse the complete Claude Code Ultimate Guide resource lib
             </a>
           ))}
         </div>
+        <aside class="related-library" aria-labelledby="related-title">
+          <h2 id="related-title">AI resources beyond Claude Code</h2>
+          <div class="related-languages">
+            <RelatedGuides fr={false} />
+            <RelatedGuides fr={true} />
+          </div>
+        </aside>
       </div>
     </section>
   </main>
@@ -66,6 +74,9 @@ const description = 'Browse the complete Claude Code Ultimate Guide resource lib
   .path-chip strong { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
   .path-chip span { color: var(--accent); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; }
   .path-chip small { color: var(--text-secondary); font-size: 0.8rem; }
+  .related-library { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .related-library h2 { margin: 0 0 0.75rem; }
+  .related-languages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1rem; }
   .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
   .catalog-card { display: grid; grid-template-columns: auto 1fr; gap: 0.85rem; min-height: 150px; padding: 1.15rem; color: var(--text-primary) !important; text-decoration: none !important; }
   .catalog-icon { font-size: 1.25rem; }
