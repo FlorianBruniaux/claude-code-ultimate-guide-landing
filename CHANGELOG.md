@@ -4,6 +4,10 @@ All notable changes to the Claude Code Guide Landing Site.
 
 ## [Unreleased]
 
+### Ecosystem navigation
+
+- Link directly to the December 30, 2026 local and cloud cost comparison alongside the routing guide.
+
 ### Announcement accessibility and diagram rendering
 
 - Give the announcement a named region and an explicitly labelled icon button. Preserve keyboard focus when dismissing it and keep the close icon fully opaque.
