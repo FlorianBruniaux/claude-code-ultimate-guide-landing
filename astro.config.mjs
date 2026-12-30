@@ -66,6 +66,9 @@ export default defineConfig({
   redirects: collapseSupersededRedirects({
     ...legacyGuideRedirects,
 
+    // Keep links to the old permission skill name working on GitHub Pages.
+    '/glossary/lesspermissionprompts/': '/glossary/fewerpermissionprompts/',
+
     // Security section path change
     '/guide/security/security-hardening/': '/guide/security-hardening/',
     '/guide/security/data-privacy/': '/guide/data-privacy/',
