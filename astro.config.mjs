@@ -100,7 +100,7 @@ export default defineConfig({
     '/guide/git-worktree-remove/': '/examples/',
     '/guide/git-worktree-clean/': '/examples/',
     '/guide/tdd-workflow/': '/guide/workflows/tdd-with-claude/',
-    '/guide/database-branch-setup/': '/guide/workflows/',
+    '/guide/database-branch-setup/': 'https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/examples/workflows/database-branch-setup.md',
 
     // Supplementary docs not published as standalone pages → nearest section
     '/guide/audit-prompt/': '/guide/adoption-approaches/',
