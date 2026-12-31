@@ -1,3 +1,4 @@
+import { combineChoices } from './privacy-choices.mjs'
 import { cowork, enableTransfers, readTransfer } from './arrival-transfer.mjs'
 import { arrival, firstTouchFields, forgetArrival, lifetime, rememberArrival, savedArrival } from './first-touch.mjs'
 
@@ -42,7 +43,11 @@ export function initGuideAttribution() {
     return { source: fallback }
   }
 
+  const panel = document.querySelector<HTMLElement>('#cc-audience-options')
+  let restore: (() => void) | undefined
   function render() {
+    restore?.()
+    restore = undefined
     window.clearTimeout(timer)
     notice.remove()
     if (declined || document.prerendering) return
@@ -54,27 +59,36 @@ export function initGuideAttribution() {
       description.textContent = fr ? 'Source d’arrivée associée aux demandes de ressources.' : 'Arrival source linked to resource requests.'
       decline.textContent = fr ? 'Effacer la source' : 'Forget source'
       ;(document.querySelector('footer') ?? document.body).append(notice)
+    } else if (panel && !panel.hidden && !panel.closest('[hidden]')) {
+      restore = combineChoices(panel, chooseSource)
     } else {
       description.textContent = fr
         ? 'Conserver votre canal d’arrivée pendant 30 minutes maximum et l’associer à vos demandes de ressources ? Si vous passez par un lien entre les guides Claude Code, Cowork et le portfolio de Florian, le site suivant reçoit le canal, le site de départ et les horaires pour respecter ce délai.'
         : 'Remember how you arrived for up to 30 minutes and attach that source to resource requests? When you follow a link between the Claude Code guide, the Cowork guide and Florian’s portfolio, the next site receives the channel, referring site and timestamps to keep the same expiry.'
       decline.textContent = fr ? 'Refuser' : 'Decline'
-      document.body.append(notice)
+      ;(document.querySelector('footer') ?? document.body).append(notice)
     }
-    notice.classList.toggle('arrival-prompt', !saved)
     timer = window.setTimeout(render, remaining)
   }
-  accept.onclick = () => {
-    if (rememberArrival(token, Date.now(), started, true)) render()
-    else notice.remove()
-  }
-  decline.onclick = () => {
-    declined = true
-    transfer = undefined
-    forgetArrival()
+  function chooseSource(allow: boolean) {
+    if (allow) {
+      if (!rememberArrival(token, Date.now(), started, true)) {
+        notice.remove()
+        return
+      }
+    } else {
+      declined = true
+      transfer = undefined
+      forgetArrival()
+    }
     render()
   }
-  window.addEventListener('pageshow', render)
+  accept.onclick = () => chooseSource(true)
+  decline.onclick = () => chooseSource(false)
+  window.addEventListener('pageshow', event => { if (event.persisted) render() })
+  window.addEventListener('storage', event => {
+    if (event.key === null || event.key === 'cc:audience:v1') render()
+  })
   document.addEventListener('prerenderingchange', render)
   render()
 }

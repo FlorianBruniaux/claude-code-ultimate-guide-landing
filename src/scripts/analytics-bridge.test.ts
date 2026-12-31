@@ -155,3 +155,30 @@ test('withdrawal drops queued hits for this stream only and restores the origina
   assert.equal(view.navigator.sendBeacon, sendBeacon)
   assert.equal((await view.fetch(endpoint)).status, 204)
 })
+
+test('a joint decision sends only the external origin after analytics consent', async () => {
+  const { combineChoices } = await import('./privacy-choices.mjs')
+  for (const analytics of [false, true]) for (const source of [false, true]) {
+    const f = fixture()
+    Object.defineProperty(f.doc, 'referrer', { value: 'https://www.google.fr/search?q=private' })
+    const allowed = f.init()
+    let remembered
+    const panel = f.doc.querySelector<HTMLElement>('#cc-audience-options')!
+    combineChoices(panel, (value: boolean) => { remembered = value })
+    for (const [name, checked] of Object.entries({ analytics, source })) {
+      const input = panel.querySelector<HTMLInputElement>('input[name=' + name + ']')!
+      assert.equal(input.checked, false)
+      if (checked) input.click()
+    }
+    assert.equal(f.layer.length, 0)
+    f.click('[data-privacy=save]')
+    assert.equal(allowed(), analytics)
+    assert.equal(remembered, source)
+    assert.equal(f.events().length, Number(analytics))
+    if (analytics) assert.equal(f.layer[2][2].page_referrer, 'https://www.google.fr/')
+    assert.doesNotMatch(JSON.stringify(f.layer), /private|sensitive/)
+    f.click(settings)
+    f.click(decline)
+    assert.equal(allowed(), false)
+  }
+})

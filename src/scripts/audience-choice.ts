@@ -1,3 +1,4 @@
+import { analyticsReferrer } from './analytics-referrer.mjs'
 import { blockPendingMeasurements } from './audience-withdrawal.ts'
 
 // Local to this guide. Permission to transfer an arrival is never permission to measure.
@@ -32,6 +33,8 @@ export function initAudienceChoice(doc: Document & { prerendering?: boolean } = 
   const options = doc.createElement('div')
   options.className = 'cc-audience-options'
   options.id = 'cc-audience-options'
+  options.setAttribute('role', 'group')
+  options.setAttribute('aria-label', fr ? 'Confidentialité' : 'Privacy choices')
   function button(text: string) {
     const el = doc.createElement('button')
     el.type = 'button'
@@ -44,8 +47,8 @@ export function initAudienceChoice(doc: Document & { prerendering?: boolean } = 
   settings.setAttribute('aria-controls', options.id)
   const description = doc.createElement('span')
   description.textContent = fr
-    ? 'Autoriser Google Analytics à mesurer les pages vues et les interactions sur ce guide avec des cookies ? Votre choix vaut 180 jours. Vous pouvez le modifier en pied de page.'
-    : 'Allow Google Analytics cookies to measure page views and interactions on this guide? Your choice lasts 180 days. You can change it in the footer.'
+    ? 'Autoriser Google Analytics à mesurer les visites, leur provenance et les interactions sur ce guide avec des cookies ? Votre choix vaut 180 jours. Vous pouvez le modifier en pied de page.'
+    : 'Allow Google Analytics cookies to measure visits, traffic sources and interactions on this guide? Your choice lasts 180 days. You can change it in the footer.'
   const decline = button(fr ? 'Refuser' : 'Decline')
   const accept = button(fr ? 'Autoriser' : 'Allow')
   options.append(description, decline, accept)
@@ -75,7 +78,7 @@ export function initAudienceChoice(doc: Document & { prerendering?: boolean } = 
       })
       send('js', new Date())
       send('config', gaId, {
-        send_page_view: false, page_location: origin + win.location.pathname, page_referrer: '',
+        send_page_view: false, page_location: origin + win.location.pathname, page_referrer: analyticsReferrer(doc.referrer, origin),
         allow_google_signals: false, allow_ad_personalization_signals: false,
         cookie_domain: 'none', cookie_prefix: 'cc_guide', cookie_expires: lifetime / 1000, cookie_update: false,
       })
