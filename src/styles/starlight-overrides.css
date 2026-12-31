@@ -1298,6 +1298,40 @@ a.sl-link-button.secondary {
 
 .sl-markdown-content th { background: var(--bg-tertiary); }
 .sl-markdown-content tr:nth-child(even) td { background: var(--surface-elevated); }
+
+/* Keep the machine name in view when comparing the DeepSeek results on phones. */
+@media (max-width: 49.99rem) {
+  .sl-markdown-content > .sl-heading-wrapper:has(> #deepseek-flash-1214-throughput) + p + table {
+    --benchmark-hardware-width: clamp(6.5rem, 29vw, 7.5rem);
+    scroll-padding-inline-start: var(--benchmark-hardware-width);
+  }
+
+  .sl-markdown-content > .sl-heading-wrapper:has(> #deepseek-flash-1214-throughput) + p + table tr > :first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    width: var(--benchmark-hardware-width);
+    min-width: var(--benchmark-hardware-width);
+    max-width: var(--benchmark-hardware-width);
+    padding-inline: 0.45rem;
+    background: var(--bg-primary);
+    box-shadow: inset -1px 0 var(--border);
+    overflow-wrap: anywhere;
+  }
+
+  .sl-markdown-content > .sl-heading-wrapper:has(> #deepseek-flash-1214-throughput) + p + table th:first-child {
+    background: var(--bg-tertiary);
+  }
+
+  .sl-markdown-content > .sl-heading-wrapper:has(> #deepseek-flash-1214-throughput) + p + table tr:nth-child(even) > td:first-child {
+    background: var(--surface-elevated);
+  }
+
+  .sl-markdown-content > .sl-heading-wrapper:has(> #deepseek-flash-1214-throughput) + p + table tr > :is(:nth-child(5), :nth-child(6)) {
+    min-width: 4.75rem;
+    padding-inline: 0.45rem;
+  }
+}
 .sl-markdown-content :is(ul) > li::marker { color: var(--accent); }
 
 /* Left navigation: current page as in the portfolio menu (inset orange rule). */

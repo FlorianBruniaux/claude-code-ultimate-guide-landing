@@ -8,6 +8,7 @@ All notable changes to the Claude Code Guide Landing Site.
 
 - Link directly to the December 30, 2026 local and cloud cost comparison alongside the routing guide.
 - Update the public LLM index entry to describe the extended December cost and DeepSeek throughput comparison.
+- Keep hardware names visible while scrolling the DeepSeek throughput table on mobile.
 
 ### Announcement accessibility and diagram rendering
 
