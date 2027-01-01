@@ -15,6 +15,8 @@ try {
   const link = '.diagram-guide-tooltip-link'
   if (process.argv[2]) {
     await page.goto(process.argv[2], { waitUntil: 'networkidle2' })
+    await page.$eval('.diagram-container[data-svg-src]', container => container.scrollIntoView())
+    await page.waitForSelector('.diagram-container svg .node')
     await page.click('.diagram-container svg .node')
     await page.waitForSelector('.diagram-guide-tooltip.is-visible')
     assert.equal(page.url(), process.argv[2], 'SVG click must open the tooltip without navigating')

@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config'
 import starlight from '@astrojs/starlight'
 import sitemap from '@astrojs/sitemap'
 import { changelogArchive } from './plugins/changelog-archive.mjs'
+import { compactFrenchGuide } from './plugins/compact-french-guide.mjs'
 import tailwind from '@astrojs/tailwind'
 import { remarkGuideLinks } from './plugins/remark-guide-links.mjs'
 import { remarkHeadingIds } from './plugins/remark-heading-ids.mjs'
@@ -161,6 +162,7 @@ export default defineConfig({
 
   integrations: [
     changelogArchive(),
+    compactFrenchGuide(),
     starlight({
       title: 'Claude Code Guide',
       description: 'The Ultimate Claude Code Guide — comprehensive documentation for Claude Code power users.',

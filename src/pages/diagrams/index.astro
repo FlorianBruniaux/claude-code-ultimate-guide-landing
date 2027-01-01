@@ -9,7 +9,7 @@ const title = `Claude Code Diagrams: ${totalDiagrams} Architecture & Workflow Vi
 const description = `${totalDiagrams} Mermaid diagrams across ${DIAGRAM_THEMES.length} themes covering Claude Code architecture, MCP, multi-agent patterns, security, and workflows, with ASCII fallbacks.`
 const themeList = DIAGRAM_THEMES.map(theme => theme.title.replace(/^Claude Code:\s*/, '')).join(', ')
 const topicAnswer = `${totalDiagrams} diagrams across ${DIAGRAM_THEMES.length} themes: ${themeList}.`
-const renderingAnswer = 'Diagrams are generated as SVG at build time using mermaid-cli (mmdc), with an ASCII fallback. The page uses JavaScript for guide tooltips, filtering, and navigation; rendering the diagrams does not require a Mermaid client runtime.'
+const renderingAnswer = 'Diagrams are generated as SVG at build time using mermaid-cli (mmdc), with an ASCII fallback. The page fetches each SVG as you scroll and uses JavaScript for guide tooltips, filtering, and navigation. It does not need a Mermaid client runtime.'
 
 const jsonLd = [
   {
@@ -151,7 +151,7 @@ const jsonLd = [
             {theme.description && (
               <p class="diagram-theme-desc">{theme.description}</p>
             )}
-            {theme.diagrams.map(d => (
+            {theme.diagrams.map((d, index) => (
               <article class="diagram-entry">
                 <h3 class="diagram-entry-title">{d.title}</h3>
                 {d.description && (
@@ -160,13 +160,9 @@ const jsonLd = [
                 <div
                   class="diagram-container"
                   data-guide-url={d.svg ? d.guideUrl : undefined}
-                  title={d.svg ? 'Click to view this section in the guide' : undefined}
+                  data-svg-src={d.svg ? `/diagram-assets/${theme.id}-${index}.svg` : undefined}
                 >
-                  {d.svg ? (
-                    <Fragment set:html={d.svg} />
-                  ) : (
-                    <pre class="diagram-ascii" aria-label={`ASCII diagram: ${d.title}`}>{d.asciiFallback}</pre>
-                  )}
+                  <pre class="diagram-ascii" aria-label={`ASCII diagram: ${d.title}`}>{d.asciiFallback}</pre>
                 </div>
                 {d.sourceRef && (
                   <p class="diagram-source"><a href={d.guideUrl} target="_blank" rel="noopener noreferrer">{d.sourceRef}</a></p>
@@ -773,13 +769,10 @@ const jsonLd = [
 
   document.querySelectorAll<HTMLElement>('.diagram-container[data-guide-url]').forEach(container => {
     const url = container.dataset.guideUrl!
-    const svg = container.querySelector('svg')
-    if (!svg) return
-
     let currentNode: Element | null = null
 
-    // Event delegation on the SVG, since mouseover bubbles reliably in SVG
-    svg.addEventListener('mouseover', (e) => {
+    // Delegate events so the links also work on diagrams loaded after the page.
+    container.addEventListener('mouseover', (e) => {
       const node = (e.target as Element).closest('.node')
       if (node && node !== currentNode) {
         currentNode = node
@@ -787,7 +780,7 @@ const jsonLd = [
       }
     })
 
-    svg.addEventListener('mouseout', (e) => {
+    container.addEventListener('mouseout', (e) => {
       const node = (e.target as Element).closest('.node')
       if (node) {
         currentNode = null
@@ -795,7 +788,7 @@ const jsonLd = [
       }
     })
 
-    svg.addEventListener('click', (e) => {
+    container.addEventListener('click', (e) => {
       const node = (e.target as Element).closest('.node')
       if (node) {
         // Prevent native SVG <a> navigation, tooltip handles navigation
@@ -806,6 +799,34 @@ const jsonLd = [
       }
     })
   })
+
+  async function loadDiagram(container: HTMLElement) {
+    const src = container.dataset.svgSrc
+    if (!src) return
+    try {
+      const response = await fetch(src)
+      if (!response.ok) return
+      const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement
+      if (svg.localName !== 'svg' || svg.namespaceURI !== 'http://www.w3.org/2000/svg') return
+      container.replaceChildren(document.importNode(svg, true))
+    } catch {
+      // The ASCII version and source link remain available if loading fails.
+    }
+  }
+
+  const diagrams = document.querySelectorAll<HTMLElement>('.diagram-container[data-svg-src]')
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        observer.unobserve(entry.target)
+        void loadDiagram(entry.target as HTMLElement)
+      }
+    }, { rootMargin: '350px' })
+    diagrams.forEach(container => observer.observe(container))
+  } else {
+    diagrams.forEach(container => void loadDiagram(container))
+  }
 
   // ── Nav arrows ─────────────────────────────────────────────────────────
   const inner = document.getElementById('diagrams-nav-inner')

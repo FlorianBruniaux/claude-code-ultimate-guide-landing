@@ -173,6 +173,7 @@ export const guideSections = [
     links: [
       { title: 'Mistral Large 4', href: '/guide/mistral-large-4/', desc: 'Dated launch evidence, API prices, benchmarks, and deployment limits.', time: 'Reference' },
       { title: 'AI Ecosystem', href: '/ecosystem/', desc: 'Complementary AI tools and multi-provider workflows.', time: '30 min' },
+      { title: 'Claude Code vs Cowork', href: '/guide/cowork/', desc: 'Choose between Claude Code and Cowork for coding, files, and knowledge work.', time: 'Reference' },
       { title: 'MCP Servers Ecosystem', href: '/guide/mcp-servers-ecosystem/', desc: 'Validated MCP servers and production configuration.', time: '25 min' },
       { title: 'MCP vs CLI', href: '/guide/mcp-vs-cli/', desc: 'Choose the smallest tool interface for the job.', time: '15 min' },
       { title: 'Third-Party Tools', href: '/guide/third-party-tools/', desc: 'GUIs, TUIs, config managers, and token trackers.', time: '15 min' },
