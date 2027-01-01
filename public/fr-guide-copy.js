@@ -1,5 +1,17 @@
 (() => {
   const script = document.currentScript;
+  for (const heading of document.querySelectorAll('.sl-markdown-content .sl-heading-wrapper > :first-child[id]')) {
+    if (heading.nextElementSibling) continue;
+    const link = document.createElement('a');
+    link.className = 'sl-anchor-link';
+    link.setAttribute('href', '#' + heading.id);
+    link.setAttribute('aria-label', 'Lien permanent vers ' + heading.textContent.trim());
+    const icon = document.createElement('span');
+    icon.className = 'sl-anchor-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    link.append(icon);
+    heading.after(link);
+  }
   const figures = [...document.querySelectorAll('.fr-guide-code')];
   let syntax;
   const observer = 'IntersectionObserver' in window && script?.dataset.syntax

@@ -12,13 +12,20 @@
   border-bottom: 1px solid var(--sl-color-gray-5);
 }
 .sl-markdown-content .fr-guide-code pre {
-  padding: 1rem;
   margin: 0;
-  overflow-x: auto;
   background: transparent;
   white-space: pre;
 }
-.sl-markdown-content .fr-guide-code pre code {
+.sl-markdown-content pre.fr-guide-code {
+  padding: 0;
+  overflow: visible;
+  white-space: normal;
+}
+.sl-markdown-content .fr-guide-code code {
+  display: block;
+  padding: 1rem;
+  overflow-x: auto;
+  white-space: pre;
   color: inherit;
   background: transparent;
 }
@@ -42,7 +49,7 @@
 }
 @media (hover: none) {
   .fr-guide-code button { opacity: 1; }
-  .sl-markdown-content .fr-guide-code pre { padding-block-start: 2rem; }
+  .sl-markdown-content .fr-guide-code code { padding-block-start: 2rem; }
 }
 .sl-anchor-icon:empty {
   display: inline-block;
